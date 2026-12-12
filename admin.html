@@ -31,6 +31,7 @@ button{font-family:inherit;cursor:pointer}
 .list{display:flex;flex-direction:column;gap:10px;margin:14px 0}
 .item{display:flex;gap:10px;align-items:center;padding:8px;border-radius:14px;border:2px solid var(--line);cursor:pointer;background:#fff}
 .item.on{border-color:var(--blue);background:var(--sky)}.item.off{opacity:.5}
+.wacfg{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.wacfg textarea{resize:vertical}
 .item img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
 .item b{display:block;font-size:.88rem;line-height:1.2}.item small{color:var(--muted);font-weight:700}
 .item .mv{margin-left:auto;display:flex;flex-direction:column;gap:2px}
@@ -84,6 +85,15 @@ input:focus,textarea:focus{outline:0;border-color:var(--blue)}
     <h3>Carousel slides</h3><p class="hint">Shown on the home page in this order. The first one opens by default.</p>
     <div class="list" id="list"></div>
     <button class="btn" id="add" style="width:100%">+ Add a slide</button>
+    <div class="wacfg">
+      <h3>WhatsApp ordering</h3>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="c_on"> Show the order button on the website</label>
+      <label>WhatsApp number <span class="hint">(with country code, digits only)</span></label>
+      <input type="text" id="c_num" inputmode="numeric" placeholder="Leave empty until the number is ready">
+      <p class="hint">The number is never shown on the website. It is only used when a customer taps Send. While it is empty, customers can still build and copy their order.</p>
+      <label>Greeting message</label><textarea id="c_wel" rows="3" maxlength="200"></textarea>
+      <label>Delivery areas <span class="hint">(comma separated)</span></label><input type="text" id="c_areas" maxlength="300">
+    </div>
     <div class="row" style="margin-top:14px">
       <button class="btn ghost sm" id="export">Download JSON</button>
       <button class="btn ghost sm" id="import">Import JSON</button>
@@ -167,7 +177,10 @@ async function boot(){
 async function check(p){try{const r=await fetch('api/check',{method:'POST',headers:{'X-Admin-Pin':p}});if(r.ok)return true;$('#loginErr').textContent=(await r.json()).error||'Wrong PIN'}catch(e){$('#loginErr').textContent='Cannot reach server'}return false}
 $('#go').onclick=async()=>{pin=$('#pin').value.trim();if(await check(pin)){sessionStorage.setItem('ddg_pin',pin);await load();show()}};
 $('#pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
-async function load(){try{const r=await fetch(online?'api/slides':'data/slides.json',{cache:'no-store'});slides=await r.json()}catch(e){slides=[]}if(!slides.length)slides=[blank()]}
+let cfg={enabled:true,whatsapp:'',welcome:'',areas:''};
+async function load(){try{const r=await fetch(online?'api/config':'data/config.json',{cache:'no-store'});cfg=Object.assign(cfg,await r.json())}catch(e){}
+  $('#c_on').checked=cfg.enabled!==false;$('#c_num').value=cfg.whatsapp||'';$('#c_wel').value=cfg.welcome||'';$('#c_areas').value=cfg.areas||'';
+  try{const r=await fetch(online?'api/slides':'data/slides.json',{cache:'no-store'});slides=await r.json()}catch(e){slides=[]}if(!slides.length)slides=[blank()]}
 function show(){$('#login').style.display='none';$('#app').style.display='grid';$('#save').style.display=online?'':'none';
   $('#builtin').innerHTML='<option value="">Or pick a built-in photo…</option>'+BUILTIN.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join('');
   renderList();edit(0)}
@@ -190,6 +203,7 @@ $('#usps').addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(
 $('#addUsp').onclick=()=>{if(S().usps.length>=5)return toast('Five points is plenty. Short is punchy.');S().usps.push('');renderUsps();touch();$('#usps').lastElementChild.querySelector('input').focus()};
 function bind(id,fn){$(id).addEventListener('input',()=>{fn($(id).value);touch()})}
 bind('#f_kicker',v=>S().kicker=v);bind('#f_tag',v=>S().tag=v);bind('#f_title',v=>S().title=v);bind('#f_sval',v=>S().stat.value=v);bind('#f_slab',v=>S().stat.label=v);bind('#f_cta',v=>S().cta.label=v);bind('#f_accent',v=>S().accent=v);const fo=()=>{S().focus=$('#f_fx').value+'% '+$('#f_fy').value+'%';touch()};$('#f_fx').oninput=fo;$('#f_fy').oninput=fo;
+for(const id of ['#c_on','#c_num','#c_wel','#c_areas'])$(id).addEventListener('input',()=>dirty=true);
 $('#f_link').onchange=()=>{S().cta.link=$('#f_link').value;touch()};
 $('#f_visible').onchange=()=>{S().visible=$('#f_visible').checked;touch()};
 $('#builtin').onchange=e=>{if(e.target.value){S().image=e.target.value;$('#f_img').src=S().image;touch()}};
@@ -216,7 +230,8 @@ function shrink(file){return new Promise((res,rej)=>{const im=new Image(),u=URL.
 /* publish */
 $('#save').onclick=async()=>{const bad=slides.findIndex(s=>!s.title.trim());if(bad>=0){edit(bad);return toast('Slide '+(bad+1)+' needs a headline')}
   $('#save').disabled=true;
-  try{const r=await fetch('api/slides',{method:'POST',headers:{'X-Admin-Pin':pin,'Content-Type':'application/json'},body:JSON.stringify(slides)});
+  try{const rc=await fetch('api/config',{method:'POST',headers:{'X-Admin-Pin':pin,'Content-Type':'application/json'},body:JSON.stringify({enabled:$('#c_on').checked,whatsapp:$('#c_num').value,welcome:$('#c_wel').value,areas:$('#c_areas').value})});const jc=await rc.json();if(!rc.ok)throw new Error(jc.error||'Could not save WhatsApp settings');
+    const r=await fetch('api/slides',{method:'POST',headers:{'X-Admin-Pin':pin,'Content-Type':'application/json'},body:JSON.stringify(slides)});
     const j=await r.json();if(!r.ok)throw new Error(j.error||'Could not save');dirty=false;toast('Published! The home page is updated.')}catch(e){toast(e.message)}$('#save').disabled=false};
 $('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(slides,null,2)],{type:'application/json'}));a.download='slides.json';a.click()};
 $('#import').onclick=()=>$('#importFile').click();

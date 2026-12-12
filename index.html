@@ -533,6 +533,40 @@ body::before{background:linear-gradient(180deg,#C6E6FA 0%,#E4F4FD 36%,#FFF8E9 76
 .marquee span::before{content:"✦";color:#fff;text-shadow:0 0 10px rgba(255,255,255,.9),0 2px 3px rgba(176,104,0,.6);display:inline-block;animation:twk 2.4s ease-in-out infinite}
 @keyframes twk{50%{transform:scale(1.35) rotate(25deg)}}
 main{overflow-x:clip}
+
+/* ribbon v2: straight, translucent glass */
+.marquee{transform:none;margin:14px 0;padding:16px 0;background:linear-gradient(180deg,rgba(255,240,170,.62),rgba(255,205,60,.48));backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5);
+  border-block:1px solid rgba(255,255,255,.85);box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -4px 0 rgba(214,150,0,.22),0 14px 26px -16px rgba(15,53,80,.4),0 4px 0 -1px rgba(255,255,255,.5)}
+/* whatsapp */
+.wa{border:0;cursor:pointer}
+.wa .cnt{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#E53935;color:#fff;font-size:.75rem;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
+.wa.bump{animation:pop .5s}
+.wp{position:fixed;right:18px;bottom:90px;z-index:95;width:min(390px,calc(100vw - 24px));max-height:min(680px,calc(100vh - 110px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#ECE5DD;box-shadow:0 40px 80px -24px rgba(0,0,0,.55);transform:translateY(24px) scale(.92);transform-origin:bottom right;opacity:0;visibility:hidden;transition:.3s cubic-bezier(.2,.9,.3,1.1)}
+.wp.open{transform:none;opacity:1;visibility:visible}
+.wp-h{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#128C7E;color:#fff}
+.wp-h img{width:42px;height:42px;border-radius:50%;background:#fff}
+.wp-h b{display:block;line-height:1.1}.wp-h small{opacity:.85;font-weight:700}
+.wp-x{margin-left:auto;border:0;background:rgba(255,255,255,.18);color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem}
+.wp-b{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.wp .bub{background:#fff;padding:10px 14px;border-radius:4px 16px 16px 16px;max-width:92%;font-size:.92rem;font-weight:600;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.wp .bub.me{background:#DCF8C6;align-self:flex-end;border-radius:16px 4px 16px 16px;font-size:.85rem;max-width:96%}
+.wp .bub.warn{background:#FFF3C4;font-size:.84rem}
+.wp-card{background:#fff;border-radius:16px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.wp-card h4{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#128C7E;margin-bottom:8px}
+.wp-card label{display:block;font-size:.78rem;font-weight:800;color:var(--navy);margin-top:9px}
+.wp-card input,.wp-card select,.wp-card textarea{display:block;width:100%;margin-top:4px;padding:9px 11px;border:1.5px solid #D6DEE4;border-radius:10px;font:inherit;font-size:.9rem;font-weight:600;background:#fff}
+.wp-card input:focus,.wp-card select:focus,.wp-card textarea:focus{outline:0;border-color:#128C7E}
+.wp-row{display:flex;align-items:center;gap:10px;padding:7px;border-radius:12px;transition:.2s}
+.wp-row.on{background:#E7F8EE}
+.wp-row img{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none}
+.wp-row span:nth-child(2){flex:1;min-width:0}.wp-row b{display:block;font-size:.86rem;line-height:1.2}.wp-row small{color:var(--muted);font-weight:700;font-size:.74rem}
+.wp-row .step{display:flex;align-items:center;gap:8px;flex:none}
+.wp-row .step button{width:28px;height:28px;border-radius:50%;border:0;background:#128C7E;color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer;line-height:1}
+.wp-row .step i{font-style:normal;font-weight:800;min-width:16px;text-align:center}
+.wp-f{padding:12px 14px;background:#F0F2F5}
+.wp-send{width:100%;border:0;border-radius:99px;padding:13px;font:inherit;font-weight:800;font-size:1rem;color:#fff;background:#25D366;cursor:pointer;box-shadow:0 12px 22px -12px #25D366;transition:.2s}
+.wp-send:disabled{background:#B7C4BD;box-shadow:none;cursor:not-allowed}
+@media(max-width:600px){.wp{right:8px;left:8px;width:auto;bottom:8px;max-height:88vh}}
 </style>
 </head>
 <body>
@@ -609,7 +643,6 @@ main{overflow-x:clip}
       </div>
     </div>
   </div>
-  <div class="scroll-hint"><span></span>Scroll</div>
 </section>
 
 <!-- 3D CAROUSEL (managed from /admin.html) -->
@@ -900,9 +933,9 @@ main{overflow-x:clip}
   <button class="qv-x" aria-label="Close">✕</button>
   <div class="qv-img" title="Click to zoom"><img src="" alt=""></div>
   <div class="qv-body"><span class="k"></span><h3></h3><div class="sub" style="color:var(--muted);font-weight:700"></div><p class="d" style="color:var(--muted)"></p><ul></ul>
-    <div class="cta-row"><a class="btn btn-primary wa-o" target="_blank" rel="noopener">Order on WhatsApp</a><a class="btn btn-ghost" href="tel:+919764503798">📞 Call 97645 03798</a></div></div>
+    <div class="cta-row"><button class="btn btn-primary wa-o" type="button">Order on WhatsApp</button><a class="btn btn-ghost" href="tel:+919764503798">📞 Call 97645 03798</a></div></div>
 </div></div>
-<a class="wa" href="https://wa.me/919764503798?text=Hi%20Dairy%20de%20Goa!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.800 1.500 5.600 1.500 7 0 12.600-5.600 12.600-12.500S23 3 16 3zm0 22.800c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.400 1.200 1.200-4.300-.3-.4a10 10 0 1 1 8.900 5.100zm5.500-7.500c-.3-.2-1.800-.9-2.100-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100a8.200 8.200 0 0 1-4.100-3.600c-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.200 2.200 3.400 5.300 4.700 2 .8 2.700.9 3.700.7.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400-.1-.1-.3-.2-.6-.3z"/></svg></a>
+<button class="wa" id="waFab" hidden aria-label="Order on WhatsApp"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.6 1.5 7 0 12.6-5.600 12.600-12.500S23 3 16 3zm0 22.800c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.400 1.200 1.200-4.300-.3-.4a10 10 0 1 1 8.900 5.100zm5.500-7.500c-.3-.2-1.800-.9-2.100-1-.3-.1-.5-.2-.7.2-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100a8.200 8.200 0 0 1-4.100-3.600c-.3-.5.3-.5.900-1.600.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.200 2.200 3.400 5.300 4.700 2 .8 2.700.9 3.700.7.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400-.1-.1-.3-.2-.6-.3z"/></svg><b class="cnt" hidden>0</b></button>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -931,14 +964,14 @@ function tilt(el){
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2600)}
 grid.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;
   const card=b.closest('.card'),cb=document.getElementById('cartBtn');
-  cart++;document.getElementById('cartN').textContent=cart;
+  window.ddgOrder&&ddgOrder.add(b.dataset.n);
   b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
   card.classList.remove('added');void card.offsetWidth;card.classList.add('added');
   const f=document.createElement('div');f.className='fly';const a=b.getBoundingClientRect(),t=cb.getBoundingClientRect();
   f.style.left=(a.left+a.width/2-8)+'px';f.style.top=(a.top+a.height/2-8)+'px';document.body.appendChild(f);
   requestAnimationFrame(()=>{f.style.transform=`translate(${t.left+t.width/2-a.left-a.width/2}px,${t.top+t.height/2-a.top-a.height/2}px) scale(.4)`;f.style.opacity='.2'});
   setTimeout(()=>{f.remove();cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')},720);
-  toast('🥛 '+b.dataset.n+' added. Finish ordering in the app!')});
+  toast('🥛 '+b.dataset.n+' added to your order')});
 document.getElementById('cartBtn').addEventListener('click',()=>{location.hash='#app'});
 const hdr=document.getElementById('top'),bg=document.getElementById('burger');
 bg.addEventListener('click',()=>{const o=hdr.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
@@ -957,17 +990,17 @@ if(matchMedia('(hover:hover)').matches){
  grid.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
 }
 /* quick view */
-const qv=document.getElementById('qv'),WA='919764503798';
+const qv=document.getElementById('qv');
 function openQV(i){const x=P[i];qv.querySelector('.qv-img').style.setProperty('--bgimg',`url(img/hd/${x.img}.jpg)`);
   const im=qv.querySelector('.qv-img img');im.src='img/hd/'+x.img+'.jpg';im.alt=x.n;qv.querySelector('.qv-img').classList.remove('z');im.style.transformOrigin='50% 50%';
   qv.querySelector('.k').textContent=x.t||'Dairy de Goa';qv.querySelector('h3').textContent=x.n;qv.querySelector('.sub').textContent=x.s;qv.querySelector('.d').textContent=x.d;
   qv.querySelector('ul').innerHTML=x.u.map(u=>`<li>${u}</li>`).join('');
-  qv.querySelector('.wa-o').href=`https://wa.me/${WA}?text=${encodeURIComponent('Hi Dairy de Goa! I would like to order '+x.n)}`;
+  qv.querySelector('.wa-o').dataset.n=x.n;
   qv.classList.add('open');document.body.style.overflow='hidden';qv.querySelector('.qv-x').focus()}
 function closeQV(){qv.classList.remove('open');document.body.style.overflow=''}
 grid.addEventListener('click',e=>{if(e.target.closest('.add'))return;const p=e.target.closest('.pic');if(p)openQV(+p.closest('.card').dataset.i)});
 grid.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const p=e.target.closest('.pic');if(p){e.preventDefault();openQV(+p.closest('.card').dataset.i)}}});
-qv.addEventListener('click',e=>{if(e.target===qv||e.target.closest('.qv-x'))closeQV()});
+qv.addEventListener('click',e=>{if(e.target===qv||e.target.closest('.qv-x'))closeQV();const w=e.target.closest('.wa-o');if(w){closeQV();ddgOrder.add(w.dataset.n);ddgOrder.open()}});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeQV()});
 const qi=qv.querySelector('.qv-img');qi.addEventListener('click',()=>qi.classList.toggle('z'));
 qi.addEventListener('pointermove',e=>{if(!qi.classList.contains('z'))return;const r=qi.getBoundingClientRect();qi.querySelector('img').style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%'});
@@ -1024,6 +1057,76 @@ const hd=document.getElementById('top');addEventListener('scroll',()=>hd.classLi
 const co=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;co.unobserve(x.target);const end=+x.target.dataset.count;let s=null;
  const f=t=>{s??=t;const k=Math.min((t-s)/1400,1);x.target.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+</script>
+
+<script>
+/* ---------- WhatsApp ordering (number comes from settings, never shown on the page) ---------- */
+window.ddgOrder=(()=>{
+const KEY='ddg_order_v2',$=s=>document.querySelector(s);
+let st={items:{},f:{}};try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+st.items=st.items||{};st.f=st.f||{};
+let cfg={whatsapp:'',enabled:true,welcome:'Hi! 👋 Choose what you would like and send your order to us on WhatsApp.',areas:'Panjim, Mapusa, Margao, Vasco, Other'};
+(async()=>{for(const u of ['api/config','data/config.json']){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){Object.assign(cfg,await r.json());break}}catch(e){}}
+  cfg.whatsapp=String(cfg.whatsapp||'').replace(/\D/g,'');build();render()})();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const total=()=>Object.values(st.items).reduce((a,b)=>a+b,0);
+let panel,fab=$('#waFab');
+function build(){
+  if(!cfg.enabled){fab.remove();const c=$('#cartBtn');return}
+  panel=document.createElement('div');panel.className='wp';panel.id='wp';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Order on WhatsApp');
+  const areas=cfg.areas.split(',').map(s=>s.trim()).filter(Boolean);
+  panel.innerHTML=`<div class="wp-h"><img src="img/logo.png" alt=""><div><b>Dairy de Goa</b><small>Order on WhatsApp</small></div><button class="wp-x" aria-label="Close">✕</button></div>
+  <div class="wp-b" id="wpB">
+    <div class="bub">${esc(cfg.welcome)}</div>
+    <div class="wp-card"><h4>1 · Pick your products</h4><div id="wpList"></div></div>
+    <div class="wp-card"><h4>2 · Delivery details</h4>
+      <label>Your name<input id="wpName" autocomplete="name" maxlength="60" placeholder="Full name"></label>
+      <label>Area<select id="wpArea">${areas.map(a=>`<option>${esc(a)}</option>`).join('')}</select></label>
+      <label>Full address / landmark<textarea id="wpAddr" rows="2" maxlength="200" placeholder="House no., street, landmark"></textarea></label>
+      <label>Delivery time<select id="wpSlot"><option>Early morning (before 7 AM)</option><option>Morning (7 to 10 AM)</option><option>Evening (5 to 7 PM)</option></select></label>
+      <label>Anything else? <small>(optional)</small><input id="wpNote" maxlength="120" placeholder="e.g. daily delivery, call before arriving"></label></div>
+    <div class="bub me" id="wpPrev"></div>
+    <div class="bub warn" id="wpWarn" hidden>WhatsApp ordering is not switched on yet. Your list is saved on this device, and you can copy it and send it to us any way you like.</div>
+  </div>
+  <div class="wp-f"><button class="wp-send" id="wpSend"></button></div>`;
+  document.body.appendChild(panel);
+  panel.addEventListener('click',e=>{const x=e.target.closest('.wp-x');if(x)close();const b=e.target.closest('[data-q]');if(b){change(b.dataset.n,+b.dataset.q)}});
+  panel.addEventListener('input',e=>{if(e.target.id==='wpName')st.f.name=e.target.value;if(e.target.id==='wpArea')st.f.area=e.target.value;if(e.target.id==='wpAddr')st.f.addr=e.target.value;if(e.target.id==='wpSlot')st.f.slot=e.target.value;if(e.target.id==='wpNote')st.f.note=e.target.value;save();preview()});
+  $('#wpSend').addEventListener('click',send);
+  fab.hidden=false;fab.addEventListener('click',()=>panel.classList.contains('open')?close():open());
+  const cb=$('#cartBtn');if(cb)cb.addEventListener('click',e=>{e.stopImmediatePropagation();open()},true);
+  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  const f=st.f;if(f.name)$('#wpName').value=f.name;if(f.area)$('#wpArea').value=f.area;if(f.addr)$('#wpAddr').value=f.addr;if(f.slot)$('#wpSlot').value=f.slot;if(f.note)$('#wpNote').value=f.note;
+}
+function lines(){return Object.entries(st.items).filter(([,q])=>q>0).map(([n,q])=>{const p=(typeof P!=='undefined'?P:[]).find(x=>x.n===n);return `• ${q} × ${n}${p?' ('+p.s.split('·')[0].trim()+')':''}`})}
+function message(){const f=st.f,L=lines();
+  return `Hi Dairy de Goa! 👋 I'd like to order:\n${L.join('\n')}\n\nName: ${f.name||''}\nArea: ${f.area||''}\nAddress: ${f.addr||''}\nDelivery: ${f.slot||''}${f.note?'\nNote: '+f.note:''}`}
+function render(){
+  const n=total();document.querySelectorAll('#cartN').forEach(e=>e.textContent=n);
+  const c=fab&&fab.querySelector('.cnt');if(c){c.textContent=n;c.hidden=!n}
+  if(!panel)return;
+  $('#wpList').innerHTML=(typeof P!=='undefined'?P:[]).map(p=>{const q=st.items[p.n]||0;return `<div class="wp-row ${q?'on':''}"><img src="img/hd/${p.img}.jpg" alt="" style="object-position:${(typeof POS!=='undefined'?POS:{})[p.img]||'50% 50%'}"><span><b>${esc(p.n)}</b><small>${esc(p.s)}</small></span>
+    <span class="step"><button data-n="${esc(p.n)}" data-q="-1" aria-label="Less ${esc(p.n)}">−</button><i>${q}</i><button data-n="${esc(p.n)}" data-q="1" aria-label="More ${esc(p.n)}">+</button></span></div>`}).join('');
+  preview();
+}
+function preview(){if(!panel)return;const L=lines(),ready=L.length&&(st.f.name||'').trim();
+  $('#wpPrev').style.display=L.length?'':'none';$('#wpPrev').innerHTML=esc(message()).replace(/\n/g,'<br>');
+  const live=!!cfg.whatsapp;$('#wpWarn').hidden=live||!L.length;
+  const b=$('#wpSend');b.textContent=live?'Send order on WhatsApp':'Copy my order';b.disabled=!ready;
+  b.title=ready?'':(L.length?'Add your name to continue':'Pick at least one product')}
+function change(name,d){const q=Math.max(0,Math.min(20,(st.items[name]||0)+d));if(q)st.items[name]=q;else delete st.items[name];save();render()}
+function add(name){st.items[name]=Math.min(20,(st.items[name]||0)+1);save();render();fab&&fab.classList.remove('bump');if(fab){void fab.offsetWidth;fab.classList.add('bump')}}
+function open(){if(!panel)return;panel.classList.add('open');render();setTimeout(()=>{const b=$('#wpB');if(b)b.scrollTop=0},0)}
+function close(){panel&&panel.classList.remove('open')}
+function say(m){const t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(say.h);say.h=setTimeout(()=>t.classList.remove('show'),2800)}
+async function send(){
+  const msg=message();
+  if(cfg.whatsapp){window.open('https://wa.me/'+cfg.whatsapp+'?text='+encodeURIComponent(msg),'_blank','noopener');say('Opening WhatsApp with your order…')}
+  else{try{await navigator.clipboard.writeText(msg);say('Order copied. Paste it in a message to us.')}catch(e){const ta=document.createElement('textarea');ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();say('Order copied.')}}
+}
+return{add,open,close,total};
+})();
 </script>
 
 <script>

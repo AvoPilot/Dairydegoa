@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "slides.json"
+CFG = ROOT / "data" / "config.json"
 UPLOADS = ROOT / "img" / "uploads"
 PIN_FILE = ROOT / ".admin_pin"
 MAX_UPLOAD = 8 * 1024 * 1024
@@ -72,6 +73,17 @@ def clean_slides(raw):
     return out
 
 
+def clean_cfg(c):
+    if not isinstance(c, dict):
+        raise ValueError("Bad settings")
+    num = re.sub(r"\D", "", str(c.get("whatsapp") or ""))
+    if num and not 8 <= len(num) <= 15:
+        raise ValueError("WhatsApp number must be 8 to 15 digits including country code, e.g. 919876543210")
+    return {"enabled": bool(c.get("enabled", True)), "whatsapp": num,
+            "welcome": clean(c.get("welcome"), 200) or "Hi! Choose what you would like and send your order to us on WhatsApp.",
+            "areas": clean(c.get("areas"), 300) or "Panjim, Mapusa, Margao, Vasco, Other"}
+
+
 class H(SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
         super().__init__(*a, directory=str(ROOT), **k)
@@ -127,6 +139,11 @@ class H(SimpleHTTPRequestHandler):
                 return self.send_json(json.loads(DATA.read_text(encoding="utf-8")))
             except Exception:
                 return self.send_json([])
+        if p == "/api/config":
+            try:
+                return self.send_json(json.loads(CFG.read_text(encoding="utf-8")))
+            except Exception:
+                return self.send_json({"enabled": True, "whatsapp": ""})
         parts = [x for x in p.split("/") if x]
         if any(x.startswith(".") or x.lower() in HIDDEN or x.endswith(".py") for x in parts):
             return self.send_error(404)
@@ -156,6 +173,20 @@ class H(SimpleHTTPRequestHandler):
             tmp.write_text(json.dumps(slides, indent=2, ensure_ascii=False), encoding="utf-8")
             tmp.replace(DATA)
             return self.send_json({"ok": True, "count": len(slides)})
+        if p == "/api/config":
+            if not self.authed():
+                return
+            body = self.read_body(MAX_JSON)
+            if body is None:
+                return
+            try:
+                cfg = clean_cfg(json.loads(body))
+            except (ValueError, json.JSONDecodeError) as e:
+                return self.send_json({"error": str(e)}, 400)
+            tmp = CFG.with_suffix(".tmp")
+            tmp.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
+            tmp.replace(CFG)
+            return self.send_json({"ok": True})
         if p == "/api/upload":
             if not self.authed():
                 return
