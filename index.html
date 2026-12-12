@@ -740,9 +740,60 @@ button.store{font:inherit;cursor:pointer;text-align:left}
 .qr .logo-dot img{width:100%;height:100%;object-fit:contain;display:block;border-radius:8px}
 .qr .logo-dot{width:46px;height:46px;margin:-23px 0 0 -23px;padding:3px;box-shadow:0 0 0 4px #fff}
 @media(max-width:600px){.qr>svg{width:150px;height:150px}}
+
+/* ---------- v7: big 3D logo + turtle intro ---------- */
+.brand img{width:78px!important;height:78px!important;margin:-12px 0 -14px;position:relative;z-index:3;filter:drop-shadow(0 10px 10px rgba(15,53,80,.35));box-shadow:none!important;transition:transform .5s cubic-bezier(.2,.9,.3,1.3);animation:brandfloat 5s ease-in-out infinite}
+.brand:hover img{transform:perspective(300px) rotateY(180deg) scale(1.1)}
+@keyframes brandfloat{50%{transform:translateY(-3px) rotate(-3deg)}}
+@media(max-width:600px){.brand img{width:56px!important;height:56px!important;margin:-6px 0 -8px}}
+footer .brand img{width:84px!important;height:84px!important;margin:0}
+#intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 38%,#fff 0,#DCEEFF 38%,#8EC5EE 100%);transition:opacity .7s .1s,visibility .7s .1s;cursor:pointer}
+#intro.out{opacity:0;visibility:hidden}
+#intro .rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 52%,rgba(255,206,64,.28) 0 7deg,transparent 7deg 16deg);animation:spinr 40s linear infinite;mask:radial-gradient(circle at 50% 52%,#000 0,transparent 62%);-webkit-mask:radial-gradient(circle at 50% 52%,#000 0,transparent 62%)}
+@keyframes spinr{to{transform:rotate(360deg)}}
+#intro .stage3d{position:relative;width:min(64vmin,440px);aspect-ratio:1;perspective:1100px;margin-top:-4vh}
+#intro .coin{position:absolute;inset:0;transform-style:preserve-3d;animation:rise 2.6s cubic-bezier(.2,.8,.25,1) both;will-change:transform}
+#intro .coin img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;backface-visibility:visible}
+#intro .coin img.ed{filter:brightness(.55) saturate(.8)}
+#intro .coin img.fr{filter:drop-shadow(0 30px 24px rgba(15,53,80,.4))}
+#intro .sheen{position:absolute;inset:0;border-radius:50%;transform:translateZ(14px);background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 48%,transparent 60%);background-size:250% 100%;animation:sheen 2.2s 1.7s ease-in-out both;mix-blend-mode:soft-light;pointer-events:none}
+@keyframes sheen{from{background-position:130% 0}to{background-position:-60% 0}}
+@keyframes rise{
+  0%{transform:translateY(70%) scale(.55) rotateX(65deg) rotateY(0)}
+  50%{transform:translateY(-6%) scale(1.08) rotateX(-10deg) rotateY(-24deg)}
+  72%{transform:translateY(1%) scale(.98) rotateX(5deg) rotateY(14deg)}
+  100%{transform:translateY(0) scale(1) rotateX(0) rotateY(0)}}
+#intro .water{position:absolute;left:-5%;right:-5%;bottom:0;height:44%;pointer-events:none}
+#intro .water svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+#intro .w1{animation:wv 6s linear infinite}#intro .w2{animation:wv 9s linear infinite reverse}
+@keyframes wv{to{transform:translateX(-12%)}}
+#intro .water{animation:sink 2.4s .5s cubic-bezier(.4,0,.2,1) both}
+@keyframes sink{0%{transform:translateY(0)}100%{transform:translateY(55%)}}
+#intro .rip{position:absolute;left:50%;top:60%;width:20vmin;height:6vmin;margin:-3vmin 0 0 -10vmin;border:3px solid rgba(255,255,255,.9);border-radius:50%;opacity:0;animation:rip 2s .3s ease-out 2}
+#intro .rip.b{animation-delay:.8s}
+@keyframes rip{0%{transform:scale(.3);opacity:.9}100%{transform:scale(5);opacity:0}}
+#intro .txt{position:absolute;bottom:13%;left:0;right:0;text-align:center;animation:fadeup .9s 1.8s both}
+#intro .txt b{display:block;font-family:'Fraunces',serif;font-size:clamp(2rem,6vw,3.6rem);color:var(--navy)}#intro .txt b i{color:var(--blue)}
+#intro .txt span{font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.8rem;color:#3d6b8c}
+#intro .skip{position:absolute;right:18px;top:16px;font-weight:800;font-size:.8rem;color:#3d6b8c;background:rgba(255,255,255,.7);border-radius:99px;padding:7px 14px}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#intro .bub{position:absolute;bottom:-20px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,.2));border:1px solid rgba(255,255,255,.8);animation:bubup linear infinite}
+@keyframes bubup{to{transform:translateY(-110vh)}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 </head>
 <body>
+<div id="intro" role="presentation" aria-hidden="true">
+  <div class="rays"></div>
+  <div class="stage3d" id="introStage"><div class="coin" id="introCoin">
+    <img class="ed" src="img/logo@2x.png" alt="" style="transform:translateZ(-18px)"><img class="ed" src="img/logo@2x.png" alt="" style="transform:translateZ(-12px)"><img class="ed" src="img/logo@2x.png" alt="" style="transform:translateZ(-6px)">
+    <img class="fr" src="img/logo@2x.png" alt="Dairy de Goa" style="transform:translateZ(0)"><div class="sheen"></div></div></div>
+  <div class="rip"></div><div class="rip b"></div>
+  <div class="water"><svg class="w2" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 60Q150 20 300 60T600 60T900 60T1200 60V200H0Z" fill="#6DB5E6" opacity=".85"/></svg><svg class="w1" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 90Q150 50 300 90T600 90T900 90T1200 90V200H0Z" fill="#2F7FC8"/></svg></div>
+  <div class="txt"><b>Dairy <i>de</i> Goa</b><span>Quality begins with honesty</span></div>
+  <span class="skip">Tap to skip</span>
+</div>
+
 <div class="spots"></div><div class="sunburst" aria-hidden="true"></div><div class="sea" aria-hidden="true"><i></i><i></i><i></i></div><div class="bubbles" id="bubbles" aria-hidden="true"></div>
 
 <!-- Logo symbol -->
@@ -1318,6 +1369,20 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else
 })();
 </script>
 
+<script>
+/* ---------- intro: turtle logo rises ---------- */
+(()=>{const it=document.getElementById('intro');if(!it)return;
+  let seen=false;try{seen=sessionStorage.getItem('ddg_intro')==='1'}catch(e){}
+  if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches||(location.hash&&location.hash!=='#home'&&location.hash!=='#')){it.remove();return}
+  for(let i=0;i<16;i++){const b=document.createElement('i');b.className='bub';const s=8+Math.random()*26;b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${4+Math.random()*5}s;animation-delay:${Math.random()*3}s`;it.appendChild(b)}
+  document.body.style.overflow='hidden';
+  const coin=document.getElementById('introCoin');let tilt=false;
+  setTimeout(()=>{tilt=true;coin.style.animation='none'},2700);
+  it.addEventListener('pointermove',e=>{if(!tilt)return;const r=it.getBoundingClientRect(),x=(e.clientX/r.width-.5),y=(e.clientY/r.height-.5);coin.style.transition='transform .15s';coin.style.transform=`rotateY(${x*50}deg) rotateX(${-y*40}deg)`});
+  let done=false;const end=()=>{if(done)return;done=true;try{sessionStorage.setItem('ddg_intro','1')}catch(e){}it.classList.add('out');document.body.style.overflow='';setTimeout(()=>it.remove(),900)};
+  it.addEventListener('click',end);setTimeout(end,4600);
+})();
+</script>
 <script>
 /* ---------- Cart + checkout (cash on delivery only) ---------- */
 window.ddgOrder=(()=>{
