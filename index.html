@@ -384,10 +384,120 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
   section{padding:80px 0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* =====================================================================
+   v3 · Sunny Goa theme: sunburst + sea, matching the turtle logo
+   ===================================================================== */
+:root{--blue:#1741B5;--sun:#FFC21A;--sky:#E6F3FC}
+body::before{background:linear-gradient(180deg,#C6E6FA 0%,#E4F4FD 36%,#FFF8E9 76%,#FFF3D6 100%)}
+.spots{display:none}
+.sunburst{position:fixed;left:72%;top:36%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;z-index:-1;pointer-events:none;will-change:transform;
+  background:repeating-conic-gradient(from 0deg,rgba(255,196,30,.26) 0 6deg,rgba(255,255,255,0) 6deg 14deg);
+  -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 14%,transparent 30%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 14%,transparent 30%);
+  animation:spin 160s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sea{position:fixed;left:0;right:0;bottom:0;height:24vh;min-height:130px;z-index:-1;pointer-events:none}
+.sea i{position:absolute;inset:0;background-repeat:repeat-x;background-size:1600px 100%;background-position:0 100%}
+.sea i:nth-child(1){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 200' preserveAspectRatio='none'%3E%3Cpath d='M0 95Q200 25 400 95T800 95T1200 95T1600 95V200H0Z' fill='%231741B5' fill-opacity='.16'/%3E%3C/svg%3E");animation:wv 26s linear infinite}
+.sea i:nth-child(2){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 200' preserveAspectRatio='none'%3E%3Cpath d='M0 120Q200 60 400 120T800 120T1200 120T1600 120V200H0Z' fill='%2338A3E8' fill-opacity='.2'/%3E%3C/svg%3E");animation:wv 18s linear infinite reverse}
+.sea i:nth-child(3){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 200' preserveAspectRatio='none'%3E%3Cpath d='M0 150Q200 105 400 150T800 150T1200 150T1600 150V200H0Z' fill='%23ffffff' fill-opacity='.85'/%3E%3C/svg%3E");animation:wv 12s linear infinite}
+@keyframes wv{to{background-position-x:-1600px}}
+.bubbles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bubbles i{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,.25) 60%,rgba(120,190,240,.25));border:1px solid rgba(255,255,255,.7);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) translateX(var(--dx,20px))}}
+.halo{background:radial-gradient(circle,rgba(255,255,255,.95) 0 34%,rgba(255,226,130,.75) 50%,rgba(255,194,26,0) 71%)!important;box-shadow:none!important}
+.hero h1 em,h2 em{color:var(--blue)}
+.eyebrow{border-color:#BFD9F2;color:var(--blue)}
+.btn-primary{background:var(--blue);box-shadow:0 16px 30px -12px rgba(23,65,181,.65)}
+.btn-primary:hover{background:#12328c}
+.marquee{background:var(--blue)}
+.tab.on,.tab:hover{background:var(--blue);border-color:var(--blue)}
+
+/* ---------- 3D carousel ---------- */
+.stars{padding:80px 0 70px;overflow:hidden}
+.stars .head{text-align:center;max-width:760px;margin:0 auto}
+.stars .head .lead{margin-inline:auto}
+.car{--acc:#1741B5;display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;margin-top:26px}
+.car-stage{position:relative;height:540px;perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.car-stage:active{cursor:grabbing}
+.car-stage::after{content:"";position:absolute;left:50%;bottom:34px;width:460px;max-width:90%;height:50px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(15,53,80,.32),transparent 70%);filter:blur(5px);z-index:0}
+.car-ring{position:absolute;left:50%;top:48%;width:0;height:0;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.2,.85,.2,1)}
+.sl{position:absolute;width:340px;height:410px;margin:-205px 0 0 -170px;border-radius:26px;border:7px solid #fff;background:#fff;overflow:hidden;
+  box-shadow:0 34px 50px -24px rgba(15,53,80,.6),0 0 0 1px rgba(15,53,80,.06);opacity:var(--o,1);transition:opacity .6s,filter .6s;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sl:not(.on){filter:saturate(.8) brightness(.96)}
+.sl .bgb{position:absolute;inset:-30px;background:var(--bg) center/cover;filter:blur(22px) saturate(1.3)}
+.sl img{position:relative;width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 14px 16px rgba(15,53,80,.35))}
+.sl .tg{position:absolute;top:14px;left:14px;z-index:3;background:var(--acc,#1741B5);color:#fff;font-weight:800;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:99px;box-shadow:0 8px 14px -8px rgba(0,0,0,.5)}
+.sl .gl{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 100%)}
+.car-nav{position:absolute;top:48%;z-index:5;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:1.3rem;font-weight:800;box-shadow:0 14px 26px -12px rgba(15,53,80,.55);cursor:pointer;transition:.2s}
+.car-nav:hover{background:var(--blue);color:#fff;transform:scale(1.1)}
+#carPrev{left:2%}#carNext{right:2%}
+.car-dots{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;z-index:5}
+.car-dots button{width:11px;height:11px;border-radius:99px;border:0;background:rgba(15,53,80,.25);cursor:pointer;transition:.3s;padding:0}
+.car-dots button.on{width:34px;background:var(--acc)}
+.car-info{padding:6px 10px 6px 0}
+.car-info .k{display:inline-block;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;color:var(--acc)}
+.car-info .t{font-size:clamp(1.9rem,3.6vw,3rem);margin:10px 0 16px;letter-spacing:-.02em}
+.car-info .st{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.car-info .v{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(3.4rem,7vw,5.6rem);line-height:.95;color:var(--acc);letter-spacing:-.03em}
+.car-info .l{font-weight:800;font-size:1.1rem;color:var(--navy);max-width:20ch;line-height:1.25}
+.car-info .u{list-style:none;display:grid;gap:11px;margin:0 0 26px}
+.car-info .u li{position:relative;padding-left:40px;font-weight:700;font-size:1.05rem}
+.car-info .u li::before{content:"✓";position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:.9rem;box-shadow:0 8px 14px -8px var(--acc)}
+.car-info .cta{background:var(--acc)}
+.car-info.go>*{animation:cup .7s cubic-bezier(.2,.8,.2,1) backwards}
+.car-info.go>*:nth-child(2){animation-delay:.06s}.car-info.go>*:nth-child(3){animation-delay:.12s}.car-info.go>*:nth-child(4){animation-delay:.18s}.car-info.go>*:nth-child(5){animation-delay:.26s}
+.car-info.go .u li{animation:cup .6s cubic-bezier(.2,.8,.2,1) backwards}
+.car-info.go .u li:nth-child(1){animation-delay:.2s}.car-info.go .u li:nth-child(2){animation-delay:.28s}.car-info.go .u li:nth-child(3){animation-delay:.36s}.car-info.go .u li:nth-child(4){animation-delay:.44s}.car-info.go .u li:nth-child(5){animation-delay:.52s}
+@keyframes cup{from{opacity:0;transform:translateY(22px)}}
+@media(max-width:960px){.car{grid-template-columns:1fr}.car-stage{height:430px}.sl{width:260px;height:330px;margin:-165px 0 0 -130px}.car-info{text-align:left;padding:0 4px}.stars{padding:50px 0}}
+
+/* ---------- realistic catalogue ---------- */
+.grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px}
+.card{padding:14px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.9);box-shadow:0 22px 40px -28px rgba(15,53,80,.55);transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,box-shadow .3s}
+@media(hover:hover){.card:hover{transform:perspective(1000px) translateY(-10px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 38px 60px -30px rgba(15,53,80,.7)}}
+.card .pic{height:auto;aspect-ratio:1/1;border-radius:20px;display:block;background:#fff;position:relative;overflow:hidden;cursor:zoom-in}
+.card .pic::before{content:"";position:absolute;inset:-26px;background:var(--bgimg) center/cover;filter:blur(20px) saturate(1.35)}
+.card .pic img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 18px 16px rgba(15,53,80,.4));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.card:hover .pic img{transform:scale(1.09)}
+.card .pic .tag{position:absolute;z-index:3;top:12px;left:12px}
+.card .pic .zoom{position:absolute;z-index:3;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:1rem;box-shadow:0 8px 16px -8px rgba(0,0,0,.5);opacity:0;transform:scale(.8);transition:.3s}
+.card:hover .zoom{opacity:1;transform:none}
+.card .gl{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.5),transparent 45%);opacity:0;transition:opacity .3s}
+.card:hover .gl{opacity:1}
+.card .art{display:none}
+.price.call{font-size:1rem;color:var(--blue)}
+.add{background:var(--blue)!important}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:8px;border-radius:20px}.card .pic{height:auto;aspect-ratio:1/1.1;border-radius:14px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+
+/* quick view */
+.qv{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(8,28,48,.72);backdrop-filter:blur(8px)}
+.qv.open{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.qv-box{position:relative;display:grid;grid-template-columns:1.1fr 1fr;width:min(1040px,100%);max-height:92vh;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 50px 100px -30px rgba(0,0,0,.7);animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}
+.qv-img{position:relative;min-height:380px;overflow:hidden;cursor:zoom-in;background:#fff}
+.qv-img::before{content:"";position:absolute;inset:-30px;background:var(--bgimg) center/cover;filter:blur(26px) saturate(1.3)}
+.qv-img img{position:relative;width:100%;height:100%;max-height:92vh;object-fit:contain;display:block;transition:transform .35s ease-out}
+.qv-img.z{cursor:zoom-out}.qv-img.z img{transform:scale(2.2)}
+.qv-body{padding:38px 34px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.qv-body .k{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--blue)}
+.qv-body h3{font-size:clamp(1.8rem,3vw,2.5rem)}
+.qv-body ul{list-style:none;display:grid;gap:10px;margin:8px 0 14px}
+.qv-body li{position:relative;padding-left:34px;font-weight:700}
+.qv-body li::before{content:"✓";position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:.8rem}
+.qv-x{position:absolute;right:14px;top:14px;z-index:5;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:1.2rem;font-weight:800;cursor:pointer;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+.qv-body .cta-row{margin-top:auto}
+.wa{position:fixed;right:18px;bottom:18px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 16px 30px -10px rgba(37,211,102,.7);transition:.25s}
+.wa:hover{transform:scale(1.1) rotate(-6deg)}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;animation:ping 2.4s ease-out infinite;z-index:-1}
+@keyframes ping{to{transform:scale(1.7);opacity:0}}
+.wa svg{width:32px;height:32px}
+@media(max-width:800px){.qv-box{grid-template-columns:1fr;overflow:auto}.qv-img{min-height:300px;height:44vh}.qv-body{padding:24px 22px}.wa{width:52px;height:52px;bottom:76px}}
 </style>
 </head>
 <body>
-<div class="spots"></div>
+<div class="spots"></div><div class="sunburst" aria-hidden="true"></div><div class="sea" aria-hidden="true"><i></i><i></i><i></i></div><div class="bubbles" id="bubbles" aria-hidden="true"></div>
 
 <!-- Logo symbol -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -425,7 +535,7 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
 <header id="top">
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="Dairy de Goa home">
-      <img src="img/logo.png" alt="Dairy de Goa logo">
+      <img src="img/logo@2x.png" alt="Dairy de Goa logo">
       <span><b>Dairy <i>de</i> Goa</b><small>Farm fresh · Since 2007</small></span>
     </a>
     <nav class="links">
@@ -461,6 +571,28 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
     </div>
   </div>
   <div class="scroll-hint"><span></span>Scroll</div>
+</section>
+
+<!-- 3D CAROUSEL (managed from /admin.html) -->
+<section class="stars" id="stars" data-bottle="hide">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">⭐ Our stars</span>
+      <h2>Made to be <em>loved</em>, one spoon at a time.</h2>
+      <p class="lead">Swipe, drag or tap through the products Goa can't stop talking about.</p></div>
+    <div class="car" id="car">
+      <div class="car-stage" id="carStage" aria-roledescription="carousel" aria-label="Featured products">
+        <div class="car-ring" id="carRing"></div>
+        <button class="car-nav" id="carPrev" aria-label="Previous">‹</button><button class="car-nav" id="carNext" aria-label="Next">›</button>
+        <div class="car-dots" id="carDots"></div>
+      </div>
+      <div class="car-info go" id="carInfo" aria-live="polite">
+        <span class="k"></span><h3 class="t"></h3>
+        <div class="st"><span class="v"></span><span class="l"></span></div>
+        <ul class="u"></ul>
+        <a class="btn btn-primary cta" href="#products"></a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div>
@@ -715,7 +847,7 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
   <div class="wrap">
     <div class="f-grid">
       <div>
-        <div class="brand"><img src="img/logo.png" alt="Dairy de Goa logo"><span><b>Dairy <i>de</i> Goa</b><small>Farm fresh · Since 2007</small></span></div>
+        <div class="brand"><img src="img/logo@2x.png" alt="Dairy de Goa logo"><span><b>Dairy <i>de</i> Goa</b><small>Farm fresh · Since 2007</small></span></div>
         <p style="margin-top:18px;max-width:34ch">Pure, farm-fresh dairy from Goa, delivered before you wake up.</p>
       </div>
       <div><h4>Shop</h4><ul><li><a href="#products">Milk</a></li><li><a href="#products">Matka Dahi</a></li><li><a href="#products">Yogurt</a></li></ul></div>
@@ -725,24 +857,31 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
     <div class="copy-r"><span>© 2026 Dairy de Goa. All rights reserved.</span><span>Made with 🥛 in Goa</span></div>
   </div>
 </footer>
+<div class="qv" id="qv" role="dialog" aria-modal="true" aria-label="Product details"><div class="qv-box">
+  <button class="qv-x" aria-label="Close">✕</button>
+  <div class="qv-img" title="Click to zoom"><img src="" alt=""></div>
+  <div class="qv-body"><span class="k"></span><h3></h3><div class="sub" style="color:var(--muted);font-weight:700"></div><p class="d" style="color:var(--muted)"></p><ul></ul>
+    <div class="cta-row"><a class="btn btn-primary wa-o" target="_blank" rel="noopener">Order on WhatsApp</a><a class="btn btn-ghost" href="tel:+919764503798">📞 Call 97645 03798</a></div></div>
+</div></div>
+<a class="wa" href="https://wa.me/919764503798?text=Hi%20Dairy%20de%20Goa!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.800 1.500 5.600 1.500 7 0 12.600-5.600 12.600-12.500S23 3 16 3zm0 22.800c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.400 1.200 1.200-4.300-.3-.4a10 10 0 1 1 8.900 5.100zm5.500-7.500c-.3-.2-1.800-.9-2.100-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100a8.200 8.200 0 0 1-4.100-3.600c-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.200 2.200 3.400 5.300 4.700 2 .8 2.700.9 3.700.7.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400-.1-.1-.3-.2-.6-.3z"/></svg></a>
 <div class="toast" id="toast"></div>
 
 <script>
 /* ---------- products ---------- */
 const P=[
- {n:'Fresh Cow Milk',s:'1 L bottle · yellow cap',c:'milk',img:'poster-milk',bp:'58.6% 44%',bs:'330% auto',bg:'#DFF1FB',t:'Bestseller'},
- {n:'Whole Buffalo Milk',s:'1 L bottle · blue cap',c:'milk',img:'poster-milk',bp:'93% 44%',bs:'330% auto',bg:'#DFF1FB',t:'Rich & creamy'},
- {n:'Matka Dahi',s:'Traditional earthen pot',c:'dahi',img:'poster-dahi',bp:'62% 65%',bs:'170% auto',bg:'#E8F3DC',t:'Traditional'},
- {n:'Plain Yogurt',s:'200 g · Cup of Health',c:'yogurt',img:'yogurt-plain',bp:'40% 50%',bs:'cover',bg:'#FFF1D0',t:'The Original'},
- {n:'Greek Yogurt',s:'Strawberry',c:'yogurt',img:'yogurt-greek',bp:'50% 50%',bs:'cover',bg:'#DFF1FB',t:'New'},
- {n:"Yo'Sip Stirred Yogurt",s:'Lychee · natural flavour',c:'yogurt',img:'yogurt-yosip',bp:'30% 35%',bs:'cover',bg:'#FBE3E0',t:'Drinkable'}
+ {n:'Fresh Cow Milk',s:'1 L bottle · yellow cap',c:'milk',img:'milk-cow',t:'Bestseller',d:'Pure, fresh milk from local Goan farms, hygienically processed and delivered to your door.',u:['100% pure, no preservatives, no additives','Rich in calcium and essential nutrients','Fresh from local farms','Home delivery across Goa']},
+ {n:'Whole Buffalo Milk',s:'1 L bottle · blue cap',c:'milk',img:'milk-buffalo',t:'Rich & creamy',d:'Thick, creamy whole buffalo milk. The kind your chai has been missing.',u:['Whole milk, naturally rich','100% pure, no preservatives, no additives','Hygienically processed for your family','Trusted by Goan families']},
+ {n:'Matka Dahi',s:'Traditional earthen pot',c:'dahi',img:'dahi-matka',t:'Traditional',d:'Set in a real clay matka for that earthy, mildly tangy taste. Traditional taste, naturally yours.',u:['Made from pure and fresh milk','Rich in calcium and protein','Good for digestion','Boosts immunity and gut health']},
+ {n:'Plain Yogurt',s:'200 g cup · Cup of Health',c:'yogurt',img:'yogurt-plain',t:'The Original',d:'The original probiotic yogurt. Yogurt daily, happy belly.',u:['Live culture in every cup','Made from milk and milk solids','Creamy, tangy, never watery','Available at major stores']},
+ {n:'Greek Yogurt',s:'Strawberry',c:'yogurt',img:'yogurt-greek',t:'New',d:'Thick, spoon-standing Greek yogurt swirled with sweet strawberry.',u:['Thick and creamy','Real strawberry taste','A snack your gut will love','Available at major stores']},
+ {n:"Yo'Sip Stirred Yogurt",s:'Lychee · natural flavour',c:'yogurt',img:'yogurt-yosip',t:'Drinkable',d:'Smooth, stirred yogurt you can sip, in natural lychee flavour.',u:['Stirred smooth and sip-able','Natural lychee flavour','Live culture','Cool, fruity and light']}
 ];
 const grid=document.getElementById('grid');let cart=0;
 function render(f){
-  grid.innerHTML=P.filter(x=>f==='all'||x.c===f).map((x,i)=>`
-   <article class="card" style="--d:${i*.05}s"><div class="pic" style="background:${x.bg}">${x.t?`<span class="tag" style="filter:none;transform:none">${x.t}</span>`:''}<span class="art" role="img" aria-label="${x.n}" style="background:url(img/${x.img}.jpg) ${x.bp}/${x.bs} no-repeat"></span></div>
+  grid.innerHTML=P.map((x,i)=>({x,i})).filter(o=>f==='all'||o.x.c===f).map(({x,i},k)=>`
+   <article class="card" data-i="${i}" style="--d:${k*.06}s"><div class="pic" style="--bgimg:url(img/hd/${x.img}.jpg)" role="button" tabindex="0" aria-label="Quick view ${x.n}">${x.t?`<span class="tag" style="filter:none;transform:none">${x.t}</span>`:''}<img src="img/hd/${x.img}.jpg" alt="${x.n}" loading="lazy" draggable="false"><span class="zoom">⤢</span></div>
    <h3>${x.n}</h3><div class="sub">${x.s}</div>
-   <div class="row"><div class="price call">Call to order</div><button class="add" aria-label="Add ${x.n}" data-n="${x.n}">+</button></div></article>`).join('');
+   <div class="row"><div class="price call">Call to order</div><button class="add" aria-label="Add ${x.n}" data-n="${x.n}">+</button></div><i class="gl"></i></article>`).join('');
 }
 function tilt(el){
   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -768,8 +907,33 @@ function setF(f){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle
 document.getElementById('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)setF(t.dataset.f)});
 document.querySelectorAll('.cat').forEach(c=>c.addEventListener('click',()=>{setF(c.dataset.filter);location.hash='#products'}));
 render('all');
-const catArt={milk:['poster-milk','58.6% 43%','330% auto'],dahi:['poster-dahi','62% 67%','170% auto'],yogurt:['yogurt-plain','40% 50%','cover']};
-document.querySelectorAll('.cat').forEach(c=>{const a=catArt[c.dataset.filter];if(a){const i=c.querySelector('.ico');i.style.background=`url(img/${a[0]}.jpg) ${a[1]}/${a[2]} no-repeat`}});
+const catArt={milk:'milk-cow',dahi:'dahi-matka',yogurt:'yogurt-plain'};
+document.querySelectorAll('.cat').forEach(c=>{const a=catArt[c.dataset.filter];if(a)c.querySelector('.ico').style.background=`url(img/hd/${a}.jpg) center/cover no-repeat`});
+
+/* tilt + glare on product cards */
+if(matchMedia('(hover:hover)').matches){
+ grid.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   c.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');c.style.setProperty('--gx',(x*100)+'%');c.style.setProperty('--gy',(y*100)+'%')});
+ grid.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
+}
+/* quick view */
+const qv=document.getElementById('qv'),WA='919764503798';
+function openQV(i){const x=P[i];qv.querySelector('.qv-img').style.setProperty('--bgimg',`url(img/hd/${x.img}.jpg)`);
+  const im=qv.querySelector('.qv-img img');im.src='img/hd/'+x.img+'.jpg';im.alt=x.n;qv.querySelector('.qv-img').classList.remove('z');im.style.transformOrigin='50% 50%';
+  qv.querySelector('.k').textContent=x.t||'Dairy de Goa';qv.querySelector('h3').textContent=x.n;qv.querySelector('.sub').textContent=x.s;qv.querySelector('.d').textContent=x.d;
+  qv.querySelector('ul').innerHTML=x.u.map(u=>`<li>${u}</li>`).join('');
+  qv.querySelector('.wa-o').href=`https://wa.me/${WA}?text=${encodeURIComponent('Hi Dairy de Goa! I would like to order '+x.n)}`;
+  qv.classList.add('open');document.body.style.overflow='hidden';qv.querySelector('.qv-x').focus()}
+function closeQV(){qv.classList.remove('open');document.body.style.overflow=''}
+grid.addEventListener('click',e=>{if(e.target.closest('.add'))return;const p=e.target.closest('.pic');if(p)openQV(+p.closest('.card').dataset.i)});
+grid.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const p=e.target.closest('.pic');if(p){e.preventDefault();openQV(+p.closest('.card').dataset.i)}}});
+qv.addEventListener('click',e=>{if(e.target===qv||e.target.closest('.qv-x'))closeQV()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeQV()});
+const qi=qv.querySelector('.qv-img');qi.addEventListener('click',()=>qi.classList.toggle('z'));
+qi.addEventListener('pointermove',e=>{if(!qi.classList.contains('z'))return;const r=qi.getBoundingClientRect();qi.querySelector('img').style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%'});
+/* floating bubbles */
+(()=>{const b=document.getElementById('bubbles');if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(let i=0;i<16;i++){const e=document.createElement('i'),s=8+Math.random()*30;e.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${14+Math.random()*18}s;animation-delay:${-Math.random()*20}s;--dx:${(Math.random()-.5)*120}px;opacity:${.35+Math.random()*.5}`;b.appendChild(e)}})();
 
 /* ---------- calculator ---------- */
 let per=68,days=30,qty=1,name='Full cream';
@@ -822,6 +986,72 @@ const co=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return
 document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
 </script>
 
+<script>
+/* ---------- owner-managed 3D carousel ---------- */
+(()=>{
+const sec=document.getElementById('stars'),ring=document.getElementById('carRing'),stage=document.getElementById('carStage'),info=document.getElementById('carInfo'),dotsEl=document.getElementById('carDots'),car=document.getElementById('car');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let S=[],pos=0,idx=0,step=72,R=270,timer=null,hover=false,drag=null,seen=true;
+const mod=(a,n)=>((a%n)+n)%n;
+async function load(){for(const u of ['api/slides','data/slides.json']){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j))return j}}catch(e){}}return[]}
+function cardW(){return stage.clientWidth<520?260:340}
+function build(){
+  ring.innerHTML=S.map((s,i)=>`<div class="sl" data-i="${i}" style="--bg:url('${esc(s.image)}')"><i class="bgb"></i><img src="${esc(s.image)}" alt="${esc(s.title)}" ${i<3?'':'loading="lazy"'} draggable="false"><span class="tg">${esc(s.tag)}</span><i class="gl"></i></div>`).join('');
+  dotsEl.innerHTML=S.map((s,i)=>`<button aria-label="Show ${esc(s.kicker||s.title)}" data-d="${i}"></button>`).join('');
+  layout();
+}
+function layout(){
+  const w=cardW(),n=Math.max(S.length,3);step=360/n;R=Math.round(w/2/Math.tan(Math.PI/n)*1.2+34);
+  ring.querySelectorAll('.sl').forEach((el,i)=>{el.style.transform=`rotateY(${i*step}deg) translateZ(${R}px)`});
+  apply(false);
+}
+function apply(animate=true){
+  const a=S.length>=3?pos:idx;
+  ring.style.transition=animate?'':'none';
+  ring.style.transform=`translateZ(${-R}px) rotateY(${-a*step}deg)`;
+  ring.querySelectorAll('.sl').forEach((el,i)=>{const d=Math.min(mod(i-idx,S.length),mod(idx-i,S.length));
+    el.style.setProperty('--o',d===0?1:d===1?.9:.5);el.classList.toggle('on',d===0)});
+  dotsEl.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===idx));
+}
+function count(el,txt){
+  const m=String(txt).match(/^([^\d]*)([\d][\d,.]*)(.*)$/);if(!m||reduce){el.textContent=txt;return}
+  const raw=m[2],hasC=raw.includes(','),dec=(raw.split('.')[1]||'').length,end=parseFloat(raw.replace(/,/g,''));let t0=null;
+  const f=t=>{t0??=t;const k=Math.min((t-t0)/1100,1),v=end*(1-Math.pow(1-k,3));
+    el.textContent=m[1]+(hasC?v.toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec}):v.toFixed(dec))+m[3];if(k<1)requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+}
+function show(){
+  const s=S[idx];car.style.setProperty('--acc',s.accent||'#1741B5');
+  info.querySelector('.k').textContent=s.kicker||'';
+  info.querySelector('.t').textContent=s.title;
+  info.querySelector('.l').textContent=s.stat?.label||'';
+  info.querySelector('.u').innerHTML=(s.usps||[]).map(u=>`<li>${esc(u)}</li>`).join('');
+  const a=info.querySelector('.cta');a.textContent=(s.cta?.label||'Order now')+' →';a.href=s.cta?.link||'#products';
+  const st=info.querySelector('.st');st.style.display=s.stat?.value?'':'none';
+  info.classList.remove('go');void info.offsetWidth;info.classList.add('go');
+  if(s.stat?.value)count(info.querySelector('.v'),s.stat.value);
+}
+function go(d){if(S.length<2)return;if(S.length>=3)pos+=d;idx=mod(idx+d,S.length);if(S.length<3)pos=idx;apply();show();restart()}
+function to(i){if(i===idx)return;let d=mod(i-idx,S.length);if(d>S.length/2)d-=S.length;go(d)}
+function restart(){clearInterval(timer);if(reduce||S.length<2)return;timer=setInterval(()=>{if(!hover&&!drag&&seen&&!document.hidden)go(1)},6500)}
+document.getElementById('carPrev').onclick=()=>go(-1);document.getElementById('carNext').onclick=()=>go(1);
+dotsEl.onclick=e=>{const b=e.target.closest('[data-d]');if(b)to(+b.dataset.d)};
+ring.addEventListener('click',e=>{const s=e.target.closest('.sl');if(s&&!drag?.moved){const i=+s.dataset.i;if(i!==idx)to(i)}});
+stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,moved:false,base:S.length>=3?pos:idx};stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6)drag.moved=true;
+  if(drag.moved){ring.style.transition='none';ring.style.transform=`translateZ(${-R}px) rotateY(${-drag.base*step+dx*.25}deg)`}});
+const end=e=>{if(!drag)return;const dx=e.clientX-drag.x,m=drag.moved;apply(true);if(m&&Math.abs(dx)>50)go(dx<0?1:-1);setTimeout(()=>drag=null,0)};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+car.addEventListener('mouseenter',()=>hover=true);car.addEventListener('mouseleave',()=>hover=false);
+addEventListener('keydown',e=>{if(!sec.offsetParent)return;const r=sec.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+new IntersectionObserver(es=>seen=es[0].isIntersecting).observe(sec);
+addEventListener('resize',layout);
+load().then(list=>{S=list.filter(s=>s&&s.visible!==false&&s.image&&s.title);if(!S.length){sec.remove();return}
+  build();show();apply(false);restart()});
+})();
+</script>
+
 <script type="module">
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -830,146 +1060,192 @@ const host=document.getElementById('stage');
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){host.remove();throw e}
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 host.appendChild(renderer.domElement);
 
 const scene=new THREE.Scene();
 const pm=new THREE.PMREMGenerator(renderer);
-scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
-const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0.2,9);
+scene.environment=pm.fromScene(new RoomEnvironment(),0.03).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,.5,10.5);cam.lookAt(0,.05,0);
 
-scene.add(new THREE.AmbientLight(0xffffff,.6));
-const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(3,5,4);scene.add(key);
-const rim=new THREE.DirectionalLight(0x9fe7e4,1.6);rim.position.set(-4,2,-3);scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xdff2ff,0xffe9c2,.7));
+const key=new THREE.DirectionalLight(0xfff3dd,2.6);key.position.set(3.5,6,5);key.castShadow=true;
+key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-5,right:5,top:6,bottom:-4,near:.5,far:25});
+key.shadow.bias=-.0004;key.shadow.normalBias=.03;key.shadow.radius=6;scene.add(key);
+const rim=new THREE.DirectionalLight(0x8fd4ff,2.0);rim.position.set(-5,2.5,-3);scene.add(rim);
+const fill=new THREE.PointLight(0xffd9a0,18,14);fill.position.set(-3,.5,4);scene.add(fill);
 
 const rig=new THREE.Group();scene.add(rig);
-
-/* two plastic milk bottles that collide and splash */
 const pair=new THREE.Group();rig.add(pair);
-const FLOOR=-1.74, HIT=[0,.7,0];
-const bodyP=[[0,-1.7],[.46,-1.7],[.54,-1.62],[.56,-1.45],[.56,.85],[.52,1.2],[.34,1.5],[.25,1.72],[.25,1.88],[.0,1.88]].map(p=>new THREE.Vector2(p[0],p[1]));
-const bodyGeo=new THREE.LatheGeometry(bodyP,64);
-const bodyMat=()=>new THREE.MeshPhysicalMaterial({color:0xfffaf0,roughness:.3,clearcoat:.9,clearcoatRoughness:.15,sheen:1,sheenColor:new THREE.Color(0xdff3ff),emissive:0xfff3dc,emissiveIntensity:.16});
-const logoImg=new Image();logoImg.src='img/logo.png';
-function labelTex(col,name,logo){
-  const c=document.createElement('canvas');c.width=1024;c.height=470;const g=c.getContext('2d');
-  g.fillStyle='#FFFDF8';g.fillRect(0,0,1024,470);
-  g.fillStyle=col;g.fillRect(0,0,250,470);g.fillRect(774,0,250,470);
-  g.fillStyle='#fff';g.globalAlpha=.25;g.beginPath();g.arc(60,90,60,0,7);g.arc(950,380,70,0,7);g.fill();g.globalAlpha=1;
-  if(logo&&logo.complete&&logo.naturalWidth){g.save();g.beginPath();g.arc(512,128,118,0,7);g.clip();g.drawImage(logo,394,10,236,236);g.restore()}
-  g.textAlign='center';g.fillStyle='#0F3550';
-  g.font='700 66px Fraunces, Georgia, serif';g.fillText('Dairy de Goa',512,320);
-  g.fillStyle=col;const w=Math.max(300,name.length*24+60);
-  g.beginPath();g.roundRect(512-w/2,340,w,56,28);g.fill();
-  g.fillStyle='#fff';g.font='800 32px Nunito, sans-serif';g.fillText(name,512,380);
-  g.fillStyle='#0F3550';g.font='800 22px Nunito, sans-serif';g.fillText('PURE · FRESH · HEALTHY',512,436);
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;
+const FLOOR=-1.7,HIT=[0,.75,0],V2=THREE.Vector2;
+
+/* soft floor shadow */
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.ShadowMaterial({opacity:.24}));
+floor.rotation.x=-Math.PI/2;floor.position.y=FLOOR-.005;floor.receiveShadow=true;pair.add(floor);
+
+/* ---------- realistic ribbed HDPE milk bottle ---------- */
+function profile(){
+  const pts=[new V2(0,FLOOR)];
+  for(let y=FLOOR;y<=.95;y+=.02){
+    let r=.56;
+    if(y<FLOOR+.12)r=.44+(y-FLOOR)/.12*.12;                         /* base chamfer */
+    const g0=-1.45,g1=-.3;
+    if(y>g0&&y<g1){const k=(y-g0)/(g1-g0);r-=.03*Math.sin(Math.PI*k)*(1-Math.cos(k*Math.PI*8))/2}  /* ripples */
+    pts.push(new V2(r,y));
+  }
+  for(let t=0;t<=1.001;t+=.04){const s=t*t*(3-2*t);pts.push(new V2(.56-.30*s,.95+.62*t))}   /* shoulder */
+  [[.26,1.62],[.31,1.64],[.31,1.69],[.26,1.71],[.26,1.88],[0,1.88]].forEach(p=>pts.push(new V2(p[0],p[1])));
+  return pts;
 }
-function makeBottle(capCol,labCol,name){
+const bodyGeo=new THREE.LatheGeometry(profile(),128);
+function capGeo(){
+  const g=new THREE.LatheGeometry([[0,1.84],[.27,1.84],[.285,1.87],[.285,2.13],[.265,2.16],[0,2.16]].map(p=>new V2(p[0],p[1])),96);
+  const p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),y=p.getY(i),r=Math.hypot(x,z);
+    if(r>.27&&y>1.86&&y<2.12){const f=1+.045*Math.pow(Math.max(0,Math.sin(Math.atan2(z,x)*44)),.6);p.setX(i,x*f);p.setZ(i,z*f)}}
+  g.computeVertexNormals();return g;
+}
+const capG=capGeo();
+const logoImg=new Image();logoImg.src='img/logo@2x.png';
+function labelTex(col,col2,name,logo){
+  const W=2048,H=940,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.fillStyle='#FFFFFF';g.fillRect(0,0,W,H);
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,col);gr.addColorStop(1,col2);
+  g.fillStyle=gr;g.fillRect(0,0,500,H);g.fillRect(W-500,0,500,H);
+  g.fillStyle='#BFE0F7';g.beginPath();g.moveTo(1150,0);g.lineTo(1550,0);g.lineTo(1550,420);g.closePath();g.fill();
+  g.fillStyle='#fff';g.globalAlpha=.22;[[110,140,90],[1930,760,120],[300,780,70]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()});g.globalAlpha=1;
+  /* wave */
+  g.fillStyle='#1741B5';g.beginPath();g.moveTo(500,H);for(let x=500;x<=W-500;x+=8)g.lineTo(x,860+Math.sin(x/70)*14);g.lineTo(W-500,H);g.fill();
+  if(logo&&logo.complete&&logo.naturalWidth){g.save();g.beginPath();g.arc(800,370,230,0,7);g.clip();g.drawImage(logo,570,140,460,460);g.restore();
+    g.lineWidth=10;g.strokeStyle='#fff';g.beginPath();g.arc(800,370,230,0,7);g.stroke()}
+  g.textAlign='center';g.fillStyle='#0F3550';
+  g.font='700 150px Fraunces, Georgia, serif';g.fillText('Dairy',1250,300);
+  g.font='italic 500 92px Fraunces, Georgia, serif';g.fillStyle='#1741B5';g.fillText('de Goa',1260,400);
+  g.fillStyle=col;const w=Math.max(560,name.length*44+100);g.beginPath();g.roundRect(1150-w/2+90,470,w,100,50);g.fill();
+  g.fillStyle='#fff';g.font='800 58px Nunito, sans-serif';g.fillText(name,1240,540);
+  g.fillStyle='#0F3550';g.font='800 40px Nunito, sans-serif';g.fillText('PURE · FRESH · HEALTHY',1240,670);
+  g.font='700 32px Nunito, sans-serif';g.fillStyle='#fff';g.fillText('100% PURE & NATURAL · NO PRESERVATIVES',1240,800);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=16;return t;
+}
+function makeBottle(capCol,labCol,labCol2,name){
   const g=new THREE.Group();
-  g.add(new THREE.Mesh(bodyGeo,bodyMat()));
-  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.34,40),new THREE.MeshStandardMaterial({color:capCol,metalness:.1,roughness:.35}));
-  cap.position.y=2.02;g.add(cap);
-  const lab=new THREE.Mesh(new THREE.CylinderGeometry(.572,.572,1.3,64,1,true,-Math.PI*.8,Math.PI*1.6),new THREE.MeshStandardMaterial({map:labelTex(labCol,name,null),roughness:.5,side:THREE.DoubleSide}));
-  lab.position.y=-.2;g.add(lab);
-  const redraw=()=>{lab.material.map=labelTex(labCol,name,logoImg);lab.material.needsUpdate=true};
-  logoImg.addEventListener('load',redraw);document.fonts.ready.then(redraw);
+  const body=new THREE.Mesh(bodyGeo,new THREE.MeshPhysicalMaterial({color:0xfdfbf5,roughness:.36,clearcoat:1,clearcoatRoughness:.1,sheen:.7,sheenRoughness:.4,sheenColor:new THREE.Color(0xd6ecff),emissive:0xfff1d6,emissiveIntensity:.14,envMapIntensity:1.1}));
+  body.castShadow=true;body.receiveShadow=true;g.add(body);
+  const cap=new THREE.Mesh(capG,new THREE.MeshPhysicalMaterial({color:capCol,roughness:.38,clearcoat:.8,clearcoatRoughness:.2,envMapIntensity:1}));
+  cap.castShadow=true;g.add(cap);
+  const tam=new THREE.Mesh(new THREE.TorusGeometry(.275,.022,12,64),new THREE.MeshPhysicalMaterial({color:capCol,roughness:.5}));
+  tam.rotation.x=Math.PI/2;tam.position.y=1.81;g.add(tam);
+  const lab=new THREE.Mesh(new THREE.CylinderGeometry(.567,.567,1.2,96,1,true,-Math.PI*.8,Math.PI*1.6),
+    new THREE.MeshPhysicalMaterial({map:labelTex(labCol,labCol2,name,null),roughness:.42,clearcoat:.6,clearcoatRoughness:.2,side:THREE.DoubleSide}));
+  lab.position.y=.38;lab.castShadow=false;g.add(lab);
+  const redraw=()=>{lab.material.map=labelTex(labCol,labCol2,name,logoImg);lab.material.needsUpdate=true};
+  logoImg.addEventListener('load',redraw);document.fonts.ready.then(redraw);if(logoImg.complete)redraw();
+  /* condensation beads */
+  const n=90,beads=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,12),
+    new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0,clearcoat:1,transparent:true,opacity:.5,envMapIntensity:2.4}),n);
+  const d=new THREE.Object3D();
+  for(let i=0;i<n;i++){const a=(Math.random()-.5)*Math.PI*1.5,upper=Math.random()<.45;
+    const y=upper?-.3-Math.random()*1.1:-.3-Math.random()*1.3,r=.565;
+    d.position.set(Math.sin(a)*r,y,Math.cos(a)*r);d.lookAt(d.position.x*2,y,d.position.z*2);
+    const s=.01+Math.pow(Math.random(),2)*.035;d.scale.set(s,s*(1+Math.random()*.9),s*.55);d.updateMatrix();beads.setMatrixAt(i,d.matrix)}
+  g.add(beads);
   return g;
 }
-const bL=makeBottle(0xFFC21A,'#E0A100','Fresh Cow Milk'),bR=makeBottle(0x1741B5,'#1741B5','Whole Buffalo Milk');
+const bL=makeBottle(0xFFC21A,'#FFD54A','#E8A400','Fresh Cow Milk'),bR=makeBottle(0x1741B5,'#2F63E0','#1741B5','Whole Buffalo Milk');
 pair.add(bL,bR);
 
-/* splash particles */
-const N=200,pGeo=new THREE.SphereGeometry(1,14,14);
-const parts=new THREE.InstancedMesh(pGeo,new THREE.MeshPhysicalMaterial({color:0xfffdf6,roughness:.2,clearcoat:1,emissive:0xfff3dc,emissiveIntensity:.2}),N);
+/* ---------- splash ---------- */
+const N=320,pGeo=new THREE.SphereGeometry(1,16,16);
+const parts=new THREE.InstancedMesh(pGeo,new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.12,clearcoat:1,clearcoatRoughness:.05,emissive:0xfff6e4,emissiveIntensity:.22,envMapIntensity:1.5}),N);
 parts.frustumCulled=false;pair.add(parts);
-const P3=[];for(let i=0;i<N;i++)P3.push({p:new THREE.Vector3(),v:new THREE.Vector3(),s:0,on:false});
-const dum=new THREE.Object3D(),up=new THREE.Vector3();
-function spawn(n,big){
-  let k=0;
+const P3=[];for(let i=0;i<N;i++)P3.push({p:new THREE.Vector3(),v:new THREE.Vector3(),s:0,on:false,age:0});
+const dum=new THREE.Object3D(),aim=new THREE.Vector3();
+function spawn(n,big){let k=0;
   for(const q of P3){if(q.on)continue;if(k++>=n)break;
-    const ph=Math.random()*Math.PI*2,sp=(big?1.4:2.2)+Math.random()*(big?2.2:3.6);
-    q.p.set(HIT[0]+(Math.random()-.5)*.3,HIT[1]+(Math.random()-.5)*1.2,(Math.random()-.5)*.5);
-    q.v.set(Math.cos(ph)*sp*.9,(big?2.2:2.8)+Math.random()*(big?1.6:3.4),Math.sin(ph)*sp*.55);
-    q.s=big?.17+Math.random()*.14:.04+Math.random()*.11;q.on=true;q.age=0}
-}
-/* ground puddle + ripple */
-const pool=new THREE.Mesh(new THREE.CircleGeometry(1.9,64),new THREE.MeshBasicMaterial({color:0x1FA3A0,transparent:true,opacity:.14}));
-pool.rotation.x=-Math.PI/2;pool.position.y=FLOOR+.02;pair.add(pool);
-const pud=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));
-pud.rotation.x=-Math.PI/2;pud.position.y=FLOOR+.03;pair.add(pud);
-const pudRim=new THREE.Mesh(new THREE.RingGeometry(.96,1,64),new THREE.MeshBasicMaterial({color:0x1FA3A0,transparent:true,opacity:0,side:THREE.DoubleSide}));
-pudRim.rotation.x=-Math.PI/2;pudRim.position.y=FLOOR+.04;pair.add(pudRim);
-const rip=new THREE.Mesh(new THREE.RingGeometry(.9,1,64),new THREE.MeshBasicMaterial({color:0x1FA3A0,transparent:true,opacity:0,side:THREE.DoubleSide}));
-rip.rotation.x=-Math.PI/2;rip.position.y=FLOOR+.05;pair.add(rip);
+    const ph=Math.random()*Math.PI*2,sp=(big?1.6:2.4)+Math.random()*(big?2.4:4.2);
+    q.p.set(HIT[0]+(Math.random()-.5)*.25,HIT[1]+(Math.random()-.5)*1.4,(Math.random()-.5)*.5);
+    q.v.set(Math.cos(ph)*sp*.4,(big?2.4:2.8)+Math.random()*(big?1.8:3.6),Math.sin(ph)*sp*.95);
+    q.s=big?.08+Math.random()*.09:.022+Math.random()*.06;q.on=true;q.age=0}}
+/* splash sheet: a thin bowl of milk with a jagged rim, thrown out at the moment of impact */
+function sheetGeo(){const g=new THREE.RingGeometry(.02,1,110,10);const p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),r=Math.hypot(x,y),a=Math.atan2(y,x);
+    const sp=1+.55*Math.pow(Math.abs(Math.sin(a*7.5)),5)+.18*Math.sin(a*17+1.3)*r;
+    const k=r>.98?sp:1+(sp-1)*Math.pow(r,3)*.5;
+    p.setXYZ(i,x*k,y*k,.55*r*r)}
+  g.computeVertexNormals();return g}
+const sheetMat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.14,clearcoat:1,transparent:true,opacity:0,side:THREE.DoubleSide,emissive:0xfff8ea,emissiveIntensity:.25,envMapIntensity:1.6});
+const sheet=new THREE.Mesh(sheetGeo(),sheetMat);sheet.position.set(...HIT);sheet.rotation.y=Math.PI/2;sheet.visible=false;pair.add(sheet);
+/* puddle + ripples */
+const pool=new THREE.Mesh(new THREE.CircleGeometry(1.9,64),new THREE.MeshBasicMaterial({color:0x1741B5,transparent:true,opacity:.07}));
+pool.rotation.x=-Math.PI/2;pool.position.y=FLOOR+.01;pair.add(pool);
+const pud=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.2,clearcoat:1,transparent:true,opacity:0}));
+pud.rotation.x=-Math.PI/2;pud.position.y=FLOOR+.02;pair.add(pud);
+const rip=new THREE.Mesh(new THREE.RingGeometry(.9,1,64),new THREE.MeshBasicMaterial({color:0x1741B5,transparent:true,opacity:0,side:THREE.DoubleSide}));
+rip.rotation.x=-Math.PI/2;rip.position.y=FLOOR+.03;pair.add(rip);
 
-
-/* layout + scroll */
+/* ---------- layout + scroll ---------- */
 const mobile=()=>innerWidth<960;
 function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',()=>{resize();pick()});resize();
-
 const allSecs=[...document.querySelectorAll('[data-bottle]')];
-let tx=0,ts=1,cx=0,cs=0.01,mx=0,my=0,spin=0,lastY=scrollY;
+let tx=0,ts=1,cx=0,cs=0.01,mx=0,my=0;
 function pick(){
   const secs=allSecs.filter(s=>s.offsetParent);if(!secs.length)return;
   const mid=innerHeight*.5;let cur=secs[0];
   for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid){cur=s;break}}
   const d=cur.dataset.bottle;
-  const spanX=Math.tan(cam.fov*Math.PI/360)*cam.position.z*cam.aspect; // half width in world units
+  const spanX=Math.tan(cam.fov*Math.PI/360)*cam.position.z*cam.aspect;
   if(d==='hide'){ts=0.001;tx=cx}
-  else{ts=mobile()?.5:.82;
+  else{ts=mobile()?.52:.84;
     const W=Math.min(1560,innerWidth*.94),L=(innerWidth-W)/2,px=d==='right'?L+W*.76:L+W*.24;
     tx=mobile()?0:(px/innerWidth-.5)*2*spanX}
+  host.style.opacity=mobile()?(d==='hide'?0:.4):1;
 }
-addEventListener('scroll',()=>{pick();spin+= (scrollY-lastY)*.006;lastY=scrollY},{passive:true});
+addEventListener('scroll',pick,{passive:true});
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-addEventListener('viewchange',pick);
-pick();
+addEventListener('viewchange',pick);pick();
 
 const clock=new THREE.Clock();
-const CY=7.6,T_HIT=1.15,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const eIn=x=>x*x*x,eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,clamp01=x=>Math.min(1,Math.max(0,x));
-let lastCycle=-1,hitT=-9,ripT=-9;
+const CY=8,T_HIT=1.2,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const eIn=x=>x*x*x,eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,eOut=x=>1-Math.pow(1-x,3),clamp01=x=>Math.min(1,Math.max(0,x));
+let lastCycle=-1,hitT=-9;
 function tick(){
   const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
   cx+=(tx-cx)*.06;cs+=(ts-cs)*.07;
-  rig.position.x=cx;rig.position.y=Math.sin(t*1.1)*.06;
-  rig.scale.setScalar(cs);
-  rig.rotation.y=mx*.5+Math.sin(t*.5)*.08;rig.rotation.x=my*.12;rig.rotation.z=0;
+  rig.position.x=cx;rig.position.y=Math.sin(t*1.1)*.05;rig.scale.setScalar(cs);
+  rig.rotation.y=-.42+mx*.5+Math.sin(t*.5)*.05;rig.rotation.x=my*.1;
 
   const tt=still?3:t,cyc=Math.floor(tt/CY),u=tt-cyc*CY;
   let sep,tilt;
-  if(u<T_HIT){const e=eIn(u/T_HIT);sep=2.35-1.75*e;tilt=.02+.1*e}
-  else if(u<5.7){const d=u-T_HIT;sep=.6+.2*Math.exp(-d*5)*Math.cos(d*20);tilt=.09+.05*Math.exp(-d*4)*Math.cos(d*16)}
-  else if(u<7){const e=eIO((u-5.7)/1.3);sep=.6+1.75*e;tilt=.09-.07*e}
-  else{sep=2.35;tilt=.02}
-  const bob=Math.sin(t*1.7)*.03;
+  if(u<T_HIT){const e=eIn(u/T_HIT);sep=2.4-1.8*e;tilt=.02+.1*e}
+  else if(u<6){const d=u-T_HIT;sep=.6+.22*Math.exp(-d*5)*Math.cos(d*20);tilt=.09+.05*Math.exp(-d*4)*Math.cos(d*16)}
+  else if(u<7.4){const e=eIO((u-6)/1.4);sep=.6+1.8*e;tilt=.09-.07*e}
+  else{sep=2.4;tilt=.02}
+  const bob=Math.sin(t*1.7)*.025;
   bL.position.set(-sep,bob,0);bR.position.set(sep,-bob,0);
-  bL.rotation.z=-tilt;bR.rotation.z=tilt;
-  bL.rotation.y=.18;bR.rotation.y=-.18;
+  bL.rotation.z=-tilt;bR.rotation.z=tilt;bL.rotation.y=.42;bR.rotation.y=.42;   /* labels face camera despite rig yaw */
 
-  if(cyc!==lastCycle&&u>=T_HIT){lastCycle=cyc;spawn(95,false);spawn(16,true);hitT=t;ripT=t}
+  if(cyc!==lastCycle&&u>=T_HIT){lastCycle=cyc;spawn(150,false);spawn(26,true);hitT=t}
   if(still&&lastCycle<0){lastCycle=0;hitT=t}
-  /* particles */
   for(let i=0;i<N;i++){const q=P3[i];
-    if(q.on){q.age+=dt;q.v.y-=9.5*dt;q.p.addScaledVector(q.v,dt);
-      if(q.p.y<FLOOR+.03&&q.v.y<0){q.on=false;q.s=0}
-      if(q.age>3.2){q.on=false;q.s=0}}
-    if(q.on){up.copy(q.p).add(q.v);dum.position.copy(q.p);dum.lookAt(up);
-      const st=1+Math.min(q.v.length()*.12,.9);dum.scale.set(q.s,q.s,q.s*st)}
+    if(q.on){q.age+=dt;q.v.y-=9.6*dt;q.p.addScaledVector(q.v,dt);
+      if((q.p.y<FLOOR+.03&&q.v.y<0)||q.age>3.4){q.on=false;q.s=0}}
+    if(q.on){aim.copy(q.p).add(q.v);dum.position.copy(q.p);dum.lookAt(aim);
+      const st=1+Math.min(q.v.length()*.14,1);dum.scale.set(q.s,q.s,q.s*st)}
     else{dum.position.set(0,-50,0);dum.scale.setScalar(0)}
     dum.updateMatrix();parts.setMatrixAt(i,dum.matrix)}
   parts.instanceMatrix.needsUpdate=true;
+  const since=t-hitT;
+  /* sheet */
+  if(since>=0&&since<1.1){sheet.visible=true;const k=clamp01(since/.55);const s=.25+eOut(k)*1.65;sheet.scale.set(s,s,s*.9);
+    sheetMat.opacity=.95*(1-clamp01((since-.15)/.95))}
+  else sheet.visible=false;
   /* puddle + ripple */
-  const sinceHit=t-hitT,gr=clamp01(sinceHit/1.1),gro=1-Math.pow(1-gr,3);
-  const fade=u>5.7?1-clamp01((u-5.7)/1.2):1;
-  const pr=sinceHit<0||sinceHit>20?0:gro*1.75;
-  pud.scale.setScalar(Math.max(pr,.001));pud.material.opacity=.92*fade*(pr>0?1:0);
-  pudRim.scale.setScalar(Math.max(pr,.001));pudRim.material.opacity=.55*fade*(pr>0?1:0);
-  const rr=clamp01((t-ripT)/1.6);rip.scale.setScalar(.6+rr*2.6);rip.material.opacity=(1-rr)*.5*(t-ripT<1.6?1:0);
-  pool.material.opacity=.14;
+  const gro=eOut(clamp01(since/1.1)),fade=u>6?1-clamp01((u-6)/1.2):1,pr=(since<0||since>30)?0:gro*1.75;
+  pud.scale.setScalar(Math.max(pr,.001));pud.material.opacity=.9*fade*(pr>0?1:0);
+  const rr=clamp01((since-.2)/1.7);rip.scale.setScalar(.6+rr*2.8);rip.material.opacity=(since>.2&&rr<1)?(1-rr)*.4:0;
   renderer.render(scene,cam);requestAnimationFrame(tick);
 }
 tick();

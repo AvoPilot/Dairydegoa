@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Owner panel | Dairy de Goa</title>
+<link rel="icon" href="img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F3550;--blue:#1741B5;--sun:#FFC21A;--sky:#E6F3FC;--ink:#1B2B38;--muted:#5B6B78;--line:#DCE6EE;--ok:#12807E;--bad:#C2371F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#D7ECFA,#F6FAFD 40%,#FFF8EA);min-height:100vh}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;color:var(--navy);line-height:1.15}
+button{font-family:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 24px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top img{width:46px;height:46px;border-radius:50%}
+.top h1{font-size:1.3rem}.top small{color:var(--muted);display:block;font-weight:700;font-size:.78rem}
+.sp{flex:1}
+.btn{border:0;border-radius:99px;padding:11px 22px;font-weight:800;font-size:.95rem;background:var(--navy);color:#fff;transition:.2s}
+.btn:hover{transform:translateY(-2px)}.btn.gold{background:var(--sun);color:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.sm{padding:7px 14px;font-size:.82rem}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.status{font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+.login{max-width:420px;margin:12vh auto;background:#fff;padding:36px;border-radius:26px;box-shadow:0 30px 60px -30px rgba(15,53,80,.4);text-align:center}
+.login img{width:96px;border-radius:50%;margin-bottom:12px}
+.login input{width:100%;padding:14px;margin:18px 0 12px;font-size:1.3rem;text-align:center;letter-spacing:.4em;border:2px solid var(--line);border-radius:14px}
+.err{color:var(--bad);font-weight:700;min-height:1.4em}
+.app{display:none;grid-template-columns:300px 1fr;gap:22px;max-width:1500px;margin:22px auto;padding:0 20px}
+.panel{background:#fff;border-radius:22px;padding:20px;box-shadow:0 18px 40px -26px rgba(15,53,80,.45)}
+.list{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.item{display:flex;gap:10px;align-items:center;padding:8px;border-radius:14px;border:2px solid var(--line);cursor:pointer;background:#fff}
+.item.on{border-color:var(--blue);background:var(--sky)}.item.off{opacity:.5}
+.item img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
+.item b{display:block;font-size:.88rem;line-height:1.2}.item small{color:var(--muted);font-weight:700}
+.item .mv{margin-left:auto;display:flex;flex-direction:column;gap:2px}
+.item .mv button{border:0;background:none;font-size:.8rem;color:var(--muted)}
+label{display:block;font-weight:800;font-size:.82rem;margin:14px 0 5px;color:var(--navy)}
+input[type=text],textarea,select{width:100%;padding:11px 13px;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+input:focus,textarea:focus{outline:0;border-color:var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.drop{border:2px dashed #9FC1DC;border-radius:18px;padding:16px;display:flex;gap:16px;align-items:center;background:var(--sky)}
+.drop img{width:120px;height:120px;border-radius:14px;object-fit:contain;background:#fff}
+.hint{font-size:.8rem;color:var(--muted);font-weight:600;margin-top:4px}
+.usp{display:flex;gap:8px;margin-bottom:8px}.usp input{flex:1}
+.ideas{margin-top:22px;padding:18px;border-radius:20px;background:linear-gradient(135deg,#FFF6D6,#FFE9A6)}
+.ideas h3{font-size:1.15rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{border:0;padding:8px 14px;border-radius:99px;background:#fff;font-weight:700;font-size:.85rem;color:var(--navy);box-shadow:0 4px 10px -6px rgba(0,0,0,.4);text-align:left;transition:.15s}
+.chip:hover{background:var(--navy);color:#fff;transform:translateY(-2px)}
+.pv{margin-top:22px;border-radius:22px;overflow:hidden;background:linear-gradient(120deg,#CFEAFB,#FFF6DF);padding:24px;display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:center}
+.pv .card{border:6px solid #fff;border-radius:22px;overflow:hidden;box-shadow:0 22px 40px -18px rgba(15,53,80,.6);aspect-ratio:4/5;background:#fff}
+.pv .card img{width:100%;height:100%;object-fit:cover;display:block}
+.pv small{font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.pv h2{font-size:1.7rem;margin:6px 0}.pv .st{font-family:'Fraunces',serif;font-size:3rem;font-weight:700;line-height:1}
+.pv ul{margin:10px 0 0 20px;font-weight:700}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.banner{background:#FFF1C7;border:1px solid #F2D27A;padding:12px 18px;border-radius:14px;font-weight:700;margin:0 20px 14px;display:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140px);background:var(--navy);color:#fff;padding:13px 24px;border-radius:99px;font-weight:800;transition:.35s;z-index:50}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.app{grid-template-columns:1fr}.two,.pv{grid-template-columns:1fr}.drop{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="top">
+  <img src="img/logo.png" alt=""><div><h1>Owner panel</h1><small>Dairy de Goa · home page carousel</small></div>
+  <span class="sp"></span><span class="status" id="status">Checking server…</span>
+  <a class="btn ghost sm" href="index.html" target="_blank" style="text-decoration:none">View site ↗</a>
+  <button class="btn gold" id="save" style="display:none">Publish to website</button>
+</div>
+
+<div class="login" id="login">
+  <img src="img/logo.png" alt="Dairy de Goa">
+  <h2>Welcome back</h2><p class="hint">Enter the admin PIN to manage the website.</p>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••" aria-label="Admin PIN">
+  <div class="err" id="loginErr"></div>
+  <button class="btn" id="go" style="width:100%">Sign in</button>
+</div>
+
+<div class="banner" id="banner"></div>
+
+<div class="app" id="app">
+  <aside class="panel">
+    <h3>Carousel slides</h3><p class="hint">Shown on the home page in this order. The first one opens by default.</p>
+    <div class="list" id="list"></div>
+    <button class="btn" id="add" style="width:100%">+ Add a slide</button>
+    <div class="row" style="margin-top:14px">
+      <button class="btn ghost sm" id="export">Download JSON</button>
+      <button class="btn ghost sm" id="import">Import JSON</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+  </aside>
+
+  <main class="panel" id="editor">
+    <div class="row"><h3 id="edTitle">Edit slide</h3><span class="sp"></span>
+      <label style="margin:0;display:flex;gap:8px;align-items:center"><input type="checkbox" id="f_visible"> Show on website</label>
+      <button class="btn ghost sm" id="del">Delete</button></div>
+
+    <label>Product photo</label>
+    <div class="drop">
+      <img id="f_img" alt="">
+      <div>
+        <button class="btn sm" id="pick">Upload a photo</button>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <p class="hint">JPG, PNG or WebP. Big, sharp photos look best (at least 1200 px tall). Photos are resized to 1600 px and compressed for fast loading.</p>
+        <select id="builtin" style="margin-top:8px;max-width:280px"></select>
+      </div>
+    </div>
+
+    <div class="two">
+      <div><label>Small label above the headline</label><input type="text" id="f_kicker" maxlength="40"></div>
+      <div><label>Photo badge</label><input type="text" id="f_tag" maxlength="24"></div>
+    </div>
+    <label>Headline <span class="hint">(keep it under 8 words)</span></label><input type="text" id="f_title" maxlength="90">
+    <div class="two">
+      <div><label>Big number</label><input type="text" id="f_sval" maxlength="14" placeholder="1000"><p class="hint">Counts up when the slide opens.</p></div>
+      <div><label>What the number means</label><input type="text" id="f_slab" maxlength="70" placeholder="healthy bacteria in every 1 gram"></div>
+    </div>
+
+    <label>Selling points (USPs)</label><div id="usps"></div>
+    <button class="btn ghost sm" id="addUsp">+ Add a point</button>
+
+    <div class="two">
+      <div><label>Button text</label><input type="text" id="f_cta" maxlength="30"></div>
+      <div><label>Button goes to</label><select id="f_link"><option value="#products">Products page</option><option value="#subscribe">Subscribe page</option><option value="#app">Get the app</option><option value="#farm">Our farms</option><option value="tel:+919764503798">Call us</option></select></div>
+    </div>
+    <label>Accent colour</label><input type="color" id="f_accent" style="width:70px;height:40px;border:0;background:none">
+
+    <div class="ideas">
+      <h3>✨ Punchy ideas</h3>
+      <p class="hint">Tell me what it is and the best fact about it. Tap any idea to use it.</p>
+      <div class="two">
+        <div><label>What is it?</label><input type="text" id="g_prod" placeholder="Yogurt"></div>
+        <div><label>Best fact (optional)</label><input type="text" id="g_fact" placeholder="1000 healthy bacteria in 1 gram"></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn sm" id="gen">Suggest</button><button class="btn ghost sm" id="more">🎲 More ideas</button></div>
+      <label>Headlines</label><div class="chips" id="o_title"></div>
+      <label>Number + meaning</label><div class="chips" id="o_stat"></div>
+      <label>Selling points <span class="hint">(tap to add)</span></label><div class="chips" id="o_usp"></div>
+      <label>Small labels</label><div class="chips" id="o_kick"></div>
+      <label>Button text</label><div class="chips" id="o_cta"></div>
+    </div>
+
+    <h3 style="margin-top:26px">Live preview</h3>
+    <div class="pv" id="pv"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const BUILTIN=[['img/hd/yogurt-plain.jpg','Plain yogurt'],['img/hd/yogurt-greek.jpg','Greek yogurt'],['img/hd/yogurt-yosip.jpg',"Yo'Sip yogurt"],['img/hd/dahi-matka.jpg','Matka dahi'],['img/hd/milk-cow.jpg','Cow milk bottle'],['img/hd/milk-buffalo.jpg','Buffalo milk bottle']];
+let slides=[],cur=0,pin=sessionStorage.getItem('ddg_pin')||'',online=false,dirty=false;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2600)};
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,8);
+const blank=()=>({id:uid(),visible:true,kicker:'New in Goa',title:'Your punchy headline',tag:'New',image:BUILTIN[0][0],stat:{value:'100%',label:'pure and natural'},usps:['Made from pure, fresh milk','No preservatives, no additives'],cta:{label:'Order now',link:'#products'},accent:'#1741B5'});
+
+async function boot(){
+  try{const r=await fetch('api/ping',{cache:'no-store'});online=r.ok&&(await r.json()).ok}catch(e){online=false}
+  const st=$('#status');st.textContent=online?'Server connected':'Offline mode';st.className='status '+(online?'ok':'bad');
+  if(!online){const b=$('#banner');b.style.display='block';b.textContent='The admin server is not running, so changes cannot be published from here. You can still edit, preview and download slides.json, then place it in the data folder of the website.';
+    $('#login').style.display='none';await load();show();return}
+  if(pin&&(await check(pin))){await load();show()}
+}
+async function check(p){try{const r=await fetch('api/check',{method:'POST',headers:{'X-Admin-Pin':p}});if(r.ok)return true;$('#loginErr').textContent=(await r.json()).error||'Wrong PIN'}catch(e){$('#loginErr').textContent='Cannot reach server'}return false}
+$('#go').onclick=async()=>{pin=$('#pin').value.trim();if(await check(pin)){sessionStorage.setItem('ddg_pin',pin);await load();show()}};
+$('#pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
+async function load(){try{const r=await fetch(online?'api/slides':'data/slides.json',{cache:'no-store'});slides=await r.json()}catch(e){slides=[]}if(!slides.length)slides=[blank()]}
+function show(){$('#login').style.display='none';$('#app').style.display='grid';$('#save').style.display=online?'':'none';
+  $('#builtin').innerHTML='<option value="">Or pick a built-in photo…</option>'+BUILTIN.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join('');
+  renderList();edit(0)}
+
+function renderList(){$('#list').innerHTML=slides.map((s,i)=>`<div class="item ${i===cur?'on':''} ${s.visible?'':'off'}" data-i="${i}"><img src="${esc(s.image)}" alt=""><span><b>${esc(s.title)||'Untitled'}</b><small>${esc(s.kicker)}${s.visible?'':' · hidden'}</small></span><span class="mv"><button data-up="${i}" aria-label="Move up">▲</button><button data-dn="${i}" aria-label="Move down">▼</button></span></div>`).join('')}
+$('#list').onclick=e=>{const up=e.target.closest('[data-up]'),dn=e.target.closest('[data-dn]');
+  if(up||dn){const i=+(up||dn).dataset[up?'up':'dn'],j=up?i-1:i+1;if(j<0||j>=slides.length)return;[slides[i],slides[j]]=[slides[j],slides[i]];cur=j;dirty=true;renderList();return}
+  const it=e.target.closest('.item');if(it)edit(+it.dataset.i)};
+function S(){return slides[cur]}
+function edit(i){cur=i;const s=S();renderList();
+  $('#edTitle').textContent='Edit slide '+(i+1)+' of '+slides.length;
+  $('#f_visible').checked=s.visible;$('#f_img').src=s.image;$('#f_kicker').value=s.kicker;$('#f_tag').value=s.tag;$('#f_title').value=s.title;
+  $('#f_sval').value=s.stat.value;$('#f_slab').value=s.stat.label;$('#f_cta').value=s.cta.label;
+  const sel=$('#f_link');if(![...sel.options].some(o=>o.value===s.cta.link))sel.add(new Option(s.cta.link,s.cta.link));sel.value=s.cta.link;
+  $('#f_accent').value=s.accent||'#1741B5';renderUsps();preview();
+  const m=(s.kicker+' '+s.title+' '+s.tag).toLowerCase().match(/greek yogurt|yogurt|matka dahi|dahi|curd|buffalo milk|milk/);$('#g_prod').value=m?m[0]:'';gen()}
+function renderUsps(){$('#usps').innerHTML=S().usps.map((u,i)=>`<div class="usp"><input type="text" maxlength="80" value="${esc(u)}" data-u="${i}"><button class="btn ghost sm" data-r="${i}" aria-label="Remove">✕</button></div>`).join('')}
+$('#usps').addEventListener('input',e=>{if(e.target.dataset.u!==undefined){S().usps[+e.target.dataset.u]=e.target.value;touch()}});
+$('#usps').addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){S().usps.splice(+r.dataset.r,1);renderUsps();touch()}});
+$('#addUsp').onclick=()=>{if(S().usps.length>=5)return toast('Five points is plenty. Short is punchy.');S().usps.push('');renderUsps();touch();$('#usps').lastElementChild.querySelector('input').focus()};
+function bind(id,fn){$(id).addEventListener('input',()=>{fn($(id).value);touch()})}
+bind('#f_kicker',v=>S().kicker=v);bind('#f_tag',v=>S().tag=v);bind('#f_title',v=>S().title=v);bind('#f_sval',v=>S().stat.value=v);bind('#f_slab',v=>S().stat.label=v);bind('#f_cta',v=>S().cta.label=v);bind('#f_accent',v=>S().accent=v);
+$('#f_link').onchange=()=>{S().cta.link=$('#f_link').value;touch()};
+$('#f_visible').onchange=()=>{S().visible=$('#f_visible').checked;touch()};
+$('#builtin').onchange=e=>{if(e.target.value){S().image=e.target.value;$('#f_img').src=S().image;touch()}};
+function touch(){dirty=true;renderList();preview()}
+function preview(){const s=S();$('#pv').style.setProperty('--a',s.accent);
+  $('#pv').innerHTML=`<div class="card"><img src="${esc(s.image)}" alt=""></div><div><small style="color:${esc(s.accent)}">${esc(s.kicker)}</small><h2>${esc(s.title)}</h2><div class="st" style="color:${esc(s.accent)}">${esc(s.stat.value)}</div><b>${esc(s.stat.label)}</b><ul>${s.usps.map(u=>`<li>${esc(u)}</li>`).join('')}</ul><p style="margin-top:14px"><span class="btn sm" style="background:${esc(s.accent)}">${esc(s.cta.label)} →</span></p></div>`}
+
+$('#add').onclick=()=>{if(slides.length>=12)return toast('Maximum 12 slides');slides.push(blank());dirty=true;edit(slides.length-1)};
+$('#del').onclick=()=>{if(slides.length<=1)return toast('Keep at least one slide');if(!confirm('Delete this slide?'))return;slides.splice(cur,1);dirty=true;edit(Math.max(0,cur-1))};
+
+/* upload: resize in the browser, then send to the server */
+$('#pick').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!online)return toast('Start the server to upload photos');
+  try{toast('Uploading…');const blob=await shrink(f);
+    const r=await fetch('api/upload',{method:'POST',headers:{'X-Admin-Pin':pin,'Content-Type':'application/octet-stream'},body:blob});
+    const j=await r.json();if(!r.ok)throw new Error(j.error||'Upload failed');
+    S().image=j.path;$('#f_img').src=j.path;touch();toast('Photo added')}catch(err){toast(err.message||'Upload failed')}e.target.value=''};
+function shrink(file){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);
+  im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    c.toBlob(b=>b?res(b):rej(new Error('Could not read that image')),'image/jpeg',.9)};
+  im.onerror=()=>rej(new Error('Could not read that image'));im.src=u})}
+
+/* publish */
+$('#save').onclick=async()=>{const bad=slides.findIndex(s=>!s.title.trim());if(bad>=0){edit(bad);return toast('Slide '+(bad+1)+' needs a headline')}
+  $('#save').disabled=true;
+  try{const r=await fetch('api/slides',{method:'POST',headers:{'X-Admin-Pin':pin,'Content-Type':'application/json'},body:JSON.stringify(slides)});
+    const j=await r.json();if(!r.ok)throw new Error(j.error||'Could not save');dirty=false;toast('Published! The home page is updated.')}catch(e){toast(e.message)}$('#save').disabled=false};
+$('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(slides,null,2)],{type:'application/json'}));a.download='slides.json';a.click()};
+$('#import').onclick=()=>$('#importFile').click();
+$('#importFile').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j)||!j.length)throw 0;slides=j;dirty=true;edit(0);toast('Imported')}catch(x){toast('That file is not a valid slides.json')}};
+addEventListener('beforeunload',e=>{if(dirty&&online){e.preventDefault();e.returnValue=''}});
+
+/* ---------- punchy idea generator ---------- */
+const pick=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const BANK={
+ yogurt:{usp:['Live culture in every cup','Yogurt daily, happy belly','Creamy, tangy, never watery','Gut-friendly goodness, spoon by spoon','Zero fuss, 100% flavour','Fresh fruit, real taste'],t:['The yogurt your gut has been waiting for.','Spoon-stopping creamy. Gut-loving good.','Happy belly starts with one cup.']},
+ dahi:{usp:['Set the traditional way in a clay matka','Earthy, mildly tangy, wonderfully thick','Made from pure, fresh milk','Rich in calcium and protein','Good for digestion','Boosts immunity and gut health'],t:['Set in clay. Made for Goa.','The dahi your grandmother would approve.','Tradition you can taste.']},
+ milk:{usp:['Full of calcium and essential nutrients','Thick and creamy, the way chai likes it','From local farms, not factories','100% pure, no preservatives, no additives','Hygienically processed for your family','Home delivery, fresh every day'],t:['Pure milk. Pure Goa. Pure love.','Chai tastes different with real milk.','Straight from the farm to your family.']},
+ gen:{usp:['Made from pure, fresh milk','No preservatives, no additives','Hygienically processed, delivered fresh','Loved by Goan families','Chilled all the way to your door','Farm fresh, every single day','Made in Goa, for Goa'],t:['Goodness of Goa in every drop.','Pure by nature. Trusted by families.','Fresh, honest and made right here in Goa.']}};
+const KICK=['New in Goa','Fan favourite','Straight from the farm','Pure by nature','Trusted by Goan families','Fresh today','Made in Goa','Only at Dairy de Goa','The original'];
+const CTAS=['Order now','Taste it today','Add to my basket','Get it delivered','Try it tomorrow','Start my subscription','Call to order'];
+function cat(p){p=p.toLowerCase();return /yog|yo'?sip|greek|lassi|cup/.test(p)?'yogurt':/dahi|curd|matka/.test(p)?'dahi':/milk|bottle|buffalo|cow/.test(p)?'milk':'gen'}
+function parseFact(f){const m=f.trim().match(/^([\d][\d,.]*\s?[%+x]?|[\d][\d,.]*\s?[kKmM]?)\s+(.*)$/);return m?{v:m[1].replace(/\s/g,''),l:m[2]}:null}
+function ideas(){
+  const P=$('#g_prod').value.trim()||'milk',F=$('#g_fact').value.trim(),p=P.toLowerCase(),c=cat(P),B=BANK[c],pf=parseFact(F);
+  const T=[...B.t,`${cap(p)}: pure, simple, unbelievably good.`,`Goa's purest ${p}. Period.`,`One spoon of ${p}. Zero compromise.`,`Why settle for ordinary ${p}?`,`Meet the ${p} Goa can't stop talking about.`,`Taste the difference real ${p} makes.`,`${cap(p)} the way it's meant to be.`];
+  if(F){T.unshift(`${cap(F)}. Yes, really.`,`The ${p} with ${F}.`,`${cap(p)} that does more. ${cap(F)}.`)}
+  const stats=[];if(pf)stats.push([pf.v,pf.l]);
+  stats.push(['100%','pure and natural, no preservatives'],['0','preservatives, 0 additives'],['7 AM','is when it reaches your door'],['12,000+','Goan families already love it'],['1','taste and you\'ll know']);
+  const U=[...B.usp,...BANK.gen.usp];if(F)U.unshift(cap(F));
+  return{T:pick(T.slice(F?3:0),4).concat(F?T.slice(0,2):[]),S:pick(stats.slice(pf?1:0),3).concat(pf?[stats[0]]:[]),U:pick([...new Set(U.slice(F?1:0))],6).concat(F?[U[0]]:[]),K:pick(KICK,5),C:pick(CTAS,4)}}
+function gen(){const x=ideas();
+  const chips=(id,arr,fmt)=>$(id).innerHTML=arr.map((a,i)=>`<button class="chip" data-k="${id}" data-i="${i}">${esc(fmt(a))}</button>`).join('');
+  chips('#o_title',x.T,a=>a);chips('#o_stat',x.S,a=>a[0]+' · '+a[1]);chips('#o_usp',x.U,a=>'+ '+a);chips('#o_kick',x.K,a=>a);chips('#o_cta',x.C,a=>a);gen.x=x}
+document.querySelector('.ideas').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const x=gen.x,i=+b.dataset.i,k=b.dataset.k,s=S();
+  if(k==='#o_title'){s.title=x.T[i];$('#f_title').value=s.title}
+  else if(k==='#o_stat'){s.stat={value:x.S[i][0],label:x.S[i][1]};$('#f_sval').value=s.stat.value;$('#f_slab').value=s.stat.label}
+  else if(k==='#o_usp'){if(s.usps.length>=5)return toast('Five points is plenty');if(!s.usps.includes(x.U[i]))s.usps.push(x.U[i]);renderUsps()}
+  else if(k==='#o_kick'){s.kicker=x.K[i];$('#f_kicker').value=s.kicker}
+  else if(k==='#o_cta'){s.cta.label=x.C[i];$('#f_cta').value=s.cta.label}
+  touch()});
+$('#gen').onclick=gen;$('#more').onclick=gen;
+boot();
+</script>
+</body>
+</html>
