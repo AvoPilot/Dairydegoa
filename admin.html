@@ -107,6 +107,7 @@ input:focus,textarea:focus{outline:0;border-color:var(--blue)}
       </div>
     </div>
 
+    <label>Photo focus <span class="hint">(slide the photo so the best part stays in the frame)</span></label><div class="two"><div><input type="range" id="f_fx" min="0" max="100"><p class="hint">Left ↔ right</p></div><div><input type="range" id="f_fy" min="0" max="100"><p class="hint">Top ↔ bottom</p></div></div>
     <div class="two">
       <div><label>Small label above the headline</label><input type="text" id="f_kicker" maxlength="40"></div>
       <div><label>Photo badge</label><input type="text" id="f_tag" maxlength="24"></div>
@@ -154,7 +155,7 @@ let slides=[],cur=0,pin=sessionStorage.getItem('ddg_pin')||'',online=false,dirty
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2600)};
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,8);
-const blank=()=>({id:uid(),visible:true,kicker:'New in Goa',title:'Your punchy headline',tag:'New',image:BUILTIN[0][0],stat:{value:'100%',label:'pure and natural'},usps:['Made from pure, fresh milk','No preservatives, no additives'],cta:{label:'Order now',link:'#products'},accent:'#1741B5'});
+const blank=()=>({id:uid(),visible:true,kicker:'New in Goa',title:'Your punchy headline',tag:'New',image:BUILTIN[0][0],focus:'50% 50%',stat:{value:'100%',label:'pure and natural'},usps:['Made from pure, fresh milk','No preservatives, no additives'],cta:{label:'Order now',link:'#products'},accent:'#1741B5'});
 
 async function boot(){
   try{const r=await fetch('api/ping',{cache:'no-store'});online=r.ok&&(await r.json()).ok}catch(e){online=false}
@@ -181,20 +182,20 @@ function edit(i){cur=i;const s=S();renderList();
   $('#f_visible').checked=s.visible;$('#f_img').src=s.image;$('#f_kicker').value=s.kicker;$('#f_tag').value=s.tag;$('#f_title').value=s.title;
   $('#f_sval').value=s.stat.value;$('#f_slab').value=s.stat.label;$('#f_cta').value=s.cta.label;
   const sel=$('#f_link');if(![...sel.options].some(o=>o.value===s.cta.link))sel.add(new Option(s.cta.link,s.cta.link));sel.value=s.cta.link;
-  $('#f_accent').value=s.accent||'#1741B5';renderUsps();preview();
+  $('#f_accent').value=s.accent||'#1741B5';{const f=(s.focus||'50% 50%').split(' ').map(parseFloat);$('#f_fx').value=f[0];$('#f_fy').value=f[1]}renderUsps();preview();
   const m=(s.kicker+' '+s.title+' '+s.tag).toLowerCase().match(/greek yogurt|yogurt|matka dahi|dahi|curd|buffalo milk|milk/);$('#g_prod').value=m?m[0]:'';gen()}
 function renderUsps(){$('#usps').innerHTML=S().usps.map((u,i)=>`<div class="usp"><input type="text" maxlength="80" value="${esc(u)}" data-u="${i}"><button class="btn ghost sm" data-r="${i}" aria-label="Remove">✕</button></div>`).join('')}
 $('#usps').addEventListener('input',e=>{if(e.target.dataset.u!==undefined){S().usps[+e.target.dataset.u]=e.target.value;touch()}});
 $('#usps').addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){S().usps.splice(+r.dataset.r,1);renderUsps();touch()}});
 $('#addUsp').onclick=()=>{if(S().usps.length>=5)return toast('Five points is plenty. Short is punchy.');S().usps.push('');renderUsps();touch();$('#usps').lastElementChild.querySelector('input').focus()};
 function bind(id,fn){$(id).addEventListener('input',()=>{fn($(id).value);touch()})}
-bind('#f_kicker',v=>S().kicker=v);bind('#f_tag',v=>S().tag=v);bind('#f_title',v=>S().title=v);bind('#f_sval',v=>S().stat.value=v);bind('#f_slab',v=>S().stat.label=v);bind('#f_cta',v=>S().cta.label=v);bind('#f_accent',v=>S().accent=v);
+bind('#f_kicker',v=>S().kicker=v);bind('#f_tag',v=>S().tag=v);bind('#f_title',v=>S().title=v);bind('#f_sval',v=>S().stat.value=v);bind('#f_slab',v=>S().stat.label=v);bind('#f_cta',v=>S().cta.label=v);bind('#f_accent',v=>S().accent=v);const fo=()=>{S().focus=$('#f_fx').value+'% '+$('#f_fy').value+'%';touch()};$('#f_fx').oninput=fo;$('#f_fy').oninput=fo;
 $('#f_link').onchange=()=>{S().cta.link=$('#f_link').value;touch()};
 $('#f_visible').onchange=()=>{S().visible=$('#f_visible').checked;touch()};
 $('#builtin').onchange=e=>{if(e.target.value){S().image=e.target.value;$('#f_img').src=S().image;touch()}};
 function touch(){dirty=true;renderList();preview()}
 function preview(){const s=S();$('#pv').style.setProperty('--a',s.accent);
-  $('#pv').innerHTML=`<div class="card"><img src="${esc(s.image)}" alt=""></div><div><small style="color:${esc(s.accent)}">${esc(s.kicker)}</small><h2>${esc(s.title)}</h2><div class="st" style="color:${esc(s.accent)}">${esc(s.stat.value)}</div><b>${esc(s.stat.label)}</b><ul>${s.usps.map(u=>`<li>${esc(u)}</li>`).join('')}</ul><p style="margin-top:14px"><span class="btn sm" style="background:${esc(s.accent)}">${esc(s.cta.label)} →</span></p></div>`}
+  $('#pv').innerHTML=`<div class="card"><img src="${esc(s.image)}" alt="" style="object-position:${esc(s.focus||'50% 50%')}"></div><div><small style="color:${esc(s.accent)}">${esc(s.kicker)}</small><h2>${esc(s.title)}</h2><div class="st" style="color:${esc(s.accent)}">${esc(s.stat.value)}</div><b>${esc(s.stat.label)}</b><ul>${s.usps.map(u=>`<li>${esc(u)}</li>`).join('')}</ul><p style="margin-top:14px"><span class="btn sm" style="background:${esc(s.accent)}">${esc(s.cta.label)} →</span></p></div>`}
 
 $('#add').onclick=()=>{if(slides.length>=12)return toast('Maximum 12 slides');slides.push(blank());dirty=true;edit(slides.length-1)};
 $('#del').onclick=()=>{if(slides.length<=1)return toast('Keep at least one slide');if(!confirm('Delete this slide?'))return;slides.splice(cur,1);dirty=true;edit(Math.max(0,cur-1))};

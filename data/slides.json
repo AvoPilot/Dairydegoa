@@ -6,15 +6,22 @@
     "title": "The purest curd you'll ever spoon.",
     "tag": "Live culture",
     "image": "img/hd/yogurt-plain.jpg",
-    "stat": { "value": "1000", "label": "healthy bacteria in every 1 gram" },
+    "stat": {
+      "value": "1000",
+      "label": "healthy bacteria in every 1 gram"
+    },
     "usps": [
       "Live culture in every cup",
       "Made from fresh milk, nothing else needed",
       "Yogurt daily, happy belly",
       "Chilled and delivered across Goa"
     ],
-    "cta": { "label": "Order yogurt", "link": "#products" },
-    "accent": "#E8A400"
+    "cta": {
+      "label": "Order yogurt",
+      "link": "#products"
+    },
+    "accent": "#E8A400",
+    "focus": "40% 50%"
   },
   {
     "id": "matka",
@@ -23,15 +30,22 @@
     "title": "Set in clay. Made for Goa.",
     "tag": "Matka Dahi",
     "image": "img/hd/dahi-matka.jpg",
-    "stat": { "value": "100%", "label": "pure and natural, no preservatives" },
+    "stat": {
+      "value": "100%",
+      "label": "pure and natural, no preservatives"
+    },
     "usps": [
       "Made from pure, fresh milk",
       "Rich in calcium and protein",
       "Good for digestion",
       "Boosts immunity and gut health"
     ],
-    "cta": { "label": "Try Matka Dahi", "link": "#products" },
-    "accent": "#2E7D32"
+    "cta": {
+      "label": "Try Matka Dahi",
+      "link": "#products"
+    },
+    "accent": "#2E7D32",
+    "focus": "50% 55%"
   },
   {
     "id": "buffalo",
@@ -40,15 +54,22 @@
     "title": "Thick, creamy, straight from local farms.",
     "tag": "Rich & creamy",
     "image": "img/hd/milk-buffalo.jpg",
-    "stat": { "value": "0", "label": "preservatives, 0 additives" },
+    "stat": {
+      "value": "0",
+      "label": "preservatives, 0 additives"
+    },
     "usps": [
       "Full of calcium and essential nutrients",
       "Hygienically processed for your family",
       "Trusted by Goan families",
       "Home delivery, fresh every day"
     ],
-    "cta": { "label": "Order milk", "link": "#products" },
-    "accent": "#1741B5"
+    "cta": {
+      "label": "Order milk",
+      "link": "#products"
+    },
+    "accent": "#1741B5",
+    "focus": "50% 38%"
   },
   {
     "id": "greek",
@@ -57,14 +78,21 @@
     "title": "Thick. Fruity. Impossible to share.",
     "tag": "New",
     "image": "img/hd/yogurt-greek.jpg",
-    "stat": { "value": "1", "label": "spoon is never enough" },
+    "stat": {
+      "value": "1",
+      "label": "spoon is never enough"
+    },
     "usps": [
       "Strawberry swirled, spoon-standing thick",
       "A snack that loves your gut",
       "Available at major stores"
     ],
-    "cta": { "label": "Find Greek yogurt", "link": "#products" },
-    "accent": "#D6334A"
+    "cta": {
+      "label": "Find Greek yogurt",
+      "link": "#products"
+    },
+    "accent": "#D6334A",
+    "focus": "62% 50%"
   },
   {
     "id": "yosip",
@@ -73,13 +101,20 @@
     "title": "Sip it. Love it. Repeat.",
     "tag": "Lychee",
     "image": "img/hd/yogurt-yosip.jpg",
-    "stat": { "value": "1", "label": "sip and Goa feels lighter" },
+    "stat": {
+      "value": "1",
+      "label": "sip and Goa feels lighter"
+    },
     "usps": [
       "Smooth stirred yogurt you can sip",
       "Natural lychee flavour",
       "Cool, fruity and light"
     ],
-    "cta": { "label": "Grab a Yo'Sip", "link": "#products" },
-    "accent": "#E85D8A"
+    "cta": {
+      "label": "Grab a Yo'Sip",
+      "link": "#products"
+    },
+    "accent": "#E85D8A",
+    "focus": "30% 40%"
   }
 ]

@@ -415,8 +415,8 @@ body::before{background:linear-gradient(180deg,#C6E6FA 0%,#E4F4FD 36%,#FFF8E9 76
 
 /* ---------- 3D carousel ---------- */
 .stars{padding:80px 0 70px;overflow:hidden}
-.stars .head{text-align:center;max-width:760px;margin:0 auto}
-.stars .head .lead{margin-inline:auto}
+.stars .shead{text-align:center;max-width:760px;margin:0 auto}
+.stars .shead .lead{margin-inline:auto}
 .car{--acc:#1741B5;display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;margin-top:26px}
 .car-stage{position:relative;height:540px;perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .car-stage:active{cursor:grabbing}
@@ -494,6 +494,45 @@ body::before{background:linear-gradient(180deg,#C6E6FA 0%,#E4F4FD 36%,#FFF8E9 76
 @keyframes ping{to{transform:scale(1.7);opacity:0}}
 .wa svg{width:32px;height:32px}
 @media(max-width:800px){.qv-box{grid-template-columns:1fr;overflow:auto}.qv-img{min-height:300px;height:44vh}.qv-body{padding:24px 22px}.wa{width:52px;height:52px;bottom:76px}}
+
+/* ---------- v4: flat-front coverflow carousel, full-bleed photos, glossy ribbon ---------- */
+.car-stage{--sx:230px;perspective:1600px;height:560px;overflow:hidden;border-radius:34px}
+.car-stage::before{content:"";position:absolute;left:50%;top:47%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,var(--acc) 0,transparent 66%);opacity:.3;filter:blur(36px);transition:background .8s;pointer-events:none}
+.car-ring{transform:none!important;transition:none!important}
+.sl{--d:0;--ad:0;--o:1;width:380px;height:470px;margin:-235px 0 0 -190px;border-width:8px;border-radius:30px;
+  transform:translateX(calc(var(--d)*var(--sx))) translateZ(calc(var(--ad)*-140px)) rotateY(calc(var(--d)*-24deg)) scale(calc(1.04 - var(--ad)*.1));
+  opacity:var(--o);z-index:calc(10 - var(--ad));backface-visibility:visible;-webkit-backface-visibility:visible;cursor:pointer;
+  transition:transform .85s cubic-bezier(.2,.85,.2,1),opacity .6s,filter .6s;
+  box-shadow:0 40px 60px -26px rgba(15,53,80,.65),0 0 0 1px rgba(15,53,80,.08)}
+.sl:not(.on){filter:brightness(.82) saturate(.9)}
+.sl.on{box-shadow:0 50px 70px -26px rgba(15,53,80,.7),0 0 0 4px var(--acc),0 0 60px -6px var(--acc)}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none;transition:transform 1s}
+.sl.on img{animation:kenb 10s ease-in-out infinite alternate}
+@keyframes kenb{to{transform:scale(1.09)}}
+.sl::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(15,53,80,.35))}
+.sl.on::before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%);transform:translateX(-130%);animation:sweep 5s ease-in-out infinite}
+@keyframes sweep{55%,100%{transform:translateX(130%)}}
+.sl .gl{display:none}
+.car-nav{z-index:30;background:#fff;box-shadow:0 14px 26px -10px rgba(15,53,80,.6)}
+@media(max-width:960px){.car-stage{height:470px;--sx:120px}.sl{width:270px;height:350px;margin:-175px 0 0 -135px}}
+
+/* catalogue: photos fill the frame */
+.card .pic{aspect-ratio:1/1.1}
+.card .pic::before{display:none}
+.card .pic img{object-fit:cover;object-position:var(--pos,50% 50%);filter:none}
+.card .pic::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 30%,rgba(15,53,80,0) 65%,rgba(15,53,80,.28))}
+.card .pic .tag{background:#fff;color:var(--navy);box-shadow:0 8px 14px -8px rgba(0,0,0,.5)}
+.card h3{margin-top:12px}
+
+/* ribbon banner: sunny, glossy, 3D */
+.marquee{background:linear-gradient(180deg,#FFE88F 0%,#FFD13D 40%,#FFB400 100%);color:var(--navy);padding:18px 0;margin:10px -2vw;transform:rotate(-1.2deg);
+  border-block:2px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.85),inset 0 -6px 0 rgba(176,104,0,.28),0 22px 30px -14px rgba(15,53,80,.45),0 6px 0 -2px rgba(214,138,0,.6)}
+.marquee::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 66%);transform:translateX(-120%);animation:sweep 7s ease-in-out infinite;pointer-events:none}
+.marquee div{font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.75),0 3px 4px rgba(176,104,0,.25)}
+.marquee span::before{content:"✦";color:#fff;text-shadow:0 0 10px rgba(255,255,255,.9),0 2px 3px rgba(176,104,0,.6);display:inline-block;animation:twk 2.4s ease-in-out infinite}
+@keyframes twk{50%{transform:scale(1.35) rotate(25deg)}}
+main{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -576,7 +615,7 @@ body::before{background:linear-gradient(180deg,#C6E6FA 0%,#E4F4FD 36%,#FFF8E9 76
 <!-- 3D CAROUSEL (managed from /admin.html) -->
 <section class="stars" id="stars" data-bottle="hide">
   <div class="wrap">
-    <div class="head rv"><span class="eyebrow">⭐ Our stars</span>
+    <div class="shead"><span class="eyebrow">⭐ Our stars</span>
       <h2>Made to be <em>loved</em>, one spoon at a time.</h2>
       <p class="lead">Swipe, drag or tap through the products Goa can't stop talking about.</p></div>
     <div class="car" id="car">
@@ -868,6 +907,7 @@ body::before{background:linear-gradient(180deg,#C6E6FA 0%,#E4F4FD 36%,#FFF8E9 76
 
 <script>
 /* ---------- products ---------- */
+const POS={"milk-cow": "50% 36%", "milk-buffalo": "50% 36%", "dahi-matka": "45% 55%", "yogurt-plain": "30% 50%", "yogurt-greek": "72% 50%", "yogurt-yosip": "32% 40%"};
 const P=[
  {n:'Fresh Cow Milk',s:'1 L bottle · yellow cap',c:'milk',img:'milk-cow',t:'Bestseller',d:'Pure, fresh milk from local Goan farms, hygienically processed and delivered to your door.',u:['100% pure, no preservatives, no additives','Rich in calcium and essential nutrients','Fresh from local farms','Home delivery across Goa']},
  {n:'Whole Buffalo Milk',s:'1 L bottle · blue cap',c:'milk',img:'milk-buffalo',t:'Rich & creamy',d:'Thick, creamy whole buffalo milk. The kind your chai has been missing.',u:['Whole milk, naturally rich','100% pure, no preservatives, no additives','Hygienically processed for your family','Trusted by Goan families']},
@@ -879,7 +919,7 @@ const P=[
 const grid=document.getElementById('grid');let cart=0;
 function render(f){
   grid.innerHTML=P.map((x,i)=>({x,i})).filter(o=>f==='all'||o.x.c===f).map(({x,i},k)=>`
-   <article class="card" data-i="${i}" style="--d:${k*.06}s"><div class="pic" style="--bgimg:url(img/hd/${x.img}.jpg)" role="button" tabindex="0" aria-label="Quick view ${x.n}">${x.t?`<span class="tag" style="filter:none;transform:none">${x.t}</span>`:''}<img src="img/hd/${x.img}.jpg" alt="${x.n}" loading="lazy" draggable="false"><span class="zoom">⤢</span></div>
+   <article class="card" data-i="${i}" style="--d:${k*.06}s"><div class="pic" style="--pos:${POS[x.img]||'50% 50%'}" role="button" tabindex="0" aria-label="Quick view ${x.n}">${x.t?`<span class="tag" style="filter:none;transform:none">${x.t}</span>`:''}<img src="img/hd/${x.img}.jpg" alt="${x.n}" loading="lazy" draggable="false"><span class="zoom">⤢</span></div>
    <h3>${x.n}</h3><div class="sub">${x.s}</div>
    <div class="row"><div class="price call">Call to order</div><button class="add" aria-label="Add ${x.n}" data-n="${x.n}">+</button></div><i class="gl"></i></article>`).join('');
 }
@@ -997,21 +1037,17 @@ const mod=(a,n)=>((a%n)+n)%n;
 async function load(){for(const u of ['api/slides','data/slides.json']){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j))return j}}catch(e){}}return[]}
 function cardW(){return stage.clientWidth<520?260:340}
 function build(){
-  ring.innerHTML=S.map((s,i)=>`<div class="sl" data-i="${i}" style="--bg:url('${esc(s.image)}')"><i class="bgb"></i><img src="${esc(s.image)}" alt="${esc(s.title)}" ${i<3?'':'loading="lazy"'} draggable="false"><span class="tg">${esc(s.tag)}</span><i class="gl"></i></div>`).join('');
+  ring.innerHTML=S.map((s,i)=>`<div class="sl" data-i="${i}"><img src="${esc(s.image)}" alt="${esc(s.title)}" style="object-position:${esc(s.focus||'50% 50%')}" ${i<3?'':'loading="lazy"'} draggable="false"><span class="tg">${esc(s.tag)}</span><i class="gl"></i></div>`).join('');
   dotsEl.innerHTML=S.map((s,i)=>`<button aria-label="Show ${esc(s.kicker||s.title)}" data-d="${i}"></button>`).join('');
   layout();
 }
-function layout(){
-  const w=cardW(),n=Math.max(S.length,3);step=360/n;R=Math.round(w/2/Math.tan(Math.PI/n)*1.2+34);
-  ring.querySelectorAll('.sl').forEach((el,i)=>{el.style.transform=`rotateY(${i*step}deg) translateZ(${R}px)`});
-  apply(false);
-}
-function apply(animate=true){
-  const a=S.length>=3?pos:idx;
-  ring.style.transition=animate?'':'none';
-  ring.style.transform=`translateZ(${-R}px) rotateY(${-a*step}deg)`;
-  ring.querySelectorAll('.sl').forEach((el,i)=>{const d=Math.min(mod(i-idx,S.length),mod(idx-i,S.length));
-    el.style.setProperty('--o',d===0?1:d===1?.9:.5);el.classList.toggle('on',d===0)});
+function layout(){const w=stage.clientWidth;stage.style.setProperty('--sx',(w<520?Math.round(w*.3):Math.round(w*.33))+'px');apply()}
+function apply(){
+  const n=S.length;
+  ring.querySelectorAll('.sl').forEach((el,i)=>{let d=mod(i-idx,n);if(d>n/2)d-=n;const ad=Math.abs(d),vis=ad<=2;
+    el.style.setProperty('--d',d);el.style.setProperty('--ad',Math.min(ad,3));
+    el.style.setProperty('--o',vis?(ad===0?1:ad===1?.92:.55):0);
+    el.style.visibility=vis?'visible':'hidden';el.style.pointerEvents=vis?'auto':'none';el.classList.toggle('on',ad===0)});
   dotsEl.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===idx));
 }
 function count(el,txt){
@@ -1032,23 +1068,23 @@ function show(){
   info.classList.remove('go');void info.offsetWidth;info.classList.add('go');
   if(s.stat?.value)count(info.querySelector('.v'),s.stat.value);
 }
-function go(d){if(S.length<2)return;if(S.length>=3)pos+=d;idx=mod(idx+d,S.length);if(S.length<3)pos=idx;apply();show();restart()}
+function go(d){if(S.length<2)return;idx=mod(idx+d,S.length);apply();show();restart()}
 function to(i){if(i===idx)return;let d=mod(i-idx,S.length);if(d>S.length/2)d-=S.length;go(d)}
 function restart(){clearInterval(timer);if(reduce||S.length<2)return;timer=setInterval(()=>{if(!hover&&!drag&&seen&&!document.hidden)go(1)},6500)}
 document.getElementById('carPrev').onclick=()=>go(-1);document.getElementById('carNext').onclick=()=>go(1);
 dotsEl.onclick=e=>{const b=e.target.closest('[data-d]');if(b)to(+b.dataset.d)};
 ring.addEventListener('click',e=>{const s=e.target.closest('.sl');if(s&&!drag?.moved){const i=+s.dataset.i;if(i!==idx)to(i)}});
-stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,moved:false,base:S.length>=3?pos:idx};stage.setPointerCapture(e.pointerId)});
-stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6)drag.moved=true;
-  if(drag.moved){ring.style.transition='none';ring.style.transform=`translateZ(${-R}px) rotateY(${-drag.base*step+dx*.25}deg)`}});
-const end=e=>{if(!drag)return;const dx=e.clientX-drag.x,m=drag.moved;apply(true);if(m&&Math.abs(dx)>50)go(dx<0?1:-1);setTimeout(()=>drag=null,0)};
-stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.car-nav,.car-dots'))return;drag={x:e.clientX,moved:false}});
+stage.addEventListener('pointermove',e=>{if(drag&&Math.abs(e.clientX-drag.x)>8)drag.moved=true});
+const end=e=>{if(!drag)return;const dx=e.clientX-drag.x,m=drag.moved;if(m&&Math.abs(dx)>45)go(dx<0?1:-1);setTimeout(()=>drag=null,0)};
+addEventListener('pointerup',end);addEventListener('pointercancel',end);
 car.addEventListener('mouseenter',()=>hover=true);car.addEventListener('mouseleave',()=>hover=false);
 addEventListener('keydown',e=>{if(!sec.offsetParent)return;const r=sec.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 new IntersectionObserver(es=>seen=es[0].isIntersecting).observe(sec);
 addEventListener('resize',layout);
+const ro=new ResizeObserver(layout);ro.observe(stage);
 load().then(list=>{S=list.filter(s=>s&&s.visible!==false&&s.image&&s.title);if(!S.length){sec.remove();return}
-  build();show();apply(false);restart()});
+  build();show();restart()});
 })();
 </script>
 

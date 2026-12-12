@@ -63,6 +63,7 @@ def clean_slides(raw):
             "title": clean(s.get("title"), 90),
             "tag": clean(s.get("tag"), 24),
             "image": img,
+            "focus": clean(s.get("focus"), 12) if re.match(r"^\d{1,3}% \d{1,3}%$", s.get("focus") or "") else "50% 50%",
             "stat": {"value": clean(stat.get("value"), 14), "label": clean(stat.get("label"), 70)},
             "usps": [clean(u, 80) for u in (s.get("usps") or [])[:5] if clean(u, 80)],
             "cta": {"label": clean((s.get("cta") or {}).get("label"), 30) or "Order now", "link": link},
