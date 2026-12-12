@@ -20,6 +20,7 @@ button{font-family:inherit;cursor:pointer}
 .btn{border:0;border-radius:99px;padding:11px 22px;font-weight:800;font-size:.95rem;background:var(--navy);color:#fff;transition:.2s}
 .btn:hover{transform:translateY(-2px)}.btn.gold{background:var(--sun);color:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
 .btn.sm{padding:7px 14px;font-size:.82rem}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.tabs{display:flex;gap:6px;margin-left:18px;background:#EEF4FA;padding:4px;border-radius:99px}.tb{border:0;background:none;padding:8px 18px;border-radius:99px;font-weight:800;color:var(--navy)}.tb.on{background:var(--navy);color:#fff}.tb b{background:#E53935;color:#fff;border-radius:99px;padding:1px 7px;font-size:.72rem;margin-left:4px}
 .status{font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid var(--line)}
 .status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
 .login{max-width:420px;margin:12vh auto;background:#fff;padding:36px;border-radius:26px;box-shadow:0 30px 60px -30px rgba(15,53,80,.4);text-align:center}
@@ -56,6 +57,13 @@ input:focus,textarea:focus{outline:0;border-color:var(--blue)}
 .pv h2{font-size:1.7rem;margin:6px 0}.pv .st{font-family:'Fraunces',serif;font-size:3rem;font-weight:700;line-height:1}
 .pv ul{margin:10px 0 0 20px;font-weight:700}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ord{max-width:1100px;margin:22px auto;padding:0 20px}
+.oc{background:#fff;border-radius:20px;padding:18px 20px;margin-bottom:14px;box-shadow:0 14px 30px -22px rgba(15,53,80,.5);display:grid;grid-template-columns:1.2fr 1fr auto;gap:18px;border-left:6px solid var(--blue)}
+.oc.s-New{border-color:#E53935}.oc.s-Confirmed{border-color:#F4A62A}.oc.s-Out{border-color:#1741B5}.oc.s-Delivered{border-color:#2E9E5B}.oc.s-Cancelled{border-color:#9AA7B2;opacity:.7}
+.oc h4{font-family:Fraunces,serif;font-size:1.15rem;color:var(--navy)}.oc small{color:var(--muted);font-weight:700;display:block}
+.oc ul{margin:6px 0 0 18px;font-weight:700}.oc .tot{font-family:Fraunces,serif;font-size:1.5rem;color:var(--navy)}
+.oc select{width:auto;font-weight:800}
+@media(max-width:800px){.oc{grid-template-columns:1fr}}
 .banner{background:#FFF1C7;border:1px solid #F2D27A;padding:12px 18px;border-radius:14px;font-weight:700;margin:0 20px 14px;display:none}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140px);background:var(--navy);color:#fff;padding:13px 24px;border-radius:99px;font-weight:800;transition:.35s;z-index:50}
 .toast.show{transform:translate(-50%,0)}
@@ -65,7 +73,7 @@ input:focus,textarea:focus{outline:0;border-color:var(--blue)}
 <body>
 <div class="top">
   <img src="img/logo.png" alt=""><div><h1>Owner panel</h1><small>Dairy de Goa · home page carousel</small></div>
-  <span class="sp"></span><span class="status" id="status">Checking server…</span>
+  <nav class="tabs"><button class="tb on" id="tabC">Website</button><button class="tb" id="tabO">Orders <b id="ocount" hidden>0</b></button></nav><span class="sp"></span><span class="status" id="status">Checking server…</span>
   <a class="btn ghost sm" href="index.html" target="_blank" style="text-decoration:none">View site ↗</a>
   <button class="btn gold" id="save" style="display:none">Publish to website</button>
 </div>
@@ -93,6 +101,13 @@ input:focus,textarea:focus{outline:0;border-color:var(--blue)}
       <p class="hint">The number is never shown on the website. It is only used when a customer taps Send. While it is empty, customers can still build and copy their order.</p>
       <label>Greeting message</label><textarea id="c_wel" rows="3" maxlength="200"></textarea>
       <label>Delivery areas <span class="hint">(comma separated)</span></label><input type="text" id="c_areas" maxlength="300">
+    </div>
+    <div class="wacfg">
+      <h3>Prices &amp; delivery</h3><p class="hint">Customers pay cash on delivery. Prices shown here are what the website charges.</p>
+      <div id="priceBox"></div>
+      <div class="two"><div><label>Delivery fee (₹)</label><input type="text" id="c_fee" inputmode="numeric"></div><div><label>Free above (₹)</label><input type="text" id="c_free" inputmode="numeric"></div></div>
+      <p class="hint">Set both to 0 for free delivery on every order.</p>
+      <label>Website address <span class="hint">(used in the app install QR code)</span></label><input type="text" id="c_site" placeholder="Leave empty to use this network address">
     </div>
     <div class="row" style="margin-top:14px">
       <button class="btn ghost sm" id="export">Download JSON</button>
@@ -156,6 +171,10 @@ input:focus,textarea:focus{outline:0;border-color:var(--blue)}
     <div class="pv" id="pv"></div>
   </main>
 </div>
+<section class="ord" id="ord" style="display:none">
+  <div class="row" style="margin-bottom:14px"><h2>Orders</h2><span class="hint" id="ordHint"></span><span class="sp"></span><select id="ordFilter" style="width:auto"><option value="">All</option><option>New</option><option>Confirmed</option><option>Out for delivery</option><option>Delivered</option><option>Cancelled</option></select><button class="btn ghost sm" id="ordRef">Refresh</button></div>
+  <div id="ordList"></div>
+</section>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -177,8 +196,10 @@ async function boot(){
 async function check(p){try{const r=await fetch('api/check',{method:'POST',headers:{'X-Admin-Pin':p}});if(r.ok)return true;$('#loginErr').textContent=(await r.json()).error||'Wrong PIN'}catch(e){$('#loginErr').textContent='Cannot reach server'}return false}
 $('#go').onclick=async()=>{pin=$('#pin').value.trim();if(await check(pin)){sessionStorage.setItem('ddg_pin',pin);await load();show()}};
 $('#pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
-let cfg={enabled:true,whatsapp:'',welcome:'',areas:''};
+let cfg={enabled:true,whatsapp:'',welcome:'',areas:''},prices={};
 async function load(){try{const r=await fetch(online?'api/config':'data/config.json',{cache:'no-store'});cfg=Object.assign(cfg,await r.json())}catch(e){}
+  $('#c_fee').value=cfg.deliveryFee||0;$('#c_free').value=cfg.freeAbove||0;$('#c_site').value=cfg.siteUrl||'';
+  try{const pr=await (await fetch(online?'api/prices':'data/prices.json',{cache:'no-store'})).json();prices=pr;$('#priceBox').innerHTML=Object.keys(pr).map(k=>`<label style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0"><span>${esc(k)}</span><input type="text" inputmode="numeric" data-p="${esc(k)}" value="${pr[k]}" style="width:90px"></label>`).join('')}catch(e){}
   $('#c_on').checked=cfg.enabled!==false;$('#c_num').value=cfg.whatsapp||'';$('#c_wel').value=cfg.welcome||'';$('#c_areas').value=cfg.areas||'';
   try{const r=await fetch(online?'api/slides':'data/slides.json',{cache:'no-store'});slides=await r.json()}catch(e){slides=[]}if(!slides.length)slides=[blank()]}
 function show(){$('#login').style.display='none';$('#app').style.display='grid';$('#save').style.display=online?'':'none';
@@ -203,7 +224,7 @@ $('#usps').addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(
 $('#addUsp').onclick=()=>{if(S().usps.length>=5)return toast('Five points is plenty. Short is punchy.');S().usps.push('');renderUsps();touch();$('#usps').lastElementChild.querySelector('input').focus()};
 function bind(id,fn){$(id).addEventListener('input',()=>{fn($(id).value);touch()})}
 bind('#f_kicker',v=>S().kicker=v);bind('#f_tag',v=>S().tag=v);bind('#f_title',v=>S().title=v);bind('#f_sval',v=>S().stat.value=v);bind('#f_slab',v=>S().stat.label=v);bind('#f_cta',v=>S().cta.label=v);bind('#f_accent',v=>S().accent=v);const fo=()=>{S().focus=$('#f_fx').value+'% '+$('#f_fy').value+'%';touch()};$('#f_fx').oninput=fo;$('#f_fy').oninput=fo;
-for(const id of ['#c_on','#c_num','#c_wel','#c_areas'])$(id).addEventListener('input',()=>dirty=true);
+for(const id of ['#c_on','#c_num','#c_wel','#c_areas','#c_fee','#c_free','#c_site','#priceBox'])$(id).addEventListener('input',()=>dirty=true);
 $('#f_link').onchange=()=>{S().cta.link=$('#f_link').value;touch()};
 $('#f_visible').onchange=()=>{S().visible=$('#f_visible').checked;touch()};
 $('#builtin').onchange=e=>{if(e.target.value){S().image=e.target.value;$('#f_img').src=S().image;touch()}};
@@ -230,7 +251,8 @@ function shrink(file){return new Promise((res,rej)=>{const im=new Image(),u=URL.
 /* publish */
 $('#save').onclick=async()=>{const bad=slides.findIndex(s=>!s.title.trim());if(bad>=0){edit(bad);return toast('Slide '+(bad+1)+' needs a headline')}
   $('#save').disabled=true;
-  try{const rc=await fetch('api/config',{method:'POST',headers:{'X-Admin-Pin':pin,'Content-Type':'application/json'},body:JSON.stringify({enabled:$('#c_on').checked,whatsapp:$('#c_num').value,welcome:$('#c_wel').value,areas:$('#c_areas').value})});const jc=await rc.json();if(!rc.ok)throw new Error(jc.error||'Could not save WhatsApp settings');
+  try{const rc=await fetch('api/config',{method:'POST',headers:{'X-Admin-Pin':pin,'Content-Type':'application/json'},body:JSON.stringify({enabled:$('#c_on').checked,whatsapp:$('#c_num').value,welcome:$('#c_wel').value,areas:$('#c_areas').value,deliveryFee:$('#c_fee').value||0,freeAbove:$('#c_free').value||0,siteUrl:$('#c_site').value})});const jc=await rc.json();if(!rc.ok)throw new Error(jc.error||'Could not save settings');
+    const pp={};document.querySelectorAll('[data-p]').forEach(i=>pp[i.dataset.p]=i.value);const rp=await fetch('api/prices',{method:'POST',headers:{'X-Admin-Pin':pin,'Content-Type':'application/json'},body:JSON.stringify(pp)});const jp=await rp.json();if(!rp.ok)throw new Error(jp.error||'Could not save prices');
     const r=await fetch('api/slides',{method:'POST',headers:{'X-Admin-Pin':pin,'Content-Type':'application/json'},body:JSON.stringify(slides)});
     const j=await r.json();if(!r.ok)throw new Error(j.error||'Could not save');dirty=false;toast('Published! The home page is updated.')}catch(e){toast(e.message)}$('#save').disabled=false};
 $('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(slides,null,2)],{type:'application/json'}));a.download='slides.json';a.click()};
@@ -269,6 +291,21 @@ document.querySelector('.ideas').addEventListener('click',e=>{const b=e.target.c
   else if(k==='#o_cta'){s.cta.label=x.C[i];$('#f_cta').value=s.cta.label}
   touch()});
 $('#gen').onclick=gen;$('#more').onclick=gen;
+/* ---------- orders ---------- */
+let orders=[],ordTimer=null;
+function showTab(o){$('#app').style.display=o?'none':'grid';$('#ord').style.display=o?'block':'none';$('#tabC').classList.toggle('on',!o);$('#tabO').classList.toggle('on',o);$('#save').style.visibility=o?'hidden':'';clearInterval(ordTimer);if(o){loadOrders();ordTimer=setInterval(loadOrders,20000)}}
+$('#tabC').onclick=()=>showTab(false);$('#tabO').onclick=()=>showTab(true);$('#ordRef').onclick=loadOrders;$('#ordFilter').onchange=drawOrders;
+async function loadOrders(){if(!online||!pin)return;try{const r=await fetch('api/orders',{headers:{'X-Admin-Pin':pin},cache:'no-store'});if(r.ok){orders=await r.json();drawOrders()}}catch(e){}}
+function drawOrders(){const f=$('#ordFilter').value,L=orders.filter(o=>!f||o.status===f),n=orders.filter(o=>o.status==='New').length;
+  const c=$('#ocount');c.hidden=!n;c.textContent=n;$('#ordHint').textContent=orders.length+' orders · '+n+' new · refreshes every 20 seconds';
+  $('#ordList').innerHTML=L.length?L.map(o=>`<div class="oc s-${esc(o.status.split(' ')[0])}"><div><h4>${esc(o.id)} <small style="display:inline">· ${esc(o.ts)}</small></h4><b>${esc(o.customer.name)}</b> · <a href="tel:${esc(o.customer.phone)}">${esc(o.customer.phone)}</a>
+   <small>${esc(o.customer.area)}</small><div style="font-weight:600;margin-top:4px">${esc(o.customer.address)}</div><small>🛵 ${esc(o.customer.slot)}${o.customer.note?' · Note: '+esc(o.customer.note):''}</small></div>
+   <div><ul>${o.items.map(i=>`<li>${i.qty} × ${esc(i.name)} <small style="display:inline">₹${i.line}</small></li>`).join('')}</ul><small>Delivery ₹${o.fee} · ${esc(o.payment)}</small></div>
+   <div style="text-align:right"><div class="tot">₹${o.total}</div><select data-id="${esc(o.id)}">${['New','Confirmed','Out for delivery','Delivered','Cancelled'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></div></div>`).join(''):'<div class="panel" style="text-align:center;padding:40px"><h3>No orders yet</h3><p class="hint">New cash-on-delivery orders will appear here.</p></div>'}
+$('#ordList').addEventListener('change',async e=>{const s=e.target.closest('select[data-id]');if(!s)return;
+  const r=await fetch('api/orders/status',{method:'POST',headers:{'X-Admin-Pin':pin,'Content-Type':'application/json'},body:JSON.stringify({id:s.dataset.id,status:s.value})});
+  if(r.ok){toast('Status updated');loadOrders()}else toast('Could not update')});
+setInterval(()=>{if(online&&pin&&$('#app').style.display==='grid')loadOrders()},30000);
 boot();
 </script>
 </body>

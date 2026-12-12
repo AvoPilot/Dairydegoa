@@ -1,3 +1,4 @@
 .admin_pin
 *.tmp
 __pycache__/
+private/

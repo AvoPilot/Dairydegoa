@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1741B5"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Dairy de Goa | Farm-fresh milk, at your door by 7 AM</title>
 <meta name="description" content="Dairy de Goa delivers pure, preservative-free milk, matka dahi and yogurt across Goa. Subscribe in the app, delivered before 7 AM.">
 <link rel="icon" href="img/logo.png">
@@ -567,6 +568,152 @@ main{overflow-x:clip}
 .wp-send{width:100%;border:0;border-radius:99px;padding:13px;font:inherit;font-weight:800;font-size:1rem;color:#fff;background:#25D366;cursor:pointer;box-shadow:0 12px 22px -12px #25D366;transition:.2s}
 .wp-send:disabled{background:#B7C4BD;box-shadow:none;cursor:not-allowed}
 @media(max-width:600px){.wp{right:8px;left:8px;width:auto;bottom:8px;max-height:88vh}}
+
+/* ---------- v5: glass banner ---------- */
+.marquee{background:linear-gradient(90deg,rgba(255,255,255,.34),rgba(255,233,150,.26) 50%,rgba(255,255,255,.34));backdrop-filter:blur(16px) saturate(1.7);-webkit-backdrop-filter:blur(16px) saturate(1.7);
+  border:0;border-block:1px solid rgba(255,255,255,.75);padding:15px 0;margin:18px 0;color:var(--navy);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,194,26,.35),0 26px 40px -28px rgba(23,65,181,.45)}
+.marquee::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#FFC21A,#fff,#38A3E8,#fff,#FFC21A,transparent);background-size:200% 100%;animation:edge 6s linear infinite;opacity:.9}
+@keyframes edge{to{background-position:-200% 0}}
+.marquee div{gap:22px;text-shadow:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:1.02rem;animation-duration:38s}
+.marquee:hover div{animation-play-state:paused}
+.marquee span{display:inline-flex;align-items:center;gap:10px;padding:9px 22px 9px 14px;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.42));border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 10px 18px -12px rgba(15,53,80,.55),inset 0 1px 0 #fff;transition:transform .3s}
+.marquee span:hover{transform:translateY(-3px) scale(1.04)}
+.marquee span::before{content:"🥛";margin:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:1rem;color:inherit;text-shadow:none;background:radial-gradient(circle at 30% 25%,#fff,#FFE9A6);box-shadow:0 4px 8px -4px rgba(176,104,0,.6);animation:none}
+.marquee span:nth-child(6n+2)::before{content:"🛵"}.marquee span:nth-child(6n+3)::before{content:"🌴"}.marquee span:nth-child(6n+4)::before{content:"🌿"}.marquee span:nth-child(6n+5)::before{content:"🧪"}.marquee span:nth-child(6n+6)::before{content:"⏸️"}
+
+/* ---------- v5: product price row ---------- */
+.card .row{align-items:center}
+.price{display:flex;align-items:baseline;gap:4px}
+.price small{font-size:.8rem;color:var(--muted);font-weight:700}
+.add{width:auto!important;height:auto!important;border-radius:99px!important;padding:9px 18px!important;font-size:.92rem!important;font-weight:800;display:inline-flex;gap:6px;align-items:center;background:var(--blue)!important;color:#fff;border:0;cursor:pointer}
+.add span{font-size:1.1rem;line-height:1}
+@media(max-width:600px){.add{padding:8px 12px!important;font-size:.82rem!important}.price{font-size:1.05rem}}
+
+/* ---------- v5: cart drawer ---------- */
+.cd-ov{position:fixed;inset:0;z-index:130;background:rgba(8,28,48,.55);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.3s}
+.cd-ov.open{opacity:1;visibility:visible}
+.cd{position:fixed;right:0;top:0;bottom:0;z-index:131;width:min(440px,100vw);background:#FBFDFF;display:flex;flex-direction:column;box-shadow:-30px 0 60px -20px rgba(0,0,0,.45);transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.85,.2,1);border-radius:26px 0 0 26px;overflow:hidden}
+.cd.open{transform:none}
+.cd-h{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid #E3ECF4;background:linear-gradient(180deg,#fff,#F2F8FD)}
+.cd-h h3{font-size:1.35rem;flex:1}.cd-h h3 small{font-family:'Nunito';font-size:.8rem;color:var(--muted);font-weight:700;margin-left:6px}
+.cd-x,.cd-b{width:38px;height:38px;border-radius:50%;border:0;background:#EAF2F9;color:var(--navy);font-size:1.1rem;font-weight:800;cursor:pointer}
+.cd-b2{flex:1;overflow:auto;padding:16px 20px}
+.cd-p{background:#EAF4FD;border-radius:14px;padding:10px 14px;font-size:.85rem;font-weight:700;margin-bottom:14px;position:relative;overflow:hidden}
+.cd-p i{display:block;height:6px;border-radius:9px;background:#fff;margin-top:8px;position:relative}.cd-p i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:9px;background:linear-gradient(90deg,#38A3E8,#1741B5);transition:width .5s}
+.cd-p.ok{background:#E6F7EC}.cd-p.ok i::after{background:#2E9E5B}
+.cd-r{display:grid;grid-template-columns:70px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid #EDF2F7;animation:cup .4s backwards}
+.cd-r img{width:70px;height:70px;border-radius:14px;object-fit:cover}
+.cd-r b{display:block;line-height:1.2}.cd-r small{color:var(--muted);font-weight:700}
+.stp{display:inline-flex;align-items:center;gap:10px;margin-top:8px;background:#EEF4FA;border-radius:99px;padding:3px}
+.stp button{width:28px;height:28px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-weight:800;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.12)}
+.stp i{font-style:normal;font-weight:800;min-width:18px;text-align:center}
+.cd-pr{text-align:right;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.cd-pr button{border:0;background:none;color:#C2371F;font-weight:700;font-size:.78rem;cursor:pointer}
+.cd-f{padding:14px 20px 18px;border-top:1px solid #E3ECF4;background:#fff;box-shadow:0 -14px 24px -20px rgba(15,53,80,.4)}
+.cd-t{display:grid;gap:6px;margin-bottom:12px}.cd-t div{display:flex;justify-content:space-between;font-weight:700;color:var(--muted)}
+.cd-t em{font-style:normal;color:#2E9E5B}.cd-t .g{color:var(--navy);font-size:1.15rem;font-weight:800;border-top:1px dashed #CBD8E4;padding-top:8px}
+.cod{display:flex;gap:10px;align-items:center;background:#F3FAF5;border:1.5px solid #BFE5CB;border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:1.3rem}
+.cod b{display:block;font-size:.92rem;color:var(--navy)}.cod small{font-weight:700;color:var(--muted);font-size:.78rem}
+.cd-go{width:100%;justify-content:center}
+.cd-go:disabled{opacity:.6;cursor:wait}
+.cd-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:10px}
+.cd-empty .ill{font-size:4rem;animation:cbob 3s ease-in-out infinite}
+.cd-empty p{color:var(--muted)}
+.cd-form label{display:block;font-weight:800;font-size:.8rem;color:var(--navy);margin-top:12px}
+.cd-form input,.cd-form select,.cd-form textarea{display:block;width:100%;margin-top:5px;padding:11px 13px;border:2px solid #DCE6EE;border-radius:12px;font:inherit;font-weight:600;background:#fff}
+.cd-form input:focus,.cd-form select:focus,.cd-form textarea:focus{outline:0;border-color:var(--blue)}
+.cd-form .ph{display:flex;align-items:stretch;margin-top:5px}.cd-form .ph i{font-style:normal;display:grid;place-items:center;padding:0 12px;background:#EEF4FA;border:2px solid #DCE6EE;border-right:0;border-radius:12px 0 0 12px;font-weight:800}
+.cd-form .ph input{margin:0;border-radius:0 12px 12px 0}
+.pay,.sum{margin-top:18px}.pay h4,.sum h4{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.payopt{display:flex;align-items:center;gap:10px;padding:12px;border:2px solid var(--blue);background:#F2F7FF;border-radius:14px;font-size:1.4rem}
+.payopt b{display:block;font-size:.95rem;color:var(--navy)}.payopt small{font-weight:700;color:var(--muted);font-size:.76rem;line-height:1.3;display:block}
+.rad{width:18px;height:18px;border-radius:50%;border:5px solid var(--blue);background:#fff;flex:none}
+.sum div{display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;padding:4px 0;color:var(--muted)}.sum b{color:var(--navy)}
+.err{color:#C2371F;font-weight:800;min-height:1.4em;margin-top:10px;font-size:.9rem}
+.cd-done{flex:1;overflow:auto;padding:26px 22px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.cd-done .ok{width:92px;height:92px;margin:6px auto 0}.cd-done .ok svg{width:100%;height:100%;fill:none;stroke:#2E9E5B;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cd-done .ok circle{stroke-dasharray:152;stroke-dashoffset:152;animation:dash .7s .1s forwards}.cd-done .ok path{stroke-dasharray:44;stroke-dashoffset:44;animation:dash .5s .7s forwards}
+@keyframes dash{to{stroke-dashoffset:0}}
+.cd-done h4{font-family:'Fraunces',serif;font-size:1.6rem;color:var(--navy)}.cd-done p{color:var(--muted)}
+.oid{background:linear-gradient(135deg,#FFF4C9,#FFE08A);border-radius:16px;padding:12px}.oid small{display:block;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem;color:#8A5A00}.oid b{font-family:'Fraunces',serif;font-size:1.5rem;letter-spacing:.04em;color:var(--navy)}
+.slot{background:#EEF6FF;border-radius:12px;padding:10px}
+.wa-b{background:#25D366;color:#fff;justify-content:center}
+.toast .tview{margin-left:10px;border:0;border-radius:99px;padding:5px 12px;background:var(--sun);color:var(--navy);font-weight:800;cursor:pointer}
+@media(max-width:600px){.cd{border-radius:0}}
+
+/* ---------- v5: animated journey ---------- */
+.jr{margin-top:34px}
+.jr-clock{display:inline-flex;align-items:baseline;gap:10px;background:#fff;border-radius:99px;padding:10px 26px;box-shadow:0 18px 30px -20px rgba(15,53,80,.5);border:1px solid #DCE9F5}
+.jr-clock span{font-family:'Fraunces',serif;font-weight:700;font-size:2.4rem;color:var(--blue);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.jr-clock small{font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-size:.72rem}
+.journey .steps{margin-top:40px;--p:0}
+.journey .steps::before{display:none}
+.jr-line{position:absolute;left:12.5%;right:12.5%;top:98px;height:0;z-index:0}
+.jr-line::before{content:"";position:absolute;left:0;right:0;top:-2px;border-top:4px dashed #BFD9EE}
+.jr-line i{position:absolute;left:0;top:-3px;height:6px;border-radius:9px;width:calc(var(--p)*100%);background:linear-gradient(90deg,#38A3E8,#1741B5 55%,#FFC21A);box-shadow:0 0 14px rgba(56,163,232,.7)}
+.jr-line b{position:absolute;top:-38px;left:calc(var(--p)*100%);width:56px;margin-left:-28px;height:42px;filter:drop-shadow(0 8px 6px rgba(15,53,80,.3))}
+.jr-line b svg{width:100%;height:100%;overflow:visible}
+.step{opacity:.55;transform:translateY(10px) scale(.96);transition:opacity .6s,transform .6s}
+.step.act{opacity:1;transform:none}
+.step small{display:block;height:24px;margin-bottom:12px;line-height:24px;transition:.4s}
+.step.act small{color:#fff;background:var(--coral);border-radius:99px;width:76px;margin-inline:auto;box-shadow:0 8px 14px -8px var(--coral)}
+.step .bub{position:relative;width:112px;height:112px;padding:0;overflow:visible;border:4px solid #BFD9EE;transition:.5s;background:#fff}
+.step .bub svg{width:100%;height:100%;display:block;border-radius:50%}
+.step.act .bub{border-color:var(--blue);box-shadow:0 0 0 9px rgba(23,65,181,.1),0 22px 34px -16px rgba(23,65,181,.55)}
+.step.act .bub::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--blue);animation:ringp 1.4s ease-out 2}
+@keyframes ringp{from{transform:scale(1);opacity:.8}to{transform:scale(1.5);opacity:0}}
+.step:hover .bub{transform:none}
+.step.act h3{color:var(--blue)}
+.step svg *{transform-box:fill-box;transform-origin:center}
+/* 1 milking */
+.step.act .cow{animation:cbob2 1.6s ease-in-out infinite}.step.act .mz{animation:chew .5s ease-in-out infinite}.step.act .ear{animation:flap 1.2s ease-in-out infinite}.step.act .ear.r{animation-delay:.4s}.step.act .eye{animation:blink 3s infinite}
+@keyframes cbob2{50%{transform:translateY(-2px) rotate(-3deg)}}@keyframes chew{50%{transform:scaleY(.8)}}@keyframes flap{50%{transform:rotate(14deg)}}
+.dp{fill:#F3FAFF;stroke:#38A3E8;stroke-width:1.4;opacity:0}
+.step.act .dp{animation:dropf 1.1s ease-in infinite}.step.act .d2{animation-delay:.37s;transform:translateX(-6px)}.step.act .d3{animation-delay:.74s;transform:translateX(6px)}
+@keyframes dropf{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+.mk{transform:none}.step.act .mk{animation:fillup 3.5s ease-out forwards}
+@keyframes fillup{from{transform:translateY(0)}to{transform:translateY(-27px)}}
+/* 2 chill */
+.step.act .flake{animation:spin2 7s linear infinite}@keyframes spin2{to{transform:rotate(360deg)}}
+.sp{fill:#fff;stroke:#38A3E8;stroke-width:1.2;opacity:0}.step.act .sp{animation:twk2 1.8s ease-in-out infinite}.s2{animation-delay:.4s!important}.s3{animation-delay:.8s!important}.s4{animation-delay:1.2s!important}
+@keyframes twk2{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.6)}}
+.deg{position:absolute;right:-14px;bottom:-4px;background:#38A3E8;color:#fff;font-weight:800;border-radius:99px;padding:3px 10px;font-size:.85rem;box-shadow:0 8px 14px -8px #1d6fb8;opacity:0;transform:scale(.6);transition:.4s}
+.step.act .deg{opacity:1;transform:none}
+/* 3 bottled */
+.step.act .bm{animation:bfill 2s ease-out forwards}@keyframes bfill{to{transform:translateY(-46px)}}
+.bw{opacity:0}.step.act .bw{animation:bwave 2s ease-out forwards,wv2 1s linear infinite}@keyframes bwave{from{transform:translateY(96px);opacity:1}to{transform:translateY(50px);opacity:1}}@keyframes wv2{to{margin-left:-20px}}
+.cap{transform:translateY(-34px);opacity:0}.step.act .cap{animation:capin .6s 2s cubic-bezier(.3,1.7,.5,1) forwards}@keyframes capin{to{transform:none;opacity:1}}
+.step .ok{stroke-dasharray:30;stroke-dashoffset:30}.step.act .ok{animation:dash .5s 2.5s forwards}
+/* 4 door */
+.scoot{transform:translateX(-78px)}.step.act .scoot{animation:ride 1.6s cubic-bezier(.2,.8,.2,1) forwards}@keyframes ride{to{transform:translateX(18px)}}
+.door{transform-origin:left center;transform-box:fill-box}.step.act .door{animation:dooro .6s 1.5s forwards}@keyframes dooro{to{transform:scaleX(.18)}}
+.btl{transform:scale(0);transform-origin:center bottom;transform-box:fill-box}.step.act .btl{animation:popb .5s 1.9s cubic-bezier(.3,1.8,.5,1) forwards}@keyframes popb{to{transform:scale(1)}}
+.tick{transform:scale(0)}.step.act .tick{animation:popb .5s 2.4s cubic-bezier(.3,1.8,.5,1) forwards}
+.sc-bob{animation:rbob .5s ease-in-out infinite}@keyframes rbob{50%{transform:translateY(-1.5px)}}
+@media(max-width:960px){.jr-line{display:none}.step{opacity:1;transform:none}.step .bub{width:96px;height:96px}}
+@media(prefers-reduced-motion:reduce){.step{opacity:1;transform:none}}
+
+.qurl{margin:12px 0 4px;font-weight:700;color:rgba(255,255,255,.8);font-size:.9rem;word-break:break-all}.qurl b{color:var(--gold)}
+button.store{font:inherit;cursor:pointer;text-align:left}
+.inst{margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:14px 18px;color:#fff;max-width:460px;animation:cup .4s}
+.inst ol{margin:8px 0 0 20px;display:grid;gap:5px}.inst small{display:block;margin-top:8px;opacity:.8}
+
+/* ---------- v5: product stories ---------- */
+.story{margin:26px 0 38px;border-radius:30px;padding:22px 22px 18px;background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(226,241,255,.6));backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);box-shadow:0 40px 70px -40px rgba(15,53,80,.55)}
+.story-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.story-h h3{font-size:clamp(1.5rem,3vw,2.1rem)}.story-h h3 em{color:var(--blue)}
+.story-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.story-tabs button{border:2px solid #CFE0F0;background:#fff;color:var(--navy);font:inherit;font-weight:800;font-size:.86rem;border-radius:99px;padding:8px 14px;cursor:pointer;transition:.25s}
+.story-tabs button:hover{transform:translateY(-2px)}
+.story-tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 18px -10px var(--blue)}
+.story-stage{position:relative;height:clamp(340px,52vw,520px);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#fff 0,#E9F4FF 45%,#CBE4F8 100%)}
+.story-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .45s}
+.story-cap{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:rgba(15,53,80,.86);color:#fff;font-weight:800;padding:10px 20px;border-radius:99px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;box-shadow:0 14px 24px -14px #000;transition:opacity .3s}
+.story-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(15,53,80,.12)}.story-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38A3E8,#FFC21A)}
+.story-replay{position:absolute;top:12px;right:12px;border:0;border-radius:99px;padding:8px 14px;background:#fff;font:inherit;font-weight:800;color:var(--navy);cursor:pointer;box-shadow:0 8px 16px -10px rgba(0,0,0,.5)}
+@media(max-width:600px){.story{padding:14px 12px}.story-cap{font-size:.82rem;padding:8px 14px;bottom:16px}.story-tabs button{padding:7px 11px;font-size:.78rem}}
 </style>
 </head>
 <body>
@@ -712,12 +859,42 @@ main{overflow-x:clip}
   <div class="wrap" style="text-align:center">
     <span class="eyebrow">Farm to doorstep</span>
     <h2>Four steps. <em>Zero</em> fuss.</h2>
-    <p class="lead" style="margin-inline:auto">The whole journey takes under 6 hours.</p>
-    <div class="steps">
-      <div class="step rv"><small>03:00</small><div class="bub">🐄</div><h3>Milking</h3><p>Gentle, hygienic milking at partner farms.</p></div>
-      <div class="step rv"><small>04:00</small><div class="bub">❄️</div><h3>Chilled &amp; tested</h3><p>Chilled to 4°C and lab tested.</p></div>
-      <div class="step rv"><small>05:00</small><div class="bub">🍼</div><h3>Bottled</h3><p>Sealed hygienically in bottles and cups.</p></div>
-      <div class="step rv"><small>06:30</small><div class="bub">🛵</div><h3>At your door</h3><p>Track the rider live in the app.</p></div>
+    <p class="lead" style="margin-inline:auto">The whole journey takes under 6 hours. Watch it happen.</p>
+    <div class="jr" id="jr">
+      <div class="jr-clock"><span id="jrClock">03:00</span><small>AM · farm to doorstep, live</small></div>
+      <div class="steps" id="steps">
+        <div class="jr-line" aria-hidden="true"><i id="jrFill"></i><b id="jrRider"><svg viewBox="0 0 60 44"><g class="sc-bob"><circle cx="13" cy="35" r="7" fill="#0F3550"/><circle cx="13" cy="35" r="2.5" fill="#fff"/><circle cx="48" cy="35" r="7" fill="#0F3550"/><circle cx="48" cy="35" r="2.5" fill="#fff"/><path d="M13 35h10l5-14h8l6 14" fill="none" stroke="#1741B5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="12" width="20" height="14" rx="3" fill="#FFC21A" stroke="#0F3550" stroke-width="2.4"/><path d="M36 21l3-9h6" fill="none" stroke="#0F3550" stroke-width="3" stroke-linecap="round"/></g></svg></b></div>
+        <div class="step" data-i="0"><small>03:00</small><div class="bub">
+          <svg viewBox="0 0 100 100"><defs><clipPath id="pc"><path d="M27 62h46l-5 31H32z"/></clipPath></defs>
+            <g class="cow"><path d="M33 17l-9-9 10 3zM67 17l9-9-10 3z" fill="#F4C26A" stroke="#0F3550" stroke-width="2"/><ellipse cx="29" cy="27" rx="8" ry="4.6" fill="#0F3550" class="ear"/><ellipse cx="71" cy="27" rx="8" ry="4.6" fill="#0F3550" class="ear r"/>
+              <ellipse cx="50" cy="28" rx="19" ry="16" fill="#fff" stroke="#0F3550" stroke-width="2.5"/><ellipse cx="41" cy="21" rx="5.5" ry="4" fill="#0F3550"/><circle cx="43" cy="27" r="2.3" fill="#0F3550" class="eye"/><circle cx="57" cy="27" r="2.3" fill="#0F3550" class="eye"/>
+              <ellipse class="mz" cx="50" cy="38" rx="10.5" ry="6.5" fill="#F9B8A8" stroke="#0F3550" stroke-width="2"/><circle cx="46" cy="38" r="1.4" fill="#0F3550"/><circle cx="54" cy="38" r="1.4" fill="#0F3550"/></g>
+            <circle class="dp d1" cx="50" cy="50" r="2.6"/><circle class="dp d2" cx="50" cy="50" r="2.6"/><circle class="dp d3" cx="50" cy="50" r="2.6"/>
+            <path d="M27 62h46l-5 31H32z" fill="#D5DEE5" stroke="#0F3550" stroke-width="2.5" stroke-linejoin="round"/>
+            <g clip-path="url(#pc)"><rect class="mk" x="20" y="93" width="60" height="40" fill="#F3FAFF"/></g>
+            <ellipse cx="50" cy="62" rx="23" ry="4" fill="#fff" stroke="#0F3550" stroke-width="2.5"/><path d="M27 64c-9 0-9 14 0 14" fill="none" stroke="#0F3550" stroke-width="2.5"/></svg></div>
+          <h3>Milking</h3><p>Gentle, hygienic milking at partner farms.</p></div>
+        <div class="step" data-i="1"><small>04:00</small><div class="bub">
+          <svg viewBox="0 0 100 100"><g class="flake"><g id="fl"><path d="M50 12V88M50 24l-8-8M50 24l8-8M50 76l-8 8M50 76l8 8" fill="none" stroke="#38A3E8" stroke-width="4.5" stroke-linecap="round"/></g><use href="#fl" transform="rotate(60 50 50)"/><use href="#fl" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="7" fill="#fff" stroke="#38A3E8" stroke-width="3"/></g>
+            <circle class="sp s1" cx="20" cy="22" r="2.4"/><circle class="sp s2" cx="82" cy="30" r="2"/><circle class="sp s3" cx="78" cy="78" r="2.4"/><circle class="sp s4" cx="22" cy="74" r="2"/></svg>
+          <span class="deg"><b id="jrDeg">25</b>°C</span></div>
+          <h3>Chilled &amp; tested</h3><p>Chilled to 4°C and lab tested.</p></div>
+        <div class="step" data-i="2"><small>05:00</small><div class="bub">
+          <svg viewBox="0 0 100 100"><defs><clipPath id="bc"><path d="M42 22h16v12c0 6 14 8 14 22v34c0 4-3 6-6 6H34c-3 0-6-2-6-6V56c0-14 14-16 14-22z"/></clipPath></defs>
+            <path d="M42 22h16v12c0 6 14 8 14 22v34c0 4-3 6-6 6H34c-3 0-6-2-6-6V56c0-14 14-16 14-22z" fill="#fff" stroke="#0F3550" stroke-width="2.8" stroke-linejoin="round"/>
+            <g clip-path="url(#bc)"><rect class="bm" x="20" y="96" width="60" height="70" fill="#E4F3FF"/><path class="bw" d="M20 0q10-5 20 0t20 0t20 0v8H20z" fill="#fff"/></g>
+            <rect class="cap" x="40" y="10" width="20" height="11" rx="3" fill="#FFC21A" stroke="#0F3550" stroke-width="2.4"/>
+            <path class="ok" d="M42 66l6 6 11-12" fill="none" stroke="#2E9E5B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Bottled</h3><p>Sealed hygienically in bottles and cups.</p></div>
+        <div class="step" data-i="3"><small>06:30</small><div class="bub">
+          <svg viewBox="0 0 100 100"><path d="M8 88h86" stroke="#0F3550" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M54 48l20-20 22 20z" fill="#E8664F" stroke="#0F3550" stroke-width="2.5" stroke-linejoin="round"/><rect x="58" y="48" width="34" height="40" fill="#FFF4D6" stroke="#0F3550" stroke-width="2.5"/>
+            <rect x="66" y="62" width="14" height="26" fill="#0F3550"/><rect class="door" x="66" y="62" width="14" height="26" fill="#F4A62A" stroke="#0F3550" stroke-width="2"/>
+            <g class="btl"><path d="M69 80h3v-3h3v3h3v8h-9z" fill="#fff" stroke="#0F3550" stroke-width="1.6"/><rect x="71" y="74" width="5" height="3" fill="#FFC21A"/></g>
+            <g class="scoot"><circle cx="14" cy="82" r="6" fill="#0F3550"/><circle cx="40" cy="82" r="6" fill="#0F3550"/><path d="M14 82h9l5-14h8l4 14" fill="none" stroke="#1741B5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="56" width="18" height="13" rx="3" fill="#FFC21A" stroke="#0F3550" stroke-width="2.2"/></g>
+            <circle class="tick" cx="86" cy="22" r="9" fill="#2E9E5B"/><path class="tick" d="M81 22l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>At your door</h3><p>Track the rider live in the app.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -729,6 +906,14 @@ main{overflow-x:clip}
   <div class="wrap">
     <span class="eyebrow">The shelf</span>
     <h2>Pick your <em>favourites</em>.</h2>
+  <div class="story rv" id="story">
+    <div class="story-h"><div><span class="eyebrow">🎬 Watch it come to life</span><h3>Every spoonful has a <em>story</em>.</h3></div>
+      <div class="story-tabs" id="storyTabs"></div></div>
+    <div class="story-stage" id="storyStage"><canvas id="storyC"></canvas>
+      <div class="story-cap" id="storyCap"></div>
+      <div class="story-bar"><i id="storyBar"></i></div>
+      <button class="story-replay" id="storyReplay" type="button" aria-label="Replay">↻ Replay</button></div>
+  </div>
     <div class="tabs" id="tabs">
       <button class="tab on" data-f="all">All</button><button class="tab" data-f="milk">Milk</button><button class="tab" data-f="dahi">Matka Dahi</button><button class="tab" data-f="yogurt">Yogurt</button>
     </div>
@@ -873,14 +1058,13 @@ main{overflow-x:clip}
           <p style="margin-top:8px;font-weight:800;color:var(--gold)">🎁 First month: free delivery</p>
         </div>
       </div>
-      <form class="sendlink" id="sendForm">
-        <input type="tel" id="phone" inputmode="numeric" maxlength="10" placeholder="Or enter mobile number" aria-label="Mobile number">
-        <button class="btn btn-gold">Send link</button>
-      </form>
+      <p class="qurl" id="qurl"></p>
       <div class="stores">
-        <a class="store" href="#app"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3.6 2.3c-.3.2-.5.6-.5 1.1v17.2c0 .5.2.9.5 1.1l9.6-9.7zM14.3 12.3l2.5-2.5-11.3-6.5zM14.3 11.7 5.5 20.7l11.3-6.5zM21 12c0-.6-.3-1-.8-1.3l-2.3-1.3-2.7 2.6 2.7 2.6 2.3-1.3c.5-.3.8-.7.8-1.3z"/></svg><span>GET IT ON<b>Google Play</b></span></a>
-        <a class="store" href="#app"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.7c0-2.5 2-3.7 2.1-3.8-1.2-1.700-3-1.900-3.600-1.900-1.500-.2-3 .9-3.800.9s-2-.9-3.300-.9c-1.700 0-3.300 1-4.200 2.500-1.800 3.100-.5 7.700 1.300 10.200.9 1.200 1.900 2.600 3.200 2.500 1.300-.1 1.800-.8 3.300-.8s2 .8 3.300.8c1.400 0 2.300-1.200 3.100-2.500 1-1.400 1.400-2.800 1.400-2.900-.1 0-2.800-1.100-2.800-4.100zM13.900 5.200c.7-.9 1.200-2 1-3.200-1 0-2.300.7-3 1.600-.7.800-1.200 2-1.100 3.100 1.200.1 2.400-.6 3.100-1.500z"/></svg><span>Download on the<b>App Store</b></span></a>
+        <button class="store" id="instAnd" type="button"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3v10m0 0l-4-4m4 4l4-4M5 17v3h14v-3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>INSTALL ON<b>Android</b></span></button>
+        <button class="store" id="instIos" type="button"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3v10m0-10L8 7m4-4l4 4M6 12v8h12v-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ADD TO HOME SCREEN<b>iPhone</b></span></button>
+        <button class="store" id="copyLink" type="button"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2" fill="none" stroke="#fff" stroke-width="2"/></svg><span>SHARE<b>Copy link</b></span></button>
       </div>
+      <div class="inst" id="instHelp" hidden></div>
     </div>
     <div class="phone-wrap rv">
       <div class="phone"><div class="screen"><div class="notch"></div>
@@ -933,7 +1117,7 @@ main{overflow-x:clip}
   <button class="qv-x" aria-label="Close">✕</button>
   <div class="qv-img" title="Click to zoom"><img src="" alt=""></div>
   <div class="qv-body"><span class="k"></span><h3></h3><div class="sub" style="color:var(--muted);font-weight:700"></div><p class="d" style="color:var(--muted)"></p><ul></ul>
-    <div class="cta-row"><button class="btn btn-primary wa-o" type="button">Order on WhatsApp</button><a class="btn btn-ghost" href="tel:+919764503798">📞 Call 97645 03798</a></div></div>
+    <div class="cta-row"><button class="btn btn-primary wa-o" type="button">Add to cart</button><a class="btn btn-ghost" href="tel:+919764503798">📞 Call 97645 03798</a></div></div>
 </div></div>
 <button class="wa" id="waFab" hidden aria-label="Order on WhatsApp"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.6 1.5 7 0 12.6-5.600 12.600-12.500S23 3 16 3zm0 22.800c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.400 1.200 1.200-4.300-.3-.4a10 10 0 1 1 8.900 5.100zm5.500-7.500c-.3-.2-1.800-.9-2.100-1-.3-.1-.5-.2-.7.2-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100a8.200 8.200 0 0 1-4.100-3.600c-.3-.5.3-.5.900-1.600.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.200 2.200 3.400 5.300 4.700 2 .8 2.700.9 3.700.7.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400-.1-.1-.3-.2-.6-.3z"/></svg><b class="cnt" hidden>0</b></button>
 <div class="toast" id="toast"></div>
@@ -949,12 +1133,14 @@ const P=[
  {n:'Greek Yogurt',s:'Strawberry',c:'yogurt',img:'yogurt-greek',t:'New',d:'Thick, spoon-standing Greek yogurt swirled with sweet strawberry.',u:['Thick and creamy','Real strawberry taste','A snack your gut will love','Available at major stores']},
  {n:"Yo'Sip Stirred Yogurt",s:'Lychee · natural flavour',c:'yogurt',img:'yogurt-yosip',t:'Drinkable',d:'Smooth, stirred yogurt you can sip, in natural lychee flavour.',u:['Stirred smooth and sip-able','Natural lychee flavour','Live culture','Cool, fruity and light']}
 ];
+let PRICE={},curF='all';const UNIT={'Fresh Cow Milk':'1 L','Whole Buffalo Milk':'1 L','Matka Dahi':'pot','Plain Yogurt':'200 g','Greek Yogurt':'cup',"Yo'Sip Stirred Yogurt":'cup'};
+addEventListener('pricesloaded',e=>{PRICE=e.detail||{};render(curF)});
 const grid=document.getElementById('grid');let cart=0;
 function render(f){
   grid.innerHTML=P.map((x,i)=>({x,i})).filter(o=>f==='all'||o.x.c===f).map(({x,i},k)=>`
    <article class="card" data-i="${i}" style="--d:${k*.06}s"><div class="pic" style="--pos:${POS[x.img]||'50% 50%'}" role="button" tabindex="0" aria-label="Quick view ${x.n}">${x.t?`<span class="tag" style="filter:none;transform:none">${x.t}</span>`:''}<img src="img/hd/${x.img}.jpg" alt="${x.n}" loading="lazy" draggable="false"><span class="zoom">⤢</span></div>
    <h3>${x.n}</h3><div class="sub">${x.s}</div>
-   <div class="row"><div class="price call">Call to order</div><button class="add" aria-label="Add ${x.n}" data-n="${x.n}">+</button></div><i class="gl"></i></article>`).join('');
+   <div class="row"><div class="price">${PRICE[x.n]?'₹'+PRICE[x.n]:'—'}<small>/ ${UNIT[x.n]||'pack'}</small></div><button class="add" aria-label="Add ${x.n} to cart" data-n="${x.n}">Add <span>+</span></button></div><i class="gl"></i></article>`).join('');
 }
 function tilt(el){
   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -970,13 +1156,12 @@ grid.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;
   const f=document.createElement('div');f.className='fly';const a=b.getBoundingClientRect(),t=cb.getBoundingClientRect();
   f.style.left=(a.left+a.width/2-8)+'px';f.style.top=(a.top+a.height/2-8)+'px';document.body.appendChild(f);
   requestAnimationFrame(()=>{f.style.transform=`translate(${t.left+t.width/2-a.left-a.width/2}px,${t.top+t.height/2-a.top-a.height/2}px) scale(.4)`;f.style.opacity='.2'});
-  setTimeout(()=>{f.remove();cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')},720);
-  toast('🥛 '+b.dataset.n+' added to your order')});
+  setTimeout(()=>{f.remove();cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')},720);});
 document.getElementById('cartBtn').addEventListener('click',()=>{location.hash='#app'});
 const hdr=document.getElementById('top'),bg=document.getElementById('burger');
 bg.addEventListener('click',()=>{const o=hdr.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
 document.querySelectorAll('.links a,.brand,.nav-cta').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');bg.setAttribute('aria-expanded',false)}));
-function setF(f){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.f===f));render(f)}
+function setF(f){curF=f;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.f===f));render(f)}
 document.getElementById('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)setF(t.dataset.f)});
 document.querySelectorAll('.cat').forEach(c=>c.addEventListener('click',()=>{setF(c.dataset.filter);location.hash='#products'}));
 render('all');
@@ -993,7 +1178,7 @@ if(matchMedia('(hover:hover)').matches){
 const qv=document.getElementById('qv');
 function openQV(i){const x=P[i];qv.querySelector('.qv-img').style.setProperty('--bgimg',`url(img/hd/${x.img}.jpg)`);
   const im=qv.querySelector('.qv-img img');im.src='img/hd/'+x.img+'.jpg';im.alt=x.n;qv.querySelector('.qv-img').classList.remove('z');im.style.transformOrigin='50% 50%';
-  qv.querySelector('.k').textContent=x.t||'Dairy de Goa';qv.querySelector('h3').textContent=x.n;qv.querySelector('.sub').textContent=x.s;qv.querySelector('.d').textContent=x.d;
+  qv.querySelector('.k').textContent=x.t||'Dairy de Goa';qv.querySelector('h3').textContent=x.n;qv.querySelector('.sub').textContent=x.s+(PRICE[x.n]?' · ₹'+PRICE[x.n]:'');qv.querySelector('.d').textContent=x.d;
   qv.querySelector('ul').innerHTML=x.u.map(u=>`<li>${u}</li>`).join('');
   qv.querySelector('.wa-o').dataset.n=x.n;
   qv.classList.add('open');document.body.style.overflow='hidden';qv.querySelector('.qv-x').focus()}
@@ -1024,15 +1209,33 @@ document.getElementById('qty').addEventListener('input',e=>{qty=+e.target.value;
 calc();
 
 /* ---------- QR ---------- */
-const APP_URL='https://dairydegoa.in/app'; // TODO: replace with the real Play Store / App Store smart link
-try{const q=qrcode(0,'H');q.addData(APP_URL);q.make();
- const holder=document.getElementById('qr');const tmp=document.createElement('div');tmp.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
- const svg=tmp.firstChild;svg.querySelectorAll('rect').forEach(r=>{});holder.prepend(svg);
- svg.querySelector('path,rect');svg.setAttribute('fill','#0F3550');
-}catch(e){console.warn('QR failed',e)}
-document.getElementById('sendForm').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('phone').value;
- if(!/^[6-9]\d{9}$/.test(v)){toast('Please enter a valid 10-digit mobile number');return}
- toast('📲 App link will be sent to +91 '+v+' (demo)');e.target.reset()});
+let APP_URL=location.origin+'/';
+async function resolveUrl(){
+  let u=location.origin+'/';
+  try{const c=await (await fetch('data/config.json',{cache:'no-store'})).json();if(c.siteUrl)u=c.siteUrl.replace(/\/$/,'')+'/'}catch(e){}
+  if(/^(localhost|127\.|\[::1\])/.test(location.hostname)){try{const i=await (await fetch('api/info',{cache:'no-store'})).json();if(i.lan&&i.lan[0])u=i.lan[0]+'/'}catch(e){}}
+  return u}
+async function drawQR(){
+  APP_URL=await resolveUrl();
+  const holder=document.getElementById('qr');holder.querySelector('svg')?.remove();
+  try{const q=qrcode(0,'H');q.addData(APP_URL);q.make();
+   const tmp=document.createElement('div');tmp.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
+   const svg=tmp.firstChild;svg.setAttribute('fill','#0F3550');holder.prepend(svg);
+  }catch(e){console.warn('QR failed',e)}
+  const qu=document.getElementById('qurl');qu.innerHTML='Opens: <b>'+APP_URL.replace(/^https?:\/\//,'')+'</b>'+(/^(localhost|127\.)/.test(new URL(APP_URL).hostname)?'':'');
+}
+drawQR();
+let deferred=null;const help=document.getElementById('instHelp');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function showHelp(html){help.innerHTML=html;help.hidden=false;help.scrollIntoView({block:'nearest',behavior:'smooth'})}
+document.getElementById('instAnd').onclick=async()=>{
+  if(standalone)return toast('✅ The app is already installed');
+  if(deferred){deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==='accepted')toast('✅ Installing Dairy de Goa…');return}
+  showHelp('<b>Install on Android</b><ol><li>Scan the QR code with your phone camera and open the link in Chrome.</li><li>Tap the <b>⋮</b> menu, then <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Dairy de Goa appears on your home screen like a normal app.</li></ol>'+(isSecureContext?'':'<small>Your site is on a private network (http). Chrome adds a home-screen shortcut here. The full install button appears once the site is on https.</small>'))};
+document.getElementById('instIos').onclick=()=>showHelp('<b>Add to iPhone home screen</b><ol><li>Scan the QR code and open the link in <b>Safari</b>.</li><li>Tap the <b>Share</b> icon (square with an arrow).</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>');
+document.getElementById('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(APP_URL);toast('🔗 Link copied')}catch(e){showHelp('Copy this link: <b>'+APP_URL+'</b>')}};
+if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- router: click a menu item to load that page ---------- */
 const VIEWS=[...document.querySelectorAll('.view')];
@@ -1060,72 +1263,144 @@ document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
 </script>
 
 <script>
-/* ---------- WhatsApp ordering (number comes from settings, never shown on the page) ---------- */
+/* ---------- animated journey ---------- */
+(()=>{
+const box=document.getElementById('steps'),clock=document.getElementById('jrClock'),deg=document.getElementById('jrDeg');
+if(!box)return;
+const steps=[...box.querySelectorAll('.step')],MIN=[180,240,300,390],D=1.9,T=1.6,HOLD=3.6,SEG=D+T;
+const TOTAL=3*SEG+D+HOLD;let running=false,t0=0,raf=0,lastAct=-1,degT=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=m=>{m=Math.round(m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function setAct(n){if(n===lastAct)return;lastAct=n;steps.forEach((s,i)=>{const on=i<=n;if(on&&!s.classList.contains('act')){s.classList.add('act');if(i===1){degT=performance.now()}}else if(!on)s.classList.remove('act')});if(n<1)deg.textContent='25'}
+function frame(now){
+  if(!running)return;const t=((now-t0)/1000)%TOTAL;
+  let p=0,m=MIN[0],act=-1;
+  for(let i=0;i<4;i++){const s=i*SEG;if(t>=s)act=i;
+    if(i<3&&t>=s+D&&t<s+SEG){const k=(t-s-D)/T,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;p=(i+e)/3;m=MIN[i]+(MIN[i+1]-MIN[i])*e}
+    else if(t>=s&&t<s+D||(i===3&&t>=s)){p=i/3;m=MIN[i]}}
+  if(act>=0&&t<D&&lastAct>0){lastAct=-1;steps.forEach(s=>s.classList.remove('act'))}
+  setAct(act);
+  box.style.setProperty('--p',p.toFixed(4));clock.textContent=fmt(m);
+  if(steps[1].classList.contains('act')){const k=Math.min((now-degT)/1300,1);deg.textContent=Math.round(25-21*k)}
+  raf=requestAnimationFrame(frame);
+}
+function start(){if(running)return;running=true;t0=performance.now();lastAct=-2;raf=requestAnimationFrame(frame)}
+function stop(){running=false;cancelAnimationFrame(raf)}
+if(reduce){steps.forEach(s=>s.classList.add('act'));box.style.setProperty('--p',1);clock.textContent='06:30';deg.textContent='4'}
+else new IntersectionObserver(es=>{es[0].isIntersecting&&!document.hidden?start():stop()},{threshold:.3}).observe(box);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{const r=box.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&!reduce)start()}});
+})();
+</script>
+
+<script>
+/* ---------- Cart + checkout (cash on delivery only) ---------- */
 window.ddgOrder=(()=>{
-const KEY='ddg_order_v2',$=s=>document.querySelector(s);
+const KEY='ddg_cart_v3',$=s=>document.querySelector(s);
 let st={items:{},f:{}};try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 st.items=st.items||{};st.f=st.f||{};
-let cfg={whatsapp:'',enabled:true,welcome:'Hi! 👋 Choose what you would like and send your order to us on WhatsApp.',areas:'Panjim, Mapusa, Margao, Vasco, Other'};
-(async()=>{for(const u of ['api/config','data/config.json']){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){Object.assign(cfg,await r.json());break}}catch(e){}}
-  cfg.whatsapp=String(cfg.whatsapp||'').replace(/\D/g,'');build();render()})();
+let cfg={whatsapp:'',enabled:true,areas:'Panjim, Mapusa, Margao, Vasco, Other',deliveryFee:0,freeAbove:0};
+let PR={},view='cart',busy=false,done=null,dr,ov;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const total=()=>Object.values(st.items).reduce((a,b)=>a+b,0);
-let panel,fab=$('#waFab');
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({items:st.items,f:st.f}))}catch(e){}};
+const prods=()=>typeof P!=='undefined'?P:[];
+const pos=()=>typeof POS!=='undefined'?POS:{};
+const lines=()=>Object.entries(st.items).filter(([n,q])=>q>0&&PR[n]).map(([n,q])=>{const p=prods().find(x=>x.n===n)||{};return{n,q,p,price:PR[n],line:PR[n]*q}});
+const count=()=>lines().reduce((a,l)=>a+l.q,0);
+const sub=()=>lines().reduce((a,l)=>a+l.line,0);
+const fee=()=>{const s=sub();return(cfg.freeAbove&&s>=cfg.freeAbove)?0:(cfg.deliveryFee||0)};
+async function getJSON(urls){for(const u of urls){try{const r=await fetch(u,{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}return null}
+async function boot(){
+  const [c,pr]=await Promise.all([getJSON(['api/config','data/config.json']),getJSON(['api/prices','data/prices.json'])]);
+  if(c)Object.assign(cfg,c);cfg.whatsapp=String(cfg.whatsapp||'').replace(/\D/g,'');
+  PR=pr||{};window.ddgPrices=PR;dispatchEvent(new CustomEvent('pricesloaded',{detail:PR}));
+  for(const n of Object.keys(st.items))if(!PR[n])delete st.items[n];
+  build();badge();
+}
 function build(){
-  if(!cfg.enabled){fab.remove();const c=$('#cartBtn');return}
-  panel=document.createElement('div');panel.className='wp';panel.id='wp';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Order on WhatsApp');
-  const areas=cfg.areas.split(',').map(s=>s.trim()).filter(Boolean);
-  panel.innerHTML=`<div class="wp-h"><img src="img/logo.png" alt=""><div><b>Dairy de Goa</b><small>Order on WhatsApp</small></div><button class="wp-x" aria-label="Close">✕</button></div>
-  <div class="wp-b" id="wpB">
-    <div class="bub">${esc(cfg.welcome)}</div>
-    <div class="wp-card"><h4>1 · Pick your products</h4><div id="wpList"></div></div>
-    <div class="wp-card"><h4>2 · Delivery details</h4>
-      <label>Your name<input id="wpName" autocomplete="name" maxlength="60" placeholder="Full name"></label>
-      <label>Area<select id="wpArea">${areas.map(a=>`<option>${esc(a)}</option>`).join('')}</select></label>
-      <label>Full address / landmark<textarea id="wpAddr" rows="2" maxlength="200" placeholder="House no., street, landmark"></textarea></label>
-      <label>Delivery time<select id="wpSlot"><option>Early morning (before 7 AM)</option><option>Morning (7 to 10 AM)</option><option>Evening (5 to 7 PM)</option></select></label>
-      <label>Anything else? <small>(optional)</small><input id="wpNote" maxlength="120" placeholder="e.g. daily delivery, call before arriving"></label></div>
-    <div class="bub me" id="wpPrev"></div>
-    <div class="bub warn" id="wpWarn" hidden>WhatsApp ordering is not switched on yet. Your list is saved on this device, and you can copy it and send it to us any way you like.</div>
-  </div>
-  <div class="wp-f"><button class="wp-send" id="wpSend"></button></div>`;
-  document.body.appendChild(panel);
-  panel.addEventListener('click',e=>{const x=e.target.closest('.wp-x');if(x)close();const b=e.target.closest('[data-q]');if(b){change(b.dataset.n,+b.dataset.q)}});
-  panel.addEventListener('input',e=>{if(e.target.id==='wpName')st.f.name=e.target.value;if(e.target.id==='wpArea')st.f.area=e.target.value;if(e.target.id==='wpAddr')st.f.addr=e.target.value;if(e.target.id==='wpSlot')st.f.slot=e.target.value;if(e.target.id==='wpNote')st.f.note=e.target.value;save();preview()});
-  $('#wpSend').addEventListener('click',send);
-  fab.hidden=false;fab.addEventListener('click',()=>panel.classList.contains('open')?close():open());
-  const cb=$('#cartBtn');if(cb)cb.addEventListener('click',e=>{e.stopImmediatePropagation();open()},true);
+  ov=document.createElement('div');ov.className='cd-ov';dr=document.createElement('aside');dr.className='cd';dr.setAttribute('role','dialog');dr.setAttribute('aria-label','Your cart');
+  document.body.append(ov,dr);ov.addEventListener('click',close);
+  dr.addEventListener('click',onClick);dr.addEventListener('input',onInput);dr.addEventListener('submit',e=>{e.preventDefault();place()});
   addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-  const f=st.f;if(f.name)$('#wpName').value=f.name;if(f.area)$('#wpArea').value=f.area;if(f.addr)$('#wpAddr').value=f.addr;if(f.slot)$('#wpSlot').value=f.slot;if(f.note)$('#wpNote').value=f.note;
+  const cb=$('#cartBtn');if(cb)cb.addEventListener('click',e=>{e.stopImmediatePropagation();open()},true);
+  const t=$('#toast');if(t)t.addEventListener('click',e=>{if(e.target.closest('.tview')){open()}});
+  const fab=$('#waFab');if(fab){if(cfg.whatsapp&&cfg.enabled){fab.hidden=false;fab.addEventListener('click',()=>window.open('https://wa.me/'+cfg.whatsapp+'?text='+encodeURIComponent('Hi Dairy de Goa! 👋'),'_blank','noopener'))}else fab.remove()}
 }
-function lines(){return Object.entries(st.items).filter(([,q])=>q>0).map(([n,q])=>{const p=(typeof P!=='undefined'?P:[]).find(x=>x.n===n);return `• ${q} × ${n}${p?' ('+p.s.split('·')[0].trim()+')':''}`})}
-function message(){const f=st.f,L=lines();
-  return `Hi Dairy de Goa! 👋 I'd like to order:\n${L.join('\n')}\n\nName: ${f.name||''}\nArea: ${f.area||''}\nAddress: ${f.addr||''}\nDelivery: ${f.slot||''}${f.note?'\nNote: '+f.note:''}`}
+function badge(){const n=count();document.querySelectorAll('#cartN').forEach(e=>e.textContent=n);const cb=$('#cartBtn');if(cb){cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')}}
 function render(){
-  const n=total();document.querySelectorAll('#cartN').forEach(e=>e.textContent=n);
-  const c=fab&&fab.querySelector('.cnt');if(c){c.textContent=n;c.hidden=!n}
-  if(!panel)return;
-  $('#wpList').innerHTML=(typeof P!=='undefined'?P:[]).map(p=>{const q=st.items[p.n]||0;return `<div class="wp-row ${q?'on':''}"><img src="img/hd/${p.img}.jpg" alt="" style="object-position:${(typeof POS!=='undefined'?POS:{})[p.img]||'50% 50%'}"><span><b>${esc(p.n)}</b><small>${esc(p.s)}</small></span>
-    <span class="step"><button data-n="${esc(p.n)}" data-q="-1" aria-label="Less ${esc(p.n)}">−</button><i>${q}</i><button data-n="${esc(p.n)}" data-q="1" aria-label="More ${esc(p.n)}">+</button></span></div>`}).join('');
-  preview();
+  if(!dr)return;
+  if(view==='done'&&done)return dr.innerHTML=doneView();
+  if(view==='checkout'&&lines().length)return dr.innerHTML=checkoutView();
+  view='cart';dr.innerHTML=cartView();
 }
-function preview(){if(!panel)return;const L=lines(),ready=L.length&&(st.f.name||'').trim();
-  $('#wpPrev').style.display=L.length?'':'none';$('#wpPrev').innerHTML=esc(message()).replace(/\n/g,'<br>');
-  const live=!!cfg.whatsapp;$('#wpWarn').hidden=live||!L.length;
-  const b=$('#wpSend');b.textContent=live?'Send order on WhatsApp':'Copy my order';b.disabled=!ready;
-  b.title=ready?'':(L.length?'Add your name to continue':'Pick at least one product')}
-function change(name,d){const q=Math.max(0,Math.min(20,(st.items[name]||0)+d));if(q)st.items[name]=q;else delete st.items[name];save();render()}
-function add(name){st.items[name]=Math.min(20,(st.items[name]||0)+1);save();render();fab&&fab.classList.remove('bump');if(fab){void fab.offsetWidth;fab.classList.add('bump')}}
-function open(){if(!panel)return;panel.classList.add('open');render();setTimeout(()=>{const b=$('#wpB');if(b)b.scrollTop=0},0)}
-function close(){panel&&panel.classList.remove('open')}
-function say(m){const t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(say.h);say.h=setTimeout(()=>t.classList.remove('show'),2800)}
-async function send(){
-  const msg=message();
-  if(cfg.whatsapp){window.open('https://wa.me/'+cfg.whatsapp+'?text='+encodeURIComponent(msg),'_blank','noopener');say('Opening WhatsApp with your order…')}
-  else{try{await navigator.clipboard.writeText(msg);say('Order copied. Paste it in a message to us.')}catch(e){const ta=document.createElement('textarea');ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();say('Order copied.')}}
+function head(t,back){return`<div class="cd-h">${back?'<button class="cd-b" data-go="cart" aria-label="Back">‹</button>':''}<h3>${t}</h3><button class="cd-x" data-close aria-label="Close">✕</button></div>`}
+function totals(){const s=sub(),f=fee();return`<div class="cd-t"><div><span>Subtotal</span><b>${inr(s)}</b></div><div><span>Delivery</span><b>${f?inr(f):'<em>Free</em>'}</b></div><div class="g"><span>Total to pay</span><b>${inr(s+f)}</b></div></div>`}
+function cartView(){
+  const L=lines();
+  if(!L.length)return head('Your cart')+`<div class="cd-empty"><div class="ill">🛒</div><h4>Your cart is empty</h4><p>Fresh milk, matka dahi and yogurt are one tap away.</p><button class="btn btn-primary" data-go="shop">Browse products</button></div>`;
+  const s=sub();let prog='';
+  if(cfg.freeAbove&&cfg.deliveryFee){const left=cfg.freeAbove-s;prog=left>0?`<div class="cd-p"><span>Add ${inr(left)} more for <b>free delivery</b></span><i style="--w:${Math.min(100,s/cfg.freeAbove*100)}%"></i></div>`:`<div class="cd-p ok"><span>🎉 You unlocked <b>free delivery</b></span><i style="--w:100%"></i></div>`}
+  return head(`Your cart <small>${count()} item${count()>1?'s':''}</small>`)+`<div class="cd-b2">${prog}<div class="cd-l">${L.map(l=>`<div class="cd-r"><img src="img/hd/${l.p.img}.jpg" alt="" style="object-position:${pos()[l.p.img]||'50% 50%'}"><div><b>${esc(l.n)}</b><small>${esc((l.p.s||'').split('·')[0].trim())} · ${inr(l.price)}</small>
+    <div class="stp"><button data-q="-1" data-n="${esc(l.n)}" aria-label="Less">−</button><i>${l.q}</i><button data-q="1" data-n="${esc(l.n)}" aria-label="More">+</button></div></div><div class="cd-pr"><b>${inr(l.line)}</b><button data-rm="${esc(l.n)}" aria-label="Remove ${esc(l.n)}">Remove</button></div></div>`).join('')}</div></div>
+  <div class="cd-f">${totals()}<div class="cod">💵 <span><b>Cash on delivery</b><small>Pay in cash when your order arrives</small></span></div><button class="btn btn-primary cd-go" data-go="checkout">Checkout · ${inr(s+fee())}</button></div>`;
 }
-return{add,open,close,total};
+function checkoutView(){
+  const f=st.f,areas=cfg.areas.split(',').map(s=>s.trim()).filter(Boolean),slots=['Early morning (before 7 AM)','Morning (7 to 10 AM)','Evening (5 to 7 PM)'];
+  return head('Delivery details',true)+`<form class="cd-b2 cd-form" novalidate id="cdForm">
+   <label>Full name<input name="name" autocomplete="name" maxlength="60" value="${esc(f.name||'')}" required></label>
+   <label>Mobile number<span class="ph"><i>+91</i><input name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="10" value="${esc(f.phone||'')}" placeholder="10-digit number" required></span></label>
+   <label>Area<select name="area">${areas.map(a=>`<option ${f.area===a?'selected':''}>${esc(a)}</option>`).join('')}</select></label>
+   <label>Full address<textarea name="address" rows="2" maxlength="200" placeholder="House no., street, landmark" required>${esc(f.address||'')}</textarea></label>
+   <label>Delivery time<select name="slot">${slots.map(a=>`<option ${f.slot===a?'selected':''}>${a}</option>`).join('')}</select></label>
+   <label>Note for the rider <small>(optional)</small><input name="note" maxlength="120" value="${esc(f.note||'')}" placeholder="e.g. ring the bell twice"></label>
+   <div class="pay"><h4>Payment</h4><div class="payopt"><span class="rad"></span><span>💵</span><span><b>Cash on delivery</b><small>Pay in cash to our delivery partner. Online payments are not available yet.</small></span></div></div>
+   <div class="sum"><h4>Order summary</h4>${lines().map(l=>`<div><span>${l.q} × ${esc(l.n)}</span><b>${inr(l.line)}</b></div>`).join('')}</div>
+   <div class="err" id="cdErr" role="alert"></div></form>
+  <div class="cd-f">${totals()}<button class="btn btn-primary cd-go" id="cdPlace" form="cdForm" type="submit">Place order · ${inr(sub()+fee())}</button></div>`;
+}
+function doneView(){const d=done;
+  return head('Order placed')+`<div class="cd-done"><div class="ok"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg></div>
+   <h4>Thank you, ${esc(st.f.name||'friend')}!</h4><p>Your order is confirmed. Our team will call you if anything needs checking.</p>
+   <div class="oid"><small>Order number</small><b>${esc(d.id)}</b></div>
+   <div class="cd-t"><div><span>Subtotal</span><b>${inr(d.subtotal)}</b></div><div><span>Delivery</span><b>${d.fee?inr(d.fee):'<em>Free</em>'}</b></div><div class="g"><span>Pay in cash on delivery</span><b>${inr(d.total)}</b></div></div>
+   <p class="slot">🛵 Delivery: <b>${esc(d.slot)}</b></p>
+   ${cfg.whatsapp&&cfg.enabled?`<button class="btn wa-b" data-wa>Share order on WhatsApp</button>`:''}
+   <button class="btn btn-primary" data-go="shop">Continue shopping</button></div>`;
+}
+function onClick(e){
+  if(e.target.closest('[data-close]'))return close();
+  const g=e.target.closest('[data-go]');
+  if(g){const v=g.dataset.go;if(v==='shop'){close();location.hash='#products';return}view=v;render();dr.querySelector('.cd-b2,.cd-empty')?.scrollTo?.(0,0);return}
+  const q=e.target.closest('[data-q]');if(q){change(q.dataset.n,+q.dataset.q);return}
+  const r=e.target.closest('[data-rm]');if(r){delete st.items[r.dataset.rm];save();badge();render();return}
+  if(e.target.closest('[data-wa]')&&done){const m=`Hi Dairy de Goa! I placed order ${done.id} (cash on delivery, ${inr(done.total)}).`;window.open('https://wa.me/'+cfg.whatsapp+'?text='+encodeURIComponent(m),'_blank','noopener')}
+}
+function onInput(e){const n=e.target.name;if(!n||!e.target.closest('#cdForm'))return;st.f[n]=e.target.value;save();$('#cdErr')&&($('#cdErr').textContent='')}
+function change(name,d){const q=Math.max(0,Math.min(20,(st.items[name]||0)+d));if(q)st.items[name]=q;else delete st.items[name];save();badge();render()}
+function add(name,qty=1){
+  if(!PR[name]){const t=$('#toast');if(t){t.textContent='Sorry, that item is not available right now';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}return}
+  st.items[name]=Math.min(20,(st.items[name]||0)+qty);save();badge();if(dr&&dr.classList.contains('open'))render();
+  const t=$('#toast');if(t){t.innerHTML='🥛 '+esc(name)+' added <button class="tview">View cart</button>';t.classList.add('show');clearTimeout(add.h);add.h=setTimeout(()=>t.classList.remove('show'),3200)}
+}
+async function place(){
+  if(busy)return;const f=st.f,err=$('#cdErr'),b=$('#cdPlace');
+  const phone=String(f.phone||'').replace(/\D/g,'');
+  if((f.name||'').trim().length<2)return err.textContent='Please enter your name';
+  if(!/^[6-9]\d{9}$/.test(phone))return err.textContent='Please enter a valid 10-digit mobile number';
+  if((f.address||'').trim().length<5)return err.textContent='Please enter your delivery address';
+  busy=true;b.disabled=true;b.textContent='Placing your order…';err.textContent='';
+  try{
+    const r=await fetch('api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:lines().map(l=>({name:l.n,qty:l.q})),customer:{name:f.name,phone,area:f.area||cfg.areas.split(',')[0].trim(),address:f.address,slot:f.slot||'Early morning (before 7 AM)',note:f.note||''}})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||'We could not place your order. Please try again.');
+    done=j;st.items={};save();badge();view='done';render();
+  }catch(e){err.textContent=(e.message&&e.message!=='Failed to fetch')?e.message:'We could not reach our server. Please check your connection or call us to order.';b.disabled=false;b.textContent='Place order · '+inr(sub()+fee())}
+  busy=false;
+}
+function open(){if(!dr)return;if(view==='done'&&!done)view='cart';if(view==='done')view='cart';render();ov.classList.add('open');dr.classList.add('open');document.body.style.overflow='hidden'}
+function close(){if(!dr)return;ov.classList.remove('open');dr.classList.remove('open');document.body.style.overflow='';if(view==='done'){view='cart'}}
+boot();
+return{add,open,close,total:count,price:n=>PR[n]};
 })();
 </script>
 
@@ -1189,6 +1464,151 @@ const ro=new ResizeObserver(layout);ro.observe(stage);
 load().then(list=>{S=list.filter(s=>s&&s.visible!==false&&s.image&&s.title);if(!S.length){sec.remove();return}
   build();show();restart()});
 })();
+</script>
+
+<script type="module">
+/* ---------- 3D product stories ---------- */
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const stage=document.getElementById('storyStage');
+if(stage){
+const cv=document.getElementById('storyC'),capEl=document.getElementById('storyCap'),bar=document.getElementById('storyBar'),tabsEl=document.getElementById('storyTabs');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(34,1,.1,50);
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(3,6,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-4,right:4,top:5,bottom:-3,near:1,far:20});key.shadow.radius=6;scene.add(key,new THREE.AmbientLight(0xffffff,.5));
+const floor=new THREE.Mesh(new THREE.CircleGeometry(4,48),new THREE.ShadowMaterial({opacity:.22}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const V2=THREE.Vector2,V3=THREE.Vector3,C=c=>new THREE.Color(c);
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>clamp((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k;
+const mat=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.4,metalness:0},o));
+const sh=m=>{m.castShadow=true;m.receiveShadow=true;return m};
+function lathe(f,H,n=28,m){const p=[];for(let i=0;i<=n;i++){const y=i/n*H;p.push(new V2(f(y),y))}return sh(new THREE.Mesh(new THREE.LatheGeometry(p,56),m))}
+/* shapes */
+const VES={
+  bowl:{H:1.1,r:y=>.7+.75*Math.pow(y/1.1,.7),m:()=>mat(0xffffff,{roughness:.25,clearcoat:1,side:2})},
+  cup:{H:1.4,r:y=>.8+.22*y/1.4,m:()=>mat(0xf6fbff,{roughness:.3,clearcoat:.6,side:2})},
+  pot:{H:1.5,r:y=>.5+.78*Math.sin(Math.PI*(.12+.72*y/1.5)),m:()=>mat(0xB5562B,{roughness:.75,side:2})},
+  glass:{H:1.7,r:y=>.62+.1*y/1.7,m:()=>mat(0xffffff,{roughness:.04,transmission:0,transparent:true,opacity:.28,clearcoat:1,side:2})}
+};
+function liquidMesh(vs,m){const g=new THREE.Group(),body=new THREE.Mesh(new THREE.BufferGeometry(),m),top=new THREE.Mesh(new THREE.CircleGeometry(1,48),m);top.rotation.x=-Math.PI/2;g.add(body,top);
+  g.set=l=>{const p=[new V2(0,.05)];for(let i=0;i<=14;i++){const y=.05+(l-.05)*i/14;p.push(new V2(vs.r(y)-.06,y))}body.geometry.dispose();body.geometry=new THREE.LatheGeometry(p,48);top.geometry.dispose();top.geometry=new THREE.CircleGeometry(vs.r(l)-.06,48);top.position.y=l;g.level=l};return g}
+/* props */
+function berry(s=1){const g=new THREE.Group(),pr=[[0,-.5],[.16,-.46],[.3,-.28],[.37,0],[.33,.26],[.2,.4],[.04,.46],[0,.46]].map(a=>new V2(a[0],a[1]));
+  const b=new THREE.Mesh(new THREE.LatheGeometry(pr,32),mat(0xD7183A,{roughness:.28,clearcoat:1,clearcoatRoughness:.2}));sh(b);g.add(b);
+  const sm=mat(0xFFE08A,{roughness:.5}),sg=new THREE.SphereGeometry(.026,8,6);
+  for(let i=0;i<34;i++){const t=i/34,a=i*2.4,y=lerp(-.38,.34,t),r=THREE.MathUtils.lerp(.2,.3,Math.sin(t*3.1))*(y>.2?(.46-y)/.26:1)+.012;const s=new THREE.Mesh(sg,sm);s.scale.set(1,1.5,.6);s.position.set(Math.cos(a)*r,y,Math.sin(a)*r);s.lookAt(s.position.clone().multiplyScalar(2));g.add(s)}
+  const lm=mat(0x2E9E3B,{roughness:.6,side:2});for(let i=0;i<6;i++){const l=new THREE.Mesh(new THREE.ConeGeometry(.09,.3,6),lm),a=i/6*6.283;l.position.set(Math.cos(a)*.12,.5,Math.sin(a)*.12);l.rotation.set(Math.sin(a)*1.2,0,-Math.cos(a)*1.2);g.add(l)}
+  g.scale.setScalar(s);return g}
+function lychee(s=1){const g=new THREE.Group(),m=new THREE.Mesh(new THREE.SphereGeometry(.34,32,24),mat(0xE8456B,{roughness:.55,clearcoat:.3}));sh(m);g.add(m);
+  const bm=mat(0xB82148,{roughness:.6}),bg=new THREE.ConeGeometry(.04,.06,5);for(let i=0;i<70;i++){const k=i+.5,ph=Math.acos(1-2*k/70),th=Math.PI*(1+Math.sqrt(5))*k,c=new THREE.Mesh(bg,bm);const n=new V3(Math.sin(ph)*Math.cos(th),Math.cos(ph),Math.sin(ph)*Math.sin(th));c.position.copy(n).multiplyScalar(.34);c.quaternion.setFromUnitVectors(new V3(0,1,0),n);g.add(c)}
+  g.scale.setScalar(s);return g}
+function leaf(){const g=new THREE.Group(),m=mat(0x2F9E4F,{roughness:.5,side:2});for(let i=0;i<3;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(.2,16,10),m);l.scale.set(1,.12,.55);l.position.set((i-1)*.14,i===1?.04:0,0);l.rotation.z=(i-1)*.7;g.add(l)}return g}
+function spoon(){const g=new THREE.Group(),st=mat(0xdfe6ec,{metalness:1,roughness:.18});
+  const b=new THREE.Mesh(new THREE.SphereGeometry(.3,32,20),st);b.scale.set(1,.42,1.45);sh(b);g.add(b);
+  const h=new THREE.Mesh(new THREE.CylinderGeometry(.045,.07,2.4,12),st);h.rotation.x=Math.PI/2;h.position.set(0,.05,-1.75);h.rotation.x=Math.PI/2+.12;sh(h);g.add(h);return g}
+function straw(){const g=new THREE.Group(),t=new THREE.CanvasTexture((()=>{const c=document.createElement('canvas');c.width=16;c.height=128;const x=c.getContext('2d');for(let i=0;i<8;i++){x.fillStyle=i%2?'#fff':'#E53935';x.fillRect(0,i*16,16,16)}return c})());t.wrapT=THREE.RepeatWrapping;
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2.6,12),mat(0xffffff,{map:t,roughness:.3}));sh(m);g.add(m);return g}
+function jug(){const g=new THREE.Group(),m=mat(0xF3F6F8,{roughness:.2,clearcoat:1,side:2});
+  const b=lathe(y=>.38+.1*Math.sin(y*3),1.0,16,m);g.add(b);const sp=new THREE.Mesh(new THREE.ConeGeometry(.16,.3,16,1,true),m);sp.position.set(-.34,1.02,0);sp.rotation.z=.9;g.add(sp);return g}
+function bottle(cap){const g=new THREE.Group(),pr=[[0,0],[.5,0],[.54,.06],[.54,1.3],[.5,1.5],[.24,1.78],[.2,2.02],[.2,2.1]].map(a=>new V2(a[0],a[1]));
+  const b=sh(new THREE.Mesh(new THREE.LatheGeometry(pr,48),mat(0xffffff,{roughness:.08,clearcoat:1,transparent:true,opacity:.92,side:2})));g.add(b);
+  const mk=sh(new THREE.Mesh(new THREE.LatheGeometry(pr.slice(1,6).map(p=>new V2(p[0]?p.x-.05:0,p.y)),48),mat(0xFAFDFF,{roughness:.3})));g.add(mk);
+  const c=sh(new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.18,32),mat(cap,{roughness:.35,clearcoat:.5})));c.position.y=2.14;g.add(c);return g}
+/* ring + droplets */
+const dropG=new THREE.SphereGeometry(1,10,8);
+function makeDrops(color,n=26){const g=new THREE.Group(),m=mat(color,{roughness:.2,clearcoat:1}),A=[];for(let i=0;i<n;i++){const d=new THREE.Mesh(dropG,m);d.visible=false;g.add(d);const a=Math.random()*6.283,s=.6+Math.random()*1.3;A.push({d,vx:Math.cos(a)*s*.6,vz:Math.sin(a)*s*.6,vy:1.4+Math.random()*2.2,r:.035+Math.random()*.045})}
+  g.fire=(t,t0,o)=>{const k=t-t0;A.forEach(a=>{if(k<0||k>1.3){a.d.visible=false;return}a.d.visible=true;a.d.position.set(o.x+a.vx*k,o.y+a.vy*k-4.5*k*k,o.z+a.vz*k);a.d.scale.setScalar(a.r*(1-k/1.6))})};g.mat=m;return g}
+function ring(color){const m=new THREE.Mesh(new THREE.TorusGeometry(1,.02,8,64),new THREE.MeshBasicMaterial({color,transparent:true,opacity:0}));m.rotation.x=Math.PI/2;m.fire=(t,t0,y,r)=>{const k=seg(t,t0,t0+1.1);m.position.y=y;m.scale.setScalar(.1+k*r);m.material.opacity=(1-k)*.85*(t>=t0?1:0)};return m}
+/* radial bloom texture for spreading tint */
+const bloomTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.7,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+function kf(a,t){if(t<=a[0][0])return a[0].slice(1);for(let i=1;i<a.length;i++)if(t<=a[i][0]){const k=ease((t-a[i-1][0])/(a[i][0]-a[i-1][0]));return a[i].slice(1).map((v,j)=>lerp(a[i-1][j+1],v,k))}return a[a.length-1].slice(1)}
+/* ---------- scenes ---------- */
+const L=10;
+function scoopScene(o){const root=new THREE.Group(),vs=VES[o.vessel];
+  const v=lathe(vs.r,vs.H,24,vs.m());root.add(v);
+  const lm=mat(o.c0,{roughness:.35,clearcoat:.4}),liq=liquidMesh(vs,lm);liq.set(o.level0);root.add(liq);
+  const bloomM=new THREE.MeshBasicMaterial({map:bloomTex,color:o.c1,transparent:true,opacity:0,depthWrite:false}),bloom=new THREE.Mesh(new THREE.CircleGeometry(1,48),bloomM);bloom.rotation.x=-Math.PI/2;root.add(bloom);
+  const drops=makeDrops(o.dropColor||0xffffff),rg=ring(0xffffff);root.add(drops,rg);
+  let item=null;if(o.drop){item=o.drop();root.add(item)}
+  let jg=null,stream=null;if(o.pour){jg=jug();root.add(jg);stream=new THREE.Mesh(new THREE.CylinderGeometry(.06,.05,1,12),mat(0xffffff,{roughness:.1}));root.add(stream)}
+  let tool=null,blob=null,top=null;
+  if(o.tool==='spoon'){tool=spoon();root.add(tool);blob=new THREE.Mesh(new THREE.SphereGeometry(.3,24,16,0,6.283,0,1.57),mat(o.c1,{roughness:.3,clearcoat:.5}));blob.scale.set(1,1.1,1.45);blob.position.y=.07;tool.add(blob);blob.scale.setScalar(0);
+    if(o.top){top=o.top();tool.add(top);top.visible=false}}
+  if(o.tool==='straw'){tool=straw();root.add(tool)}
+  let extra=null;if(o.extra){extra=o.extra();root.add(extra)}
+  const sy=()=>liq.level,t0=o.pour?3.2:.4,land=t0+.9;
+  return{root,update(t){
+    const L0=liq.level;
+    if(o.pour){const p=seg(t,.4,3.0);const lvl=lerp(o.level0,o.level1,ease(p));if(Math.abs(lvl-L0)>.004)liq.set(lvl);
+      const jt=ease(seg(t,0,.5))*(1-ease(seg(t,3.0,3.5)));jg.position.set(-.55+(-.1)*jt,lerp(2.4,2.5,jt)+vs.H*.3,0);jg.rotation.z=jt*1.5;jg.position.x=-.3-.9*(1-jt)*.2;
+      stream.visible=p>0&&p<1;const top=vs.H*.3+2.2,h=top-liq.level;stream.scale.set(1,Math.max(.01,h),1);stream.position.set(-.82+.0,liq.level+h/2,0)}
+    const surf=liq.level;
+    if(item){const f=seg(t,t0,land),sink=seg(t,land,land+1.0);
+      if(t<land){item.visible=t>=t0-.001;item.position.set(.05,lerp(2.9,surf+.2,f*f),0);item.rotation.set(t*3,t*2,0)}
+      else{item.visible=sink<1;item.position.set(.05,surf+.2-sink*.8,0);item.scale.setScalar(Math.max(.001,1-sink))}
+      drops.fire(t,land,{x:.05,y:surf+.05,z:0});rg.fire(t,land,surf+.01,vs.r(surf)*.8)}
+    const tint=ease(seg(t,land+.2,land+2.2));bloom.position.y=surf+.004;bloom.scale.setScalar(.05+tint*(vs.r(surf)-.1));bloomM.opacity=tint;
+    lm.color.copy(C(o.c0)).lerp(C(o.c1),tint);
+    if(o.tool==='spoon'){const T=land+3.3,p=kf([[T-.8,2.2,2.4,.2,.5],[T,.1,surf+.9,.1,.15],[T+.7,.1,surf+.1,.1,.0],[T+1.5,.1,surf+1.5,.1,-.12],[T+2.6,.1,surf+1.7,.4,-.3],[T+4.2,.1,surf+1.7,.4,-.3]],t);
+      tool.visible=t>T-.85&&t<T+4.3;tool.position.set(p[0],p[1],p[2]);tool.rotation.order='YXZ';tool.rotation.set(.22+p[3]*.25,-Math.PI/2,0);
+      blob.scale.setScalar(ease(seg(t,T+.6,T+1.0))*1);blob.scale.y=blob.scale.x*1.1;blob.scale.z=blob.scale.x*1.45;
+      if(top){top.visible=t>T+1.7;const pp=ease(seg(t,T+1.7,T+2.3));top.position.set(0,.18+(1-pp)*.9,0);top.scale.setScalar(.001+pp*.5);top.rotation.y=t}}
+    if(o.tool==='straw'){const T=land+2.6,p=ease(seg(t,T,T+1.0));tool.position.set(.28,lerp(4.3,surf+.95,p),.15);tool.rotation.set(0,0,-.16)}
+    if(extra)extra.update&&extra.update(t,land,surf,drops);
+  }}}
+const SC={};
+SC.greek={caps:[[0,'A ripe strawberry drops in…'],[1.3,'Splash! The yogurt blushes pink'],[5.6,'A spoonful, topped with fresh strawberry'],[8.4,'Ready to enjoy 🍓']],
+  make:()=>scoopScene({vessel:'bowl',c0:0xfdfdfb,c1:0xFF9DB5,level0:.82,drop:()=>berry(1),top:()=>berry(.5),tool:'spoon',dropColor:0xfff6f6})};
+SC.yosip={caps:[[0,'A juicy lychee falls into the glass…'],[1.3,'The yogurt turns a soft lychee pink'],[4.6,'Pop in the straw and sip 🍹'],[8.2,'Yo\'Sip, ready to sip!']],
+  make:()=>scoopScene({vessel:'glass',c0:0xfffdfb,c1:0xFFB3C6,level0:1.2,drop:()=>lychee(1),tool:'straw',dropColor:0xfff0f2})};
+SC.plain={caps:[[0,'Live cultures rain into fresh yogurt…'],[1.6,'1000 healthy bacteria in every gram'],[5.2,'Scooped up, thick and creamy'],[8.2,'The purest curd, spoon by spoon']],
+  make:()=>{const s=scoopScene({vessel:'cup',c0:0xfdfdf8,c1:0xFFF3C4,level0:1.0,tool:'spoon',dropColor:0xffffff,top:()=>{const g=new THREE.Group();return g}});
+    const beads=new THREE.Group(),bm=new THREE.MeshBasicMaterial({color:0xBFFF9A}),bg=new THREE.SphereGeometry(.045,8,6),B=[];
+    for(let i=0;i<70;i++){const m=new THREE.Mesh(bg,bm);m.visible=false;beads.add(m);B.push({m,x:(Math.random()-.5)*1.5,z:(Math.random()-.5)*1.5,d:Math.random()*1.8,s:.6+Math.random()*.8})}
+    s.root.add(beads);const ou=s.update;
+    s.update=t=>{ou(t);const surf=1.0;B.forEach(b=>{const k=t-b.d;if(k<0||k>2.6){b.m.visible=false;return}b.m.visible=true;const fall=Math.min(1,k/1.1);b.m.position.set(b.x*(1-.0),lerp(3.2,surf+.03,fall*fall)-(k>1.1?(k-1.1)*.25:0),b.z);const wob=Math.sin(t*6+b.d*9)*.1;b.m.position.x+=k>1.1?wob*.3:0;b.m.scale.setScalar(k>1.1?Math.max(.01,1-(k-1.1)/1.5)*(1+.5*Math.sin(t*10+b.d)):1)});
+      beads.visible=t<5};return s}};
+SC.dahi={caps:[[0,'Fresh milk is poured into the matka…'],[3.2,'A mint leaf for the finishing touch'],[5.8,'Thick, set and creamy matka dahi'],[8.4,'Scooped straight from the clay 🏺']],
+  make:()=>scoopScene({vessel:'pot',pour:true,c0:0xeef6fb,c1:0xFFF6DA,level0:.4,level1:1.1,drop:()=>leaf(),tool:'spoon',dropColor:0xffffff,top:()=>{const g=new THREE.Group();return g}})};
+function milkScene(cap,name){const root=new THREE.Group(),vs=VES.glass;
+  root.add(lathe(vs.r,vs.H,24,vs.m()));const lm=mat(0xffffff,{roughness:.25,clearcoat:.6}),liq=liquidMesh(vs,lm);liq.set(.06);root.add(liq);
+  const b=bottle(cap);root.add(b);const stream=new THREE.Mesh(new THREE.CylinderGeometry(.07,.06,1,12),mat(0xffffff,{roughness:.1}));root.add(stream);
+  const drops=makeDrops(0xffffff,30);root.add(drops);const rg=ring(0xffffff);root.add(rg);
+  return{root,update(t){
+    const pt=ease(seg(t,.3,1.3))*(1-ease(seg(t,6.4,7.4))),p=seg(t,1.4,6.0),lvl=lerp(.06,1.45,ease(p));if(Math.abs(lvl-liq.level)>.004)liq.set(lvl);
+    // bottle pivots at neck, ends above glass
+    const ang=pt*(-2.1);b.rotation.z=ang;
+    const off=new V3(0,2.2,0).applyEuler(new THREE.Euler(0,0,-2.1)),dest=new V3(0,2.15,0).sub(off);
+    b.position.set(lerp(-2.6,dest.x,pt),lerp(0,dest.y,pt),0);
+    const tip=new V3(0,2.2,0).applyEuler(new THREE.Euler(0,0,ang)).add(b.position);
+    const on=p>0&&p<1&&pt>.85;stream.visible=on;if(on){const top=tip.y,h=top-liq.level;stream.scale.set(1,Math.max(.01,h),1);stream.position.set(tip.x,liq.level+h/2,0)}
+    drops.fire(t,6.0,{x:0,y:1.45,z:0});rg.fire(t,6.0,1.45,.55);
+  }}}
+SC.cow={caps:[[0,'Fresh from the farm: yellow-cap cow milk'],[1.6,'Poured slow and creamy'],[6,'Splash! A full glass of goodness 🥛'],[8.2,'Pure. Honest. Every morning.']],make:()=>milkScene(0xFFC21A)};
+SC.buffalo={caps:[[0,'Rich whole buffalo milk: blue cap'],[1.6,'Thick, creamy and full of protein'],[6,'Splash! A full glass of goodness 🥛'],[8.2,'Pure. Honest. Every morning.']],make:()=>milkScene(0x1741B5)};
+const TABS=[['cow','Cow milk'],['buffalo','Buffalo milk'],['dahi','Matka Dahi'],['plain','Plain yogurt'],['greek','Greek strawberry'],['yosip','Yo\'Sip lychee']];
+tabsEl.innerHTML=TABS.map(t=>`<button type="button" data-k="${t[0]}">${t[1]}</button>`).join('');
+/* player */
+let cur=null,curK='',T=0,last=0,vis=false,raf=0,veil=1;
+function load(k){if(cur){scene.remove(cur.root)}curK=k;const sc=SC[k];cur={...sc.make(),caps:sc.caps};scene.add(cur.root);T=0;
+  tabsEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(b.dataset.k)});
+document.getElementById('storyReplay').onclick=()=>{T=0};
+function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;const narrow=w/h<1.1;cam.position.set(0,narrow?3.4:2.4,narrow?10.2:7.2);cam.lookAt(0,narrow?1.6:1.45,0);cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(stage);
+function frame(now){raf=requestAnimationFrame(frame);if(!vis)return;const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;if(T>L)T=0;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cur.update(reduce?7:T);
+  cur.root.rotation.y=Math.sin(T*.4)*.25-.1;
+  const fade=Math.min(seg(T,0,.4),1-seg(T,L-.5,L));cv.style.opacity=fade;
+  let c=cur.caps[0][1];for(const a of cur.caps)if(T>=a[0])c=a[1];if(capEl.textContent!==c)capEl.textContent=c;
+  bar.style.width=(T/L*100)+'%';R.render(scene,cam)}
+new IntersectionObserver(es=>{vis=es[0].isIntersecting&&!document.hidden;last=performance.now()},{threshold:.15}).observe(stage);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)vis=false});
+size();load('greek');requestAnimationFrame(frame);
+window.__story={seek:x=>{T=x},load};
+addEventListener('story',e=>{if(SC[e.detail]){load(e.detail);stage.scrollIntoView({behavior:'smooth',block:'center'})}});
+}
 </script>
 
 <script type="module">
