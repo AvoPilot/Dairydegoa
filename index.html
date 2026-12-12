@@ -822,14 +822,14 @@ footer .brand img{width:84px!important;height:84px!important;margin:0}
 
 /* ---------- v10: tagline banner ---------- */
 #intro .itag{display:none}
-#intro .iban{position:relative;margin-top:0;perspective:700px;animation:banin 1s 1.5s cubic-bezier(.2,1.3,.3,1) both}
+#intro .iban{position:relative;margin-top:0;perspective:700px;animation:banin 1s 4.5s cubic-bezier(.2,1.3,.3,1) both}
 @keyframes banin{from{opacity:0;transform:translateY(26px) rotateX(-70deg) scale(.7)}to{opacity:1;transform:none}}
-#intro .ibr{position:relative;padding:14px 52px;border-radius:10px;background:linear-gradient(180deg,#1E4FA8 0,#143A7C 55%,#0E2B5E 100%);border:2px solid #F4C542;box-shadow:0 0 0 4px #0E2B5E,0 0 0 6px #F4C542,0 22px 34px -12px rgba(10,30,70,.6),0 0 40px rgba(244,197,66,.45);overflow:visible;animation:banglow 2.4s 2.6s ease-in-out infinite}
+#intro .ibr{position:relative;padding:14px 52px;border-radius:10px;background:linear-gradient(180deg,#1E4FA8 0,#143A7C 55%,#0E2B5E 100%);border:2px solid #F4C542;box-shadow:0 0 0 4px #0E2B5E,0 0 0 6px #F4C542,0 22px 34px -12px rgba(10,30,70,.6),0 0 40px rgba(244,197,66,.45);overflow:visible;animation:banglow 2.4s 5.6s ease-in-out infinite}
 @keyframes banglow{50%{box-shadow:0 0 0 4px #0E2B5E,0 0 0 6px #FFDB6B,0 22px 34px -12px rgba(10,30,70,.6),0 0 64px rgba(255,214,90,.85)}}
 #intro .ibr::before,#intro .ibr::after{content:"";position:absolute;top:10px;width:46px;height:calc(100% - 4px);background:linear-gradient(180deg,#143A7C,#0A234F);border:2px solid #F4C542;z-index:-1}
 #intro .ibr::before{left:-34px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,22% 50%)}
 #intro .ibr::after{right:-34px;clip-path:polygon(0 0,100% 0,78% 50%,100% 100%,0 100%)}
-#intro .ibt{display:block;font-family:'Fraunces',serif;font-style:italic;font-weight:800;font-size:clamp(1.15rem,4.2vw,2rem);letter-spacing:.03em;white-space:nowrap;background:linear-gradient(100deg,#FFE9A0 0,#FFC93C 35%,#fff7d1 50%,#FFC93C 65%,#FFE9A0 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5));animation:goldsweep 2.8s 2.4s linear infinite}
+#intro .ibt{display:block;font-family:'Fraunces',serif;font-style:italic;font-weight:800;font-size:clamp(1.15rem,4.2vw,2rem);letter-spacing:.03em;white-space:nowrap;background:linear-gradient(100deg,#FFE9A0 0,#FFC93C 35%,#fff7d1 50%,#FFC93C 65%,#FFE9A0 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5));animation:goldsweep 2.8s 5.4s linear infinite}
 @keyframes goldsweep{from{background-position:120% 0}to{background-position:-120% 0}}
 #intro .ibt i{font-style:normal;-webkit-text-fill-color:#FFD451;display:inline-block;animation:twk 1.4s ease-in-out infinite}
 @keyframes twk{50%{transform:scale(1.5) rotate(20deg);opacity:.7}}
@@ -1432,7 +1432,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else
   document.body.style.overflow='hidden';
   for(let i=0;i<12;i++){const b=document.createElement('i');b.className='bub';const s=8+Math.random()*22;b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${5+Math.random()*5}s;animation-delay:${Math.random()*4}s`;it.appendChild(b)}
   let done=false;const end=()=>{if(done)return;done=true;try{sessionStorage.setItem('ddg_intro','1')}catch(e){}it.classList.add('out');document.body.style.overflow='';setTimeout(()=>it.remove(),900)};
-  it.addEventListener('click',end);setTimeout(end,6800);
+  it.addEventListener('click',end);setTimeout(end,8400);
 })();
 </script>
 <script>
