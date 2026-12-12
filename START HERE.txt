@@ -1,0 +1,26 @@
+DAIRY DE GOA - OFFLINE COPY
+===========================
+
+1. Unzip this whole folder anywhere (Desktop is fine). Do not open index.html by double-click.
+2. Double-click  "Start Dairy de Goa.bat".
+   The website opens in your browser. No internet is needed.
+   Keep the black window open while you look at the site. Close it to stop.
+
+What works offline
+- Everything you see: the intro, 3D bottles, product 3D stories, cart and checkout (cash on delivery),
+  How it works, QR page.
+- Orders you place while testing are saved on this computer (folder "private").
+- Owner admin: http://localhost:8085/admin.html . The PIN is in the file ".admin_pin"
+  (it is created the first time you start; open it with Notepad).
+
+If the computer has no Python
+- The .bat file falls back to a simple viewer: you can look at the whole site,
+  but placing orders and the admin panel will not work. Install Python 3 from python.org to get them.
+
+Seeing it on a phone
+- Put the phone on the same Wi-Fi and open  http://<this computer's address>:8085/
+  (Windows may ask you to allow network access the first time).
+
+Notes
+- Prices shown are placeholders. Set the real ones in the admin panel.
+- Customer reviews on the site are samples.

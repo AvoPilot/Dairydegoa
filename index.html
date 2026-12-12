@@ -7,12 +7,10 @@
 <title>Dairy de Goa | Farm-fresh milk, at your door by 7 AM</title>
 <meta name="description" content="Dairy de Goa delivers pure, preservative-free milk, matka dahi and yogurt across Goa. Subscribe in the app, delivered before 7 AM.">
 <link rel="icon" href="img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<link href="vendor/fonts.css" rel="stylesheet">
+<script src="vendor/qrcode.js"></script>
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}
 </script>
 <style>
 :root{
@@ -798,7 +796,7 @@ footer .brand img{width:84px!important;height:84px!important;margin:0}
 @keyframes dropj{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
 
 /* ---------- v9: the logo itself animates (turtle walks up, name inks in) ---------- */
-#intro{background:radial-gradient(circle at 50% 42%,#fff 0,#E3F1FF 40%,#9ED0F2 100%)}
+#intro{background:radial-gradient(circle at 50% 42%,#fff 0,#E3F1FF 40%,#9ED0F2 100%);display:flex!important;flex-direction:column;align-items:center;justify-content:center}
 #intro .il{position:relative;width:min(80vmin,600px);aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 30px 34px rgba(15,53,80,.35));animation:ilin .9s cubic-bezier(.2,.9,.3,1.2) both;will-change:transform;margin-top:-5vh}
 @keyframes ilin{from{opacity:0;transform:scale(.7) rotateX(25deg)}to{opacity:1;transform:none}}
 #intro .il img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
@@ -835,6 +833,10 @@ footer .brand img{width:84px!important;height:84px!important;margin:0}
 @keyframes twk{50%{transform:scale(1.5) rotate(20deg);opacity:.7}}
 #intro .ibr .ibt::after{content:"";}
 @media(max-width:480px){#intro .ibr{padding:12px 30px}}
+
+#intro .isince{margin-top:1.4vh;font-weight:800;letter-spacing:.34em;text-transform:uppercase;font-size:clamp(.8rem,2.4vw,1.05rem);color:#143A66;padding:6px 20px 6px 24px;border-radius:99px;background:rgba(255,255,255,.75);border:1px solid #F4C542;box-shadow:0 8px 16px -10px rgba(15,53,80,.5);animation:fadeup .8s 1s both}
+#intro .isince::before,#intro .isince::after{content:"";display:inline-block;width:26px;height:2px;background:linear-gradient(90deg,transparent,#F4C542);vertical-align:middle;margin:0 10px 0 -6px}
+#intro .isince::after{background:linear-gradient(270deg,transparent,#F4C542);margin:0 -6px 0 10px}
 </style>
 </head>
 <body>
@@ -845,6 +847,7 @@ footer .brand img{width:84px!important;height:84px!important;margin:0}
     <div class="itc"><img class="it" src="img/intro-turtle.webp" alt=""></div>
     <div class="ish"></div>
   </div>
+  <div class="isince">Since 2005</div>
   <div class="iban"><div class="ibr"><span class="ibt"><i>✦</i> Quality Begins with Honesty <i>✦</i></span></div></div>
   <span class="skip">Tap to skip</span>
 </div>
@@ -888,7 +891,7 @@ footer .brand img{width:84px!important;height:84px!important;margin:0}
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="Dairy de Goa home">
       <img src="img/logo-hd.webp" alt="Dairy de Goa logo">
-      <span><b>Dairy <i>de</i> Goa</b><small>Farm fresh · Since 2007</small></span>
+      <span><b>Dairy <i>de</i> Goa</b><small>Farm fresh · Since 2005</small></span>
     </a>
     <nav class="links">
       <a href="#products">Products</a><a href="#journey">How it works</a><a href="#subscribe">Subscribe</a><a href="#farm">Our farms</a><a href="#faq">FAQ</a>
@@ -1227,7 +1230,7 @@ footer .brand img{width:84px!important;height:84px!important;margin:0}
   <div class="wrap">
     <div class="f-grid">
       <div>
-        <div class="brand"><img src="img/logo-hd.webp" alt="Dairy de Goa logo"><span><b>Dairy <i>de</i> Goa</b><small>Farm fresh · Since 2007</small></span></div>
+        <div class="brand"><img src="img/logo-hd.webp" alt="Dairy de Goa logo"><span><b>Dairy <i>de</i> Goa</b><small>Farm fresh · Since 2005</small></span></div>
         <p style="margin-top:18px;max-width:34ch">Pure, farm-fresh dairy from Goa, delivered before you wake up.</p>
       </div>
       <div><h4>Shop</h4><ul><li><a href="#products">Milk</a></li><li><a href="#products">Matka Dahi</a></li><li><a href="#products">Yogurt</a></li></ul></div>
