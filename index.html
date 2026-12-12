@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dairy de Goa | Farm-fresh milk, at your door by 7 AM</title>
-<meta name="description" content="Dairy de Goa delivers farm-fresh cow milk, curd, paneer, ghee and more across Goa. Subscribe in the app, delivered before 7 AM.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3C32 3 8 28 8 41a24 24 0 0 0 48 0C56 28 32 3 32 3Z' fill='%230F3550'/%3E%3Ccircle cx='32' cy='40' r='10' fill='%23FFF7E8'/%3E%3C/svg%3E">
+<meta name="description" content="Dairy de Goa delivers pure, preservative-free milk, matka dahi and yogurt across Goa. Subscribe in the app, delivered before 7 AM.">
+<link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,
 header.scrolled{background:rgba(255,253,248,.88);backdrop-filter:blur(14px);box-shadow:0 8px 30px -18px rgba(15,53,80,.4)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
 .brand{display:flex;align-items:center;gap:12px}
-.brand svg{width:46px;height:46px;flex:none}
+.brand img{width:58px;height:58px;flex:none;border-radius:50%;box-shadow:0 6px 16px -6px rgba(15,53,80,.5)}
 .brand b{font-family:'Fraunces',serif;font-size:1.45rem;color:var(--navy);letter-spacing:-.01em;line-height:1}
 .brand b i{font-weight:500;color:var(--teal-d)}
 .brand small{display:block;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-top:4px}
@@ -137,8 +137,12 @@ header.scrolled{background:rgba(255,253,248,.88);backdrop-filter:blur(14px);box-
 
 .pic::before{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.65);left:50%;top:50%;margin:-70px 0 0 -70px}
 .pic span.art{position:relative}
-.cat .ico svg{height:92px;width:auto;transition:transform .3s}
-.cat:hover .ico svg{transform:translateY(-6px) scale(1.08)}
+.cat .ico{width:96px;height:96px;margin:0 auto 10px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 10px 22px -10px rgba(15,53,80,.5)}
+.cat .ico{transition:transform .4s}
+.card .pic{height:230px}.card .pic span.art{height:100%;width:100%;filter:none}
+.price.call{font-size:1rem;color:var(--teal-d)}
+.card .pic span.art{animation:none}.card .pic span.art{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cat:hover .ico{transform:scale(1.1) rotate(-3deg)}
 body{position:relative}
 .halo{position:absolute;right:calc((100vw - min(1560px,94vw))/2 + min(1560px,94vw)*.24 - min(46vw,640px)/2);top:calc(50vh - min(46vw,640px)/2 + 20px);width:min(46vw,640px);aspect-ratio:1;z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,rgba(230,246,245,.95) 45%,rgba(31,163,160,.18) 100%);box-shadow:inset 0 0 0 2px rgba(31,163,160,.12),0 40px 100px -40px rgba(15,53,80,.35)}
 body:not([data-view=home]):not([data-view=farm]) .halo{display:none}
@@ -288,7 +292,7 @@ footer a:hover{color:var(--gold)}
 @media(hover:hover){
   .card:hover{transform:translateY(-12px) scale(1.07);box-shadow:0 34px 60px -26px rgba(15,53,80,.55);z-index:5;border-color:var(--teal)}
   .card:hover::after{left:130%}
-  .card:hover .pic span.art{animation:none;transform:translateY(-8px) scale(1.22) rotate(-5deg)}
+  .card:hover .pic span.art{transform:scale(1.14)}
   .card:hover .pic::before{transform:scale(1.35);background:rgba(255,255,255,.85)}
   .card:hover h3{color:var(--teal-d)}
 }
@@ -320,7 +324,7 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
   .pill-city{display:none}
 }
 @media(max-width:600px){
-  .brand svg{width:36px;height:36px}.brand{gap:8px}.brand b{font-size:1rem;white-space:nowrap}.brand small{display:none}
+  .brand img{width:40px;height:40px}.brand{gap:8px}.brand b{font-size:1rem;white-space:nowrap}.brand small{display:none}
   .nav-cta{padding:9px 13px;font-size:.8rem;white-space:nowrap;box-shadow:none}
   .cart-btn{font-size:.8rem;padding:7px 9px;gap:3px}
   .cart-btn{padding:8px 11px}
@@ -333,7 +337,7 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
   .trust{gap:18px}.trust b{font-size:1.5rem}
   .scroll-hint{display:none}
   .cats{grid-template-columns:repeat(2,1fr);gap:12px}
-  .cat{padding:18px 8px}.cat .ico svg{height:72px}
+  .cat{padding:18px 8px}.cat .ico{width:72px;height:72px}
   .feat div{padding:16px}
   .steps{grid-template-columns:1fr;gap:30px}
   .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-3vw;padding:0 3vw 6px;scrollbar-width:none}
@@ -421,7 +425,7 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
 <header id="top">
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="Dairy de Goa home">
-      <svg><use href="#logo"/></svg>
+      <img src="img/logo.png" alt="Dairy de Goa logo">
       <span><b>Dairy <i>de</i> Goa</b><small>Farm fresh · Since 2007</small></span>
     </a>
     <nav class="links">
@@ -444,7 +448,7 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
     <div class="copy rv">
       <span class="eyebrow">🌴 Goa's own dairy</span>
       <h1>Fresh from our farms, <em>at your door</em> before 7&nbsp;AM.</h1>
-      <p class="lead">Pure, unadulterated cow milk, curd, paneer and ghee from Goan farms, bottled in glass and delivered while Goa wakes up. Skip the shop. Subscribe once and forget about it.</p>
+      <p class="lead">Pure, preservative-free milk, matka dahi and yogurt from local Goan farms, hygienically processed and delivered while Goa wakes up. Skip the shop. Subscribe once and forget about it.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#subscribe">Start my subscription →</a>
         <a class="btn btn-ghost" href="#app">📱 Scan &amp; get the app</a>
@@ -460,8 +464,8 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
 </section>
 
 <div class="marquee" aria-hidden="true"><div>
-  <span>Farm fresh cow milk</span><span>Delivered by 7 AM</span><span>Glass bottle delivery</span><span>No preservatives</span><span>Lab tested every batch</span><span>Pause anytime</span>
-  <span>Farm fresh cow milk</span><span>Delivered by 7 AM</span><span>Glass bottle delivery</span><span>No preservatives</span><span>Lab tested every batch</span><span>Pause anytime</span>
+  <span>Farm fresh cow milk</span><span>Delivered by 7 AM</span><span>Home delivery in Goa</span><span>No preservatives</span><span>Lab tested every batch</span><span>Pause anytime</span>
+  <span>Farm fresh cow milk</span><span>Delivered by 7 AM</span><span>Home delivery in Goa</span><span>No preservatives</span><span>Lab tested every batch</span><span>Pause anytime</span>
 </div></div>
 
 <!-- CATEGORIES -->
@@ -469,13 +473,11 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
   <div class="wrap">
     <span class="eyebrow">Explore</span>
     <h2>Everything <em>dairy</em>, one doorstep.</h2>
-    <p class="lead">From your morning chai milk to Sunday's ghee roast, we cover the whole dairy shelf.</p>
+    <p class="lead">Fresh milk for your chai, matka dahi for lunch and a cup of yogurt for a happy belly.</p>
     <div class="cats rv">
-      <div class="cat" data-filter="milk"><span class="ico">🥛</span><b>Milk</b></div>
-      <div class="cat" data-filter="curd"><span class="ico">🍶</span><b>Curd &amp; Buttermilk</b></div>
-      <div class="cat" data-filter="paneer"><span class="ico">🧀</span><b>Paneer &amp; Cheese</b></div>
-      <div class="cat" data-filter="ghee"><span class="ico">🧈</span><b>Ghee &amp; Butter</b></div>
-      <div class="cat" data-filter="sweet"><span class="ico">🍮</span><b>Goan Sweets</b></div>
+      <div class="cat" data-filter="milk"><span class="ico"></span><b>Fresh Milk</b></div>
+      <div class="cat" data-filter="dahi"><span class="ico"></span><b>Matka Dahi</b></div>
+      <div class="cat" data-filter="yogurt"><span class="ico"></span><b>Yogurt</b></div>
       <div class="cat" data-filter="all"><span class="ico">🛒</span><b>See all</b></div>
     </div>
   </div>
@@ -492,7 +494,7 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
       <div class="feat">
         <div><span class="n">🐄</span><span><h3>Milked at dawn, bottled by 4 AM</h3><p>Our partner farms in North and South Goa milk before sunrise, so it reaches you the same morning.</p></span></div>
         <div><span class="n">🔬</span><span><h3>Tested in 14 ways</h3><p>Adulterant, fat, SNF and antibiotic checks on every batch. Scan the bottle to see its report.</p></span></div>
-        <div><span class="n">♻️</span><span><h3>Glass bottles, zero plastic</h3><p>We collect empties on the next delivery, wash them and refill. Good for Goa's beaches.</p></span></div>
+        <div><span class="n">♻️</span><span><h3>100% pure &amp; natural</h3><p>No preservatives, no additives. Rich in calcium and essential nutrients, straight from local farms.</p></span></div>
       </div>
     </div>
   </div>
@@ -510,7 +512,7 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
     <div class="steps">
       <div class="step rv"><small>03:00</small><div class="bub">🐄</div><h3>Milking</h3><p>Gentle, hygienic milking at partner farms.</p></div>
       <div class="step rv"><small>04:00</small><div class="bub">❄️</div><h3>Chilled &amp; tested</h3><p>Chilled to 4°C and lab tested.</p></div>
-      <div class="step rv"><small>05:00</small><div class="bub">🍼</div><h3>Bottled</h3><p>Sealed in sterilised glass bottles.</p></div>
+      <div class="step rv"><small>05:00</small><div class="bub">🍼</div><h3>Bottled</h3><p>Sealed hygienically in bottles and cups.</p></div>
       <div class="step rv"><small>06:30</small><div class="bub">🛵</div><h3>At your door</h3><p>Track the rider live in the app.</p></div>
     </div>
   </div>
@@ -524,10 +526,10 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
     <span class="eyebrow">The shelf</span>
     <h2>Pick your <em>favourites</em>.</h2>
     <div class="tabs" id="tabs">
-      <button class="tab on" data-f="all">All</button><button class="tab" data-f="milk">Milk</button><button class="tab" data-f="curd">Curd</button><button class="tab" data-f="paneer">Paneer</button><button class="tab" data-f="ghee">Ghee</button><button class="tab" data-f="sweet">Sweets</button>
+      <button class="tab on" data-f="all">All</button><button class="tab" data-f="milk">Milk</button><button class="tab" data-f="dahi">Matka Dahi</button><button class="tab" data-f="yogurt">Yogurt</button>
     </div>
     <div class="grid" id="grid"></div>
-    <p style="margin-top:22px;font-size:.85rem;color:var(--muted)">Sample prices for illustration. Final pricing will be confirmed at launch.</p>
+    <p style="margin-top:22px;font-size:.85rem;color:var(--muted)">Call us to order or ask for today's price: 97645 03798.</p>
   </div>
 </section>
 
@@ -544,7 +546,7 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
         <div class="ctl">
           <div><label>Milk type</label>
             <div class="chips" id="milkType">
-              <button class="chip on" data-p="68">Full cream</button><button class="chip" data-p="95">A2 Desi cow</button><button class="chip" data-p="58">Toned</button><button class="chip" data-p="74">Buffalo</button>
+              <button class="chip on" data-p="68">Fresh cow milk</button><button class="chip" data-p="74">Whole buffalo milk</button>
             </div></div>
           <div><label>Daily quantity: <span id="qtyOut" style="color:var(--gold)">1 L</span></label>
             <input type="range" id="qty" min="0.5" max="4" step="0.5" value="1"></div>
@@ -643,7 +645,7 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
     <div class="reviews">
       <div class="rev rv"><div class="stars">★★★★★</div><p>“Milk tastes like it did in my grandmother's village. Glass bottle is a lovely touch.”</p><div class="who"><span class="av" style="background:var(--teal)">P</span><span>Priya N.<small>Panjim</small></span></div></div>
       <div class="rev rv"><div class="stars">★★★★★</div><p>“Never missed a delivery, even in monsoon. And pausing from the app is so easy when we travel.”</p><div class="who"><span class="av" style="background:var(--coral)">R</span><span>Rohan D.<small>Margao</small></span></div></div>
-      <div class="rev rv"><div class="stars">★★★★★</div><p>“The A2 ghee is unreal. My kids finally drink milk without a fuss.”</p><div class="who"><span class="av" style="background:var(--gold);color:var(--navy)">S</span><span>Savita K.<small>Mapusa</small></span></div></div>
+      <div class="rev rv"><div class="stars">★★★★★</div><p>“The Matka Dahi tastes like home. My kids finally ask for curd at every meal.”</p><div class="who"><span class="av" style="background:var(--gold);color:var(--navy)">S</span><span>Savita K.<small>Mapusa</small></span></div></div>
     </div>
     <p style="margin-top:16px;font-size:.8rem;color:var(--muted)">Sample testimonials for design purposes. Replace with real customer reviews.</p>
   </div>
@@ -660,7 +662,7 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
       <h2>Your dairy, <em>in your pocket</em>.</h2>
       <p class="lead">Order, pause, track your rider live and see the lab report of every bottle. Scan the code with your phone camera to download.</p>
       <div class="qrbox">
-        <div class="qr" id="qr"><div class="logo-dot"><svg width="34" height="34"><use href="#logo"/></svg></div></div>
+        <div class="qr" id="qr"><div class="logo-dot"><img src="img/logo.png" alt="" width="34" height="34"></div></div>
         <div>
           <h3>Scan to download</h3>
           <p>Point your phone camera here. Works on Android &amp; iPhone.</p>
@@ -681,9 +683,9 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
         <div class="s-top"><small>Good morning, Goa ☀️</small><b>Dairy de Goa</b></div>
         <div class="s-body">
           <div class="s-track">🛵 Your milk arrives in 12 min<div></div></div>
-          <div class="s-card"><span class="e">🥛</span><span><b>Full cream milk</b><small>1 L · daily</small></span><i>Active</i></div>
-          <div class="s-card"><span class="e">🍶</span><span><b>Fresh curd</b><small>500 g · Tue, Fri</small></span><i>Active</i></div>
-          <div class="s-card"><span class="e">🧈</span><span><b>A2 Ghee</b><small>500 ml · one-time</small></span><i style="background:var(--gold);color:var(--navy)">₹799</i></div>
+          <div class="s-card"><span class="e">🥛</span><span><b>Fresh cow milk</b><small>1 L · daily</small></span><i>Active</i></div>
+          <div class="s-card"><span class="e">🍶</span><span><b>Matka Dahi</b><small>Tue, Fri</small></span><i>Active</i></div>
+          <div class="s-card"><span class="e">🍓</span><span><b>Greek yogurt</b><small>Strawberry · one-time</small></span><i style="background:var(--gold);color:var(--navy)">New</i></div>
         </div>
       </div></div>
     </div>
@@ -701,7 +703,7 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
       <details open><summary>Which areas of Goa do you deliver to?</summary><p>We are launching across North and South Goa, including Panjim, Mapusa, Margao and Vasco. Enter your pincode in the app to check your area.</p></details>
       <details><summary>What time will my milk arrive?</summary><p>Before 7 AM every day. You can pick an earlier slot from the app and track your rider live.</p></details>
       <details><summary>Can I pause or skip deliveries?</summary><p>Yes. Pause, skip a day or change the quantity from the app up to 10 PM the night before. No penalty, no calls.</p></details>
-      <details><summary>How do the glass bottles work?</summary><p>You pay a small refundable deposit once. Leave your empty bottles out and our rider swaps them for fresh ones.</p></details>
+      <details><summary>Is the milk really preservative-free?</summary><p>Yes. Our milk is 100% pure and natural, with no preservatives and no additives. Keep it chilled and finish it within the date on the bottle.</p></details>
       <details><summary>How do I pay?</summary><p>UPI, cards and wallet inside the app, billed monthly or prepaid. Cash on delivery is not required.</p></details>
     </div>
   </div>
@@ -713,12 +715,12 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
   <div class="wrap">
     <div class="f-grid">
       <div>
-        <div class="brand"><svg><use href="#logo"/></svg><span><b>Dairy <i>de</i> Goa</b><small>Farm fresh · Since 2007</small></span></div>
+        <div class="brand"><img src="img/logo.png" alt="Dairy de Goa logo"><span><b>Dairy <i>de</i> Goa</b><small>Farm fresh · Since 2007</small></span></div>
         <p style="margin-top:18px;max-width:34ch">Pure, farm-fresh dairy from Goa, delivered before you wake up.</p>
       </div>
-      <div><h4>Shop</h4><ul><li><a href="#products">Milk</a></li><li><a href="#products">Curd</a></li><li><a href="#products">Paneer</a></li><li><a href="#products">Ghee</a></li></ul></div>
+      <div><h4>Shop</h4><ul><li><a href="#products">Milk</a></li><li><a href="#products">Matka Dahi</a></li><li><a href="#products">Yogurt</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#farm">Our farms</a></li><li><a href="#journey">How it works</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li>hello@dairydegoa.in</li><li>+91 00000 00000</li><li>Panjim, Goa</li></ul></div>
+      <div><h4>Contact</h4><ul><li>hello@dairydegoa.in</li><li>Phone: 97645 03798</li><li>Office: 98504 07889</li><li>Panjim, Goa</li></ul></div>
     </div>
     <div class="copy-r"><span>© 2026 Dairy de Goa. All rights reserved.</span><span>Made with 🥛 in Goa</span></div>
   </div>
@@ -727,36 +729,20 @@ header.open .burger span::after{top:0;transform:rotate(-45deg)}
 
 <script>
 /* ---------- products ---------- */
-/* brand-style product illustrations */
-const MARK='<g transform="translate(0,0)"><path d="M0-9C0-9-7-1-7 3a7 7 0 0 0 14 0C7-1 0-9 0-9Z" fill="#0F3550"/><circle cx="0" cy="3.5" r="2.6" fill="#FFFDF8"/></g>';
-const SH='<ellipse cx="60" cy="146" rx="36" ry="5" fill="#0F3550" opacity=".16"/>';
-const ART={
- bottle:a=>`<svg viewBox="0 0 120 150">${SH}<rect x="48" y="6" width="24" height="14" rx="4" fill="#F4A62A"/><path d="M50 20h20v12c0 8 24 14 24 34v70c0 5-3 8-8 8H34c-5 0-8-3-8-8V66c0-20 24-26 24-34z" fill="#fff" stroke="#0F3550" stroke-width="3"/><path d="M29 46c0-8 20-12 20-24h-4c0 10-16 14-16 24z" fill="#fff" opacity=".0"/><rect x="29" y="70" width="62" height="54" fill="#FFFDF8" stroke="#0F3550" stroke-width="2.5"/><path d="M29 108q8-6 15 0t15 0 15 0 17 0v16H29z" fill="${a}"/><g transform="translate(60 88)">${MARK}</g><text x="60" y="108" font-family="Fraunces,serif" font-size="9" font-weight="700" text-anchor="middle" fill="#0F3550">Dairy de Goa</text><path d="M34 48c-2 6-2 14-2 20" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>`,
- pouch:a=>`<svg viewBox="0 0 120 150">${SH}<path d="M24 20h72l4 112H20z" fill="#fff" stroke="#0F3550" stroke-width="3" stroke-linejoin="round"/><path d="M24 20h72" stroke="#0F3550" stroke-width="3"/><path d="M26 28h68M26 34h68" stroke="#0F3550" stroke-width="1.5" opacity=".35"/><rect x="26" y="52" width="68" height="58" fill="${a}" opacity=".9"/><g transform="translate(60 72)">${MARK}</g><text x="60" y="96" font-family="Fraunces,serif" font-size="10" font-weight="700" text-anchor="middle" fill="#0F3550">Toned</text><text x="60" y="106" font-family="Nunito" font-size="6" font-weight="800" text-anchor="middle" fill="#0F3550">500 ml</text></svg>`,
- cup:a=>`<svg viewBox="0 0 120 150">${SH}<path d="M16 54h88l-10 84c-.5 4-3 6-7 6H33c-4 0-6.500-2-7-6z" fill="#FFFDF8" stroke="#0F3550" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="54" rx="44" ry="9" fill="#fff" stroke="#0F3550" stroke-width="3"/><path d="M22 90h76l-2 22H24z" fill="${a}"/><g transform="translate(60 76)">${MARK}</g><text x="60" y="104" font-family="Fraunces,serif" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">Set Curd</text></svg>`,
- taak:a=>`<svg viewBox="0 0 120 150">${SH}<rect x="46" y="10" width="28" height="14" rx="4" fill="${a}"/><path d="M48 24h24v10c0 6 10 8 10 22v78c0 6-3 8-8 8H46c-5 0-8-2-8-8V56c0-14 10-16 10-22z" fill="#fff" stroke="#0F3550" stroke-width="3"/><rect x="40" y="70" width="40" height="46" fill="${a}"/><g transform="translate(60 88)">${MARK}</g><text x="60" y="108" font-family="Fraunces,serif" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">Taak</text></svg>`,
- paneer:a=>`<svg viewBox="0 0 120 150">${SH}<path d="M20 78l40-20 44 20-40 22z" fill="#FFF7DC" stroke="#0F3550" stroke-width="3" stroke-linejoin="round"/><path d="M20 78v28l44 24V100z" fill="#FFE9A8" stroke="#0F3550" stroke-width="3" stroke-linejoin="round"/><path d="M104 78v28l-40 24V100z" fill="#F4D77E" stroke="#0F3550" stroke-width="3" stroke-linejoin="round"/><g transform="translate(38 110) skewY(30) scale(.9)">${MARK}</g><circle cx="58" cy="76" r="2.5" fill="#E2C46A"/><circle cx="76" cy="82" r="2" fill="#E2C46A"/><circle cx="45" cy="82" r="2" fill="#E2C46A"/></svg>`,
- jar:a=>`<svg viewBox="0 0 120 150">${SH}<rect x="26" y="14" width="68" height="22" rx="7" fill="#F4A62A" stroke="#0F3550" stroke-width="3"/><path d="M30 36h60c6 8 10 14 10 24v74c0 6-3 10-9 10H29c-6 0-9-4-9-10V60c0-10 4-16 10-24z" fill="#FFE29A" stroke="#0F3550" stroke-width="3" stroke-linejoin="round"/><path d="M24 62c0-6 3-10 8-16" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7" fill="none"/><rect x="23" y="72" width="74" height="50" fill="#FFFDF8" stroke="#0F3550" stroke-width="2.5"/><g transform="translate(60 90)">${MARK}</g><text x="60" y="112" font-family="Fraunces,serif" font-size="10" font-weight="700" text-anchor="middle" fill="#0F3550">${a}</text></svg>`,
- sweet:a=>`<svg viewBox="0 0 120 150">${SH}<path d="M14 82h92c0 28-18 50-46 50S14 110 14 82z" fill="#fff" stroke="#0F3550" stroke-width="3" stroke-linejoin="round"/><path d="M20 92h80c-3 8-6 12-12 18H32c-6-6-10-10-12-18z" fill="${a}" opacity=".9"/><circle cx="38" cy="70" r="15" fill="#FFF3D6" stroke="#0F3550" stroke-width="3"/><circle cx="62" cy="62" r="17" fill="#FFF3D6" stroke="#0F3550" stroke-width="3"/><circle cx="85" cy="72" r="14" fill="#FFF3D6" stroke="#0F3550" stroke-width="3"/><path d="M58 56l4 4 4-4M34 66l3 3 3-3M82 68l3 3 3-3" stroke="#12807E" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>`
-};
 const P=[
- {n:'Farm Fresh Full Cream Milk',s:'1 L glass bottle',p:68,c:'milk',a:'bottle',ac:'#1FA3A0',bg:'#E6F6F5',t:'Bestseller'},
- {n:'A2 Desi Cow Milk',s:'1 L glass bottle',p:95,c:'milk',a:'bottle',ac:'#F4A62A',bg:'#FDEFD0',t:'A2'},
- {n:'Toned Milk',s:'500 ml pouch',p:29,c:'milk',a:'pouch',ac:'#CFE4F7',bg:'#EAF1FB'},
- {n:'Set Curd',s:'500 g earthen cup',p:48,c:'curd',a:'cup',ac:'#E8664F',bg:'#FDEFD0',t:'New'},
- {n:'Masala Taak',s:'200 ml bottle',p:20,c:'curd',a:'taak',ac:'#12807E',bg:'#E6F6F5'},
- {n:'Fresh Paneer',s:'200 g block',p:90,c:'paneer',a:'paneer',ac:'',bg:'#FFF1B8'},
- {n:'Desi Cow Ghee',s:'500 ml jar',p:799,c:'ghee',a:'jar',ac:'A2 Ghee',bg:'#FBE3B0',t:'A2'},
- {n:'White Butter',s:'100 g jar',p:62,c:'ghee',a:'jar',ac:'Butter',bg:'#FFF1B8'},
- {n:'Goan Milk Cake',s:'250 g box',p:220,c:'sweet',a:'sweet',ac:'#F9B8A8',bg:'#F9D9CF',t:'Goan'},
- {n:'Rasmalai Cups',s:'4 pcs',p:180,c:'sweet',a:'sweet',ac:'#CFE4F7',bg:'#F9D9CF'}
+ {n:'Fresh Cow Milk',s:'1 L bottle · yellow cap',c:'milk',img:'poster-milk',bp:'58.6% 44%',bs:'330% auto',bg:'#DFF1FB',t:'Bestseller'},
+ {n:'Whole Buffalo Milk',s:'1 L bottle · blue cap',c:'milk',img:'poster-milk',bp:'93% 44%',bs:'330% auto',bg:'#DFF1FB',t:'Rich & creamy'},
+ {n:'Matka Dahi',s:'Traditional earthen pot',c:'dahi',img:'poster-dahi',bp:'62% 65%',bs:'170% auto',bg:'#E8F3DC',t:'Traditional'},
+ {n:'Plain Yogurt',s:'200 g · Cup of Health',c:'yogurt',img:'yogurt-plain',bp:'40% 50%',bs:'cover',bg:'#FFF1D0',t:'The Original'},
+ {n:'Greek Yogurt',s:'Strawberry',c:'yogurt',img:'yogurt-greek',bp:'50% 50%',bs:'cover',bg:'#DFF1FB',t:'New'},
+ {n:"Yo'Sip Stirred Yogurt",s:'Lychee · natural flavour',c:'yogurt',img:'yogurt-yosip',bp:'30% 35%',bs:'cover',bg:'#FBE3E0',t:'Drinkable'}
 ];
 const grid=document.getElementById('grid');let cart=0;
 function render(f){
   grid.innerHTML=P.filter(x=>f==='all'||x.c===f).map((x,i)=>`
-   <article class="card" style="--d:${i*.05}s"><div class="pic" style="background:${x.bg}">${x.t?`<span class="tag" style="filter:none;transform:none">${x.t}</span>`:''}<span class="art">${ART[x.a](x.ac)}</span></div>
+   <article class="card" style="--d:${i*.05}s"><div class="pic" style="background:${x.bg}">${x.t?`<span class="tag" style="filter:none;transform:none">${x.t}</span>`:''}<span class="art" role="img" aria-label="${x.n}" style="background:url(img/${x.img}.jpg) ${x.bp}/${x.bs} no-repeat"></span></div>
    <h3>${x.n}</h3><div class="sub">${x.s}</div>
-   <div class="row"><div class="price">₹${x.p}</div><button class="add" aria-label="Add ${x.n}" data-n="${x.n}">+</button></div></article>`).join('');
+   <div class="row"><div class="price call">Call to order</div><button class="add" aria-label="Add ${x.n}" data-n="${x.n}">+</button></div></article>`).join('');
 }
 function tilt(el){
   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -782,8 +768,8 @@ function setF(f){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle
 document.getElementById('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)setF(t.dataset.f)});
 document.querySelectorAll('.cat').forEach(c=>c.addEventListener('click',()=>{setF(c.dataset.filter);location.hash='#products'}));
 render('all');
-const catArt={milk:['bottle','#1FA3A0'],curd:['cup','#E8664F'],paneer:['paneer',''],ghee:['jar','Ghee'],sweet:['sweet','#F9B8A8']};
-document.querySelectorAll('.cat').forEach(c=>{const a=catArt[c.dataset.filter];if(a)c.querySelector('.ico').innerHTML=ART[a[0]](a[1])});
+const catArt={milk:['poster-milk','58.6% 43%','330% auto'],dahi:['poster-dahi','62% 67%','170% auto'],yogurt:['yogurt-plain','40% 50%','cover']};
+document.querySelectorAll('.cat').forEach(c=>{const a=catArt[c.dataset.filter];if(a){const i=c.querySelector('.ico');i.style.background=`url(img/${a[0]}.jpg) ${a[1]}/${a[2]} no-repeat`}});
 
 /* ---------- calculator ---------- */
 let per=68,days=30,qty=1,name='Full cream';
@@ -859,54 +845,64 @@ const rim=new THREE.DirectionalLight(0x9fe7e4,1.6);rim.position.set(-4,2,-3);sce
 
 const rig=new THREE.Group();scene.add(rig);
 
-/* bottle */
-const prof=[[0,-1.5],[.78,-1.5],[.84,-1.42],[.86,-1.3],[.86,.55],[.8,.85],[.55,1.15],[.34,1.4],[.3,1.7],[.34,1.76],[.34,1.9],[.28,1.9]].map(p=>new THREE.Vector2(p[0],p[1]));
-const glass=new THREE.Mesh(new THREE.LatheGeometry(prof,64),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.04,metalness:0,transmission:1,thickness:.5,ior:1.45,transparent:true,opacity:.35,clearcoat:1,envMapIntensity:1.4,side:THREE.DoubleSide}));
-rig.add(glass);
-const milkP=[[0,-1.44],[.76,-1.44],[.8,-1.36],[.8,.45],[.74,.78],[.5,1.05],[.28,1.26],[.26,1.3],[0,1.3]].map(p=>new THREE.Vector2(p[0],p[1]));
-const milk=new THREE.Mesh(new THREE.LatheGeometry(milkP,64),new THREE.MeshPhysicalMaterial({color:0xfffaf0,roughness:.28,clearcoat:.6,sheen:1,sheenColor:new THREE.Color(0xcdeeff),emissive:0xfff3dc,emissiveIntensity:.18}));
-rig.add(milk);
-const cap=new THREE.Mesh(new THREE.CylinderGeometry(.36,.34,.36,48),new THREE.MeshStandardMaterial({color:0xF4A62A,metalness:.7,roughness:.28}));
-cap.position.y=2.0;rig.add(cap);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(.35,.04,16,48),new THREE.MeshStandardMaterial({color:0xd98a10,metalness:.8,roughness:.3}));
-ring.rotation.x=Math.PI/2;ring.position.y=1.84;rig.add(ring);
-
-/* label texture */
-function labelTex(){
-  const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d');
-  g.fillStyle='#FFFDF8';g.fillRect(0,0,1024,512);
-  g.fillStyle='#0F3550';
-  [[90,100,70],[260,380,54],[600,70,60],[800,420,76],[950,130,48],[470,440,40]].forEach(([x,y,r])=>{g.beginPath();g.ellipse(x,y,r*1.2,r,.5,0,7);g.fill()});
-  g.fillStyle='#FFFDF8';g.fillRect(150,90,724,332);
-  g.strokeStyle='#0F3550';g.lineWidth=8;g.strokeRect(150,90,724,332);
-  g.fillStyle='#1FA3A0';g.beginPath();g.moveTo(158,360);for(let x=158;x<=866;x+=2)g.lineTo(x,360+Math.sin(x/22)*8);g.lineTo(866,414);g.lineTo(158,414);g.fill();
-  g.fillStyle='#F4A62A';g.beginPath();g.arc(780,170,34,0,7);g.fill();
+/* two plastic milk bottles that collide and splash */
+const pair=new THREE.Group();rig.add(pair);
+const FLOOR=-1.74, HIT=[0,.7,0];
+const bodyP=[[0,-1.7],[.46,-1.7],[.54,-1.62],[.56,-1.45],[.56,.85],[.52,1.2],[.34,1.5],[.25,1.72],[.25,1.88],[.0,1.88]].map(p=>new THREE.Vector2(p[0],p[1]));
+const bodyGeo=new THREE.LatheGeometry(bodyP,64);
+const bodyMat=()=>new THREE.MeshPhysicalMaterial({color:0xfffaf0,roughness:.3,clearcoat:.9,clearcoatRoughness:.15,sheen:1,sheenColor:new THREE.Color(0xdff3ff),emissive:0xfff3dc,emissiveIntensity:.16});
+const logoImg=new Image();logoImg.src='img/logo.png';
+function labelTex(col,name,logo){
+  const c=document.createElement('canvas');c.width=1024;c.height=470;const g=c.getContext('2d');
+  g.fillStyle='#FFFDF8';g.fillRect(0,0,1024,470);
+  g.fillStyle=col;g.fillRect(0,0,250,470);g.fillRect(774,0,250,470);
+  g.fillStyle='#fff';g.globalAlpha=.25;g.beginPath();g.arc(60,90,60,0,7);g.arc(950,380,70,0,7);g.fill();g.globalAlpha=1;
+  if(logo&&logo.complete&&logo.naturalWidth){g.save();g.beginPath();g.arc(512,128,118,0,7);g.clip();g.drawImage(logo,394,10,236,236);g.restore()}
   g.textAlign='center';g.fillStyle='#0F3550';
-  g.font='700 92px Fraunces, Georgia, serif';g.fillText('Dairy',512,215);
-  g.font='italic 500 58px Fraunces, Georgia, serif';g.fillStyle='#12807E';g.fillText('de',512,268);
-  g.font='700 92px Fraunces, Georgia, serif';g.fillStyle='#0F3550';g.fillText('Goa',512,345);
-  g.font='800 26px Nunito, sans-serif';g.fillStyle='#0F3550';g.fillText('FARM FRESH COW MILK · 1 L',512,395);
+  g.font='700 66px Fraunces, Georgia, serif';g.fillText('Dairy de Goa',512,320);
+  g.fillStyle=col;const w=Math.max(300,name.length*24+60);
+  g.beginPath();g.roundRect(512-w/2,340,w,56,28);g.fill();
+  g.fillStyle='#fff';g.font='800 32px Nunito, sans-serif';g.fillText(name,512,380);
+  g.fillStyle='#0F3550';g.font='800 22px Nunito, sans-serif';g.fillText('PURE · FRESH · HEALTHY',512,436);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;
 }
-const lab=new THREE.Mesh(new THREE.CylinderGeometry(.875,.875,1.15,64,1,true,Math.PI*.1,Math.PI*1.8),new THREE.MeshStandardMaterial({map:labelTex(),roughness:.55,side:THREE.DoubleSide}));
-lab.position.y=-.3;rig.add(lab);
-document.fonts.ready.then(()=>{lab.material.map=labelTex();lab.material.needsUpdate=true});
-
-/* droplets */
-const drops=[];
-const dm=new THREE.MeshPhysicalMaterial({color:0xfffbf2,roughness:.18,clearcoat:1,emissive:0xfff3dc,emissiveIntensity:.12});
-for(let i=0;i<22;i++){
-  const m=new THREE.Mesh(new THREE.SphereGeometry(1,24,24),dm);
-  const s=.05+Math.random()*.11;m.scale.setScalar(s);
-  const a=Math.random()*Math.PI*2,r=1.45+Math.random()*1.2;
-  m.userData={a,r,y:(Math.random()-.5)*4.2,sp:.15+Math.random()*.35,ph:Math.random()*6.28,s};
-  rig.add(m);drops.push(m);
+function makeBottle(capCol,labCol,name){
+  const g=new THREE.Group();
+  g.add(new THREE.Mesh(bodyGeo,bodyMat()));
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.34,40),new THREE.MeshStandardMaterial({color:capCol,metalness:.1,roughness:.35}));
+  cap.position.y=2.02;g.add(cap);
+  const lab=new THREE.Mesh(new THREE.CylinderGeometry(.572,.572,1.3,64,1,true,-Math.PI*.8,Math.PI*1.6),new THREE.MeshStandardMaterial({map:labelTex(labCol,name,null),roughness:.5,side:THREE.DoubleSide}));
+  lab.position.y=-.2;g.add(lab);
+  const redraw=()=>{lab.material.map=labelTex(labCol,name,logoImg);lab.material.needsUpdate=true};
+  logoImg.addEventListener('load',redraw);document.fonts.ready.then(redraw);
+  return g;
 }
-/* milk splash ring at base */
+const bL=makeBottle(0xFFC21A,'#E0A100','Fresh Cow Milk'),bR=makeBottle(0x1741B5,'#1741B5','Whole Buffalo Milk');
+pair.add(bL,bR);
+
+/* splash particles */
+const N=200,pGeo=new THREE.SphereGeometry(1,14,14);
+const parts=new THREE.InstancedMesh(pGeo,new THREE.MeshPhysicalMaterial({color:0xfffdf6,roughness:.2,clearcoat:1,emissive:0xfff3dc,emissiveIntensity:.2}),N);
+parts.frustumCulled=false;pair.add(parts);
+const P3=[];for(let i=0;i<N;i++)P3.push({p:new THREE.Vector3(),v:new THREE.Vector3(),s:0,on:false});
+const dum=new THREE.Object3D(),up=new THREE.Vector3();
+function spawn(n,big){
+  let k=0;
+  for(const q of P3){if(q.on)continue;if(k++>=n)break;
+    const ph=Math.random()*Math.PI*2,sp=(big?1.4:2.2)+Math.random()*(big?2.2:3.6);
+    q.p.set(HIT[0]+(Math.random()-.5)*.3,HIT[1]+(Math.random()-.5)*1.2,(Math.random()-.5)*.5);
+    q.v.set(Math.cos(ph)*sp*.9,(big?2.2:2.8)+Math.random()*(big?1.6:3.4),Math.sin(ph)*sp*.55);
+    q.s=big?.17+Math.random()*.14:.04+Math.random()*.11;q.on=true;q.age=0}
+}
+/* ground puddle + ripple */
 const pool=new THREE.Mesh(new THREE.CircleGeometry(1.9,64),new THREE.MeshBasicMaterial({color:0x1FA3A0,transparent:true,opacity:.14}));
-pool.rotation.x=-Math.PI/2;pool.position.y=-1.52;rig.add(pool);
-const pool2=new THREE.Mesh(new THREE.RingGeometry(1.25,1.3,64),new THREE.MeshBasicMaterial({color:0x1FA3A0,transparent:true,opacity:.35,side:THREE.DoubleSide}));
-pool2.rotation.x=-Math.PI/2;pool2.position.y=-1.5;rig.add(pool2);
+pool.rotation.x=-Math.PI/2;pool.position.y=FLOOR+.02;pair.add(pool);
+const pud=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));
+pud.rotation.x=-Math.PI/2;pud.position.y=FLOOR+.03;pair.add(pud);
+const pudRim=new THREE.Mesh(new THREE.RingGeometry(.96,1,64),new THREE.MeshBasicMaterial({color:0x1FA3A0,transparent:true,opacity:0,side:THREE.DoubleSide}));
+pudRim.rotation.x=-Math.PI/2;pudRim.position.y=FLOOR+.04;pair.add(pudRim);
+const rip=new THREE.Mesh(new THREE.RingGeometry(.9,1,64),new THREE.MeshBasicMaterial({color:0x1FA3A0,transparent:true,opacity:0,side:THREE.DoubleSide}));
+rip.rotation.x=-Math.PI/2;rip.position.y=FLOOR+.05;pair.add(rip);
 
 
 /* layout + scroll */
@@ -933,16 +929,47 @@ addEventListener('viewchange',pick);
 pick();
 
 const clock=new THREE.Clock();
+const CY=7.6,T_HIT=1.15,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const eIn=x=>x*x*x,eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,clamp01=x=>Math.min(1,Math.max(0,x));
+let lastCycle=-1,hitT=-9,ripT=-9;
 function tick(){
-  const t=clock.getElapsedTime();
+  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
   cx+=(tx-cx)*.06;cs+=(ts-cs)*.07;
-  rig.position.x=cx;rig.position.y=Math.sin(t*1.1)*.12-(ts<.01?0:0);
+  rig.position.x=cx;rig.position.y=Math.sin(t*1.1)*.06;
   rig.scale.setScalar(cs);
-  rig.rotation.y=t*.35+spin+mx*.6;
-  rig.rotation.x=my*.15;rig.rotation.z=Math.sin(t*.7)*.05+(cx>0?-.08:.08);
-  drops.forEach(d=>{const u=d.userData;const a=u.a+t*u.sp;
-    d.position.set(Math.cos(a)*u.r,u.y+Math.sin(t*u.sp*3+u.ph)*.35,Math.sin(a)*u.r)});
-  const pr=1+Math.sin(t*1.6)*.04;pool2.scale.setScalar(pr);
+  rig.rotation.y=mx*.5+Math.sin(t*.5)*.08;rig.rotation.x=my*.12;rig.rotation.z=0;
+
+  const tt=still?3:t,cyc=Math.floor(tt/CY),u=tt-cyc*CY;
+  let sep,tilt;
+  if(u<T_HIT){const e=eIn(u/T_HIT);sep=2.35-1.75*e;tilt=.02+.1*e}
+  else if(u<5.7){const d=u-T_HIT;sep=.6+.2*Math.exp(-d*5)*Math.cos(d*20);tilt=.09+.05*Math.exp(-d*4)*Math.cos(d*16)}
+  else if(u<7){const e=eIO((u-5.7)/1.3);sep=.6+1.75*e;tilt=.09-.07*e}
+  else{sep=2.35;tilt=.02}
+  const bob=Math.sin(t*1.7)*.03;
+  bL.position.set(-sep,bob,0);bR.position.set(sep,-bob,0);
+  bL.rotation.z=-tilt;bR.rotation.z=tilt;
+  bL.rotation.y=.18;bR.rotation.y=-.18;
+
+  if(cyc!==lastCycle&&u>=T_HIT){lastCycle=cyc;spawn(95,false);spawn(16,true);hitT=t;ripT=t}
+  if(still&&lastCycle<0){lastCycle=0;hitT=t}
+  /* particles */
+  for(let i=0;i<N;i++){const q=P3[i];
+    if(q.on){q.age+=dt;q.v.y-=9.5*dt;q.p.addScaledVector(q.v,dt);
+      if(q.p.y<FLOOR+.03&&q.v.y<0){q.on=false;q.s=0}
+      if(q.age>3.2){q.on=false;q.s=0}}
+    if(q.on){up.copy(q.p).add(q.v);dum.position.copy(q.p);dum.lookAt(up);
+      const st=1+Math.min(q.v.length()*.12,.9);dum.scale.set(q.s,q.s,q.s*st)}
+    else{dum.position.set(0,-50,0);dum.scale.setScalar(0)}
+    dum.updateMatrix();parts.setMatrixAt(i,dum.matrix)}
+  parts.instanceMatrix.needsUpdate=true;
+  /* puddle + ripple */
+  const sinceHit=t-hitT,gr=clamp01(sinceHit/1.1),gro=1-Math.pow(1-gr,3);
+  const fade=u>5.7?1-clamp01((u-5.7)/1.2):1;
+  const pr=sinceHit<0||sinceHit>20?0:gro*1.75;
+  pud.scale.setScalar(Math.max(pr,.001));pud.material.opacity=.92*fade*(pr>0?1:0);
+  pudRim.scale.setScalar(Math.max(pr,.001));pudRim.material.opacity=.55*fade*(pr>0?1:0);
+  const rr=clamp01((t-ripT)/1.6);rip.scale.setScalar(.6+rr*2.6);rip.material.opacity=(1-rr)*.5*(t-ripT<1.6?1:0);
+  pool.material.opacity=.14;
   renderer.render(scene,cam);requestAnimationFrame(tick);
 }
 tick();
