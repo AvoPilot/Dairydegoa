@@ -1,26 +1,31 @@
 DAIRY DE GOA - OFFLINE COPY
 ===========================
 
-1. Unzip this whole folder anywhere (Desktop is fine). Do not open index.html by double-click.
-2. Double-click  "Start Dairy de Goa.bat".
-   The website opens in your browser. No internet is needed.
-   Keep the black window open while you look at the site. Close it to stop.
+Unzip the whole folder first (right-click the zip, Extract All). Then use ONE of these:
 
-What works offline
-- Everything you see: the intro, 3D bottles, product 3D stories, cart and checkout (cash on delivery),
-  How it works, QR page.
-- Orders you place while testing are saved on this computer (folder "private").
-- Owner admin: http://localhost:8085/admin.html . The PIN is in the file ".admin_pin"
-  (it is created the first time you start; open it with Notepad).
+A) EASIEST - just look at the website
+   Double-click  "OPEN THIS - Dairy de Goa.html"
+   It opens in your browser and needs no internet and nothing installed.
+   You can see everything: intro, 3D bottles, product 3D stories, cart screens, How it works.
+   (Placing a real order and the owner admin do not work in this mode.)
 
-If the computer has no Python
-- The .bat file falls back to a simple viewer: you can look at the whole site,
-  but placing orders and the admin panel will not work. Install Python 3 from python.org to get them.
+B) FULL VERSION - orders and owner admin (needs Python 3 from python.org)
+   Double-click  "Start Dairy de Goa.bat"
+   Keep the black window open. The site opens at http://localhost:8085/
+   Owner admin: http://localhost:8085/admin.html  - the PIN is in the file ".admin_pin"
+   (created the first time you start; open it with Notepad).
+   Test orders are saved on this computer in the folder "private".
 
-Seeing it on a phone
-- Put the phone on the same Wi-Fi and open  http://<this computer's address>:8085/
-  (Windows may ask you to allow network access the first time).
+Do NOT open "index.html" by double-clicking: browsers block the 3D part that way.
+Always use A or B above.
+
+If "localhost" shows "can't be reached": the black window from B was closed or never started.
+Start B again, wait 3 seconds, and keep the window open.
+
+Seeing it on a phone (B only)
+Put the phone on the same Wi-Fi and open  http://<this computer's address>:8085/
+Windows may ask you to allow network access the first time.
 
 Notes
-- Prices shown are placeholders. Set the real ones in the admin panel.
+- Prices are placeholders. Set the real ones in the admin panel.
 - Customer reviews on the site are samples.
