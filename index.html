@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dairy de Goa — 3D Farm Fresh Experience</title>
+  <title>Dairy de Goa | Farm Fresh Milk in Goa, Since 2005</title>
   <link rel="icon" href="img/site/img_10.jpg" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,800;1,800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -40,56 +40,61 @@
       overflow-x: hidden;
     }
 
-    /* ========= 1. LARGE ATTRACTIVE TURTLE INTRO SPLASH ========= */
-    @keyframes turtleLaunch {
-      0% { transform: translateY(85vh) scale(0.45) rotate(-8deg); opacity: 0; }
-      52% { transform: translateY(-28px) scale(1.07) rotate(3deg); opacity: 1; }
-      72% { transform: translateY(10px) scale(0.97) rotate(-1.5deg); opacity: 1; }
-      88% { transform: translateY(-4px) scale(1.01) rotate(0.5deg); opacity: 1; }
-      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
-    }
-    @keyframes mottoReveal {
-      0% { transform: translateY(28px) scale(0.92); opacity: 0; letter-spacing: 0.08em; }
-      100% { transform: translateY(0) scale(1); opacity: 1; letter-spacing: 0.01em; }
-    }
-    @keyframes sunSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    @keyframes ringExpand {
-      0% { transform: scale(0.75); opacity: 0.7; }
-      100% { transform: scale(1.8); opacity: 0; }
-    }
-    .turtle-launch {
-      opacity: 0;
-      animation: turtleLaunch 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
-    }
-    .motto-reveal-1 {
-      opacity: 0;
-      animation: mottoReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
-    }
-    .motto-reveal-2 {
-      opacity: 0;
-      animation: mottoReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.65s forwards;
-    }
-    .motto-reveal-3 {
-      opacity: 0;
-      animation: mottoReveal 0.7s ease-out 2.15s forwards;
-    }
-    .sun-ray-bg {
-      animation: sunSpin 26s linear infinite;
-    }
-    .ripple-ring {
-      animation: ringExpand 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-    }
-    .ripple-ring-delay {
-      animation: ringExpand 2.2s cubic-bezier(0.16, 1, 0.3, 1) 1.1s infinite;
-    }
-    #intro-splash.splash-hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(1.06);
-    }
+#intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 38%,#fff 0,#DCEEFF 38%,#8EC5EE 100%);transition:opacity .7s .1s,visibility .7s .1s;cursor:pointer}
+#intro.out{opacity:0;visibility:hidden}
+#intro .rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 52%,rgba(255,206,64,.28) 0 7deg,transparent 7deg 16deg);animation:spinr 40s linear infinite;mask:radial-gradient(circle at 50% 52%,#000 0,transparent 62%);-webkit-mask:radial-gradient(circle at 50% 52%,#000 0,transparent 62%)}
+@keyframes spinr{to{transform:rotate(360deg)}}
+#intro .skip{position:absolute;right:18px;top:16px;font-weight:800;font-size:.8rem;color:#3d6b8c;background:rgba(255,255,255,.7);border-radius:99px;padding:7px 14px}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#intro{background:radial-gradient(circle at 50% 42%,#fff 0,#E3F1FF 40%,#9ED0F2 100%);display:flex!important;flex-direction:column;align-items:center;justify-content:center}
+#intro .il{position:relative;width:min(80vmin,600px);aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 30px 34px rgba(15,53,80,.35));animation:ilin .9s cubic-bezier(.2,.9,.3,1.2) both;will-change:transform;margin-top:-5vh}
+@keyframes ilin{from{opacity:0;transform:scale(.7) rotateX(25deg)}to{opacity:1;transform:none}}
+#intro .il img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
+#intro .itc{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 31.5%,65.5% 31.5%,63% 29.8%,58.8% 27.3%,55% 26.1%,51.5% 25.6%,45.2% 26.5%,36.8% 27.1%,31.5% 28.6%,26.3% 30.7%,23.1% 31.9%,0 31.9%)}
+#intro .it{transform:translate(-3%,33%) rotate(-5deg);transform-origin:50% 28%;animation:twalk 3.6s .9s both}
+@keyframes twalk{
+  0%{transform:translate(-3.5%,33%) rotate(-5deg);animation-timing-function:ease-out}
+  18%{transform:translate(-2.4%,25%) rotate(3.5deg);animation-timing-function:ease-in-out}
+  36%{transform:translate(-1.4%,17.5%) rotate(-3.2deg);animation-timing-function:ease-in-out}
+  54%{transform:translate(.9%,10.5%) rotate(2.8deg);animation-timing-function:ease-in-out}
+  72%{transform:translate(-.5%,5%) rotate(-1.8deg);animation-timing-function:ease-in-out}
+  88%{transform:translate(.2%,1.2%) rotate(.8deg);animation-timing-function:ease-out}
+  100%{transform:none}}
+#intro .ix{clip-path:inset(0 100% 0 0);animation:ink 1.5s 4.7s cubic-bezier(.5,0,.2,1) both}
+@keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -2% 0 0)}}
+#intro .ish{position:absolute;inset:0;border-radius:50%;overflow:hidden;pointer-events:none}
+#intro .ish::after{content:"";position:absolute;inset:-10%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%);transform:translateX(-120%);animation:ishine 1.3s 6.3s ease-in-out both;mix-blend-mode:soft-light}
+@keyframes ishine{to{transform:translateX(120%)}}
+#intro .itag{margin-top:2.2vh;font-family:'Fraunces',serif;font-style:italic;font-weight:700;font-size:clamp(1.3rem,4.6vw,2.2rem);color:#143A66;text-shadow:0 2px 0 #fff;letter-spacing:.02em;opacity:0;animation:fadeup .9s 6.4s both}
+#intro .itag::before,#intro .itag::after{content:"✦";color:#F2A900;margin:0 .6em;font-style:normal;font-size:.7em}
+
+/* ---------- v10: tagline banner ---------- */
+#intro .itag{display:none}
+#intro .iban{position:relative;margin-top:0;perspective:700px;animation:banin 1s 4.5s cubic-bezier(.2,1.3,.3,1) both}
+@keyframes banin{from{opacity:0;transform:translateY(26px) rotateX(-70deg) scale(.7)}to{opacity:1;transform:none}}
+#intro .ibr{position:relative;padding:14px 52px;border-radius:10px;background:linear-gradient(180deg,#1E4FA8 0,#143A7C 55%,#0E2B5E 100%);border:2px solid #F4C542;box-shadow:0 0 0 4px #0E2B5E,0 0 0 6px #F4C542,0 22px 34px -12px rgba(10,30,70,.6),0 0 40px rgba(244,197,66,.45);overflow:visible;animation:banglow 2.4s 5.6s ease-in-out infinite}
+@keyframes banglow{50%{box-shadow:0 0 0 4px #0E2B5E,0 0 0 6px #FFDB6B,0 22px 34px -12px rgba(10,30,70,.6),0 0 64px rgba(255,214,90,.85)}}
+#intro .ibr::before,#intro .ibr::after{content:"";position:absolute;top:10px;width:46px;height:calc(100% - 4px);background:linear-gradient(180deg,#143A7C,#0A234F);border:2px solid #F4C542;z-index:-1}
+#intro .ibr::before{left:-34px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,22% 50%)}
+#intro .ibr::after{right:-34px;clip-path:polygon(0 0,100% 0,78% 50%,100% 100%,0 100%)}
+#intro .ibt{display:block;font-family:'Fraunces',serif;font-style:italic;font-weight:800;font-size:clamp(1.15rem,4.2vw,2rem);letter-spacing:.03em;white-space:nowrap;background:linear-gradient(100deg,#FFE9A0 0,#FFC93C 35%,#fff7d1 50%,#FFC93C 65%,#FFE9A0 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5));animation:goldsweep 2.8s 5.4s linear infinite}
+@keyframes goldsweep{from{background-position:120% 0}to{background-position:-120% 0}}
+#intro .ibt i{font-style:normal;-webkit-text-fill-color:#FFD451;display:inline-block;animation:twk 1.4s ease-in-out infinite}
+@keyframes twk{50%{transform:scale(1.5) rotate(20deg);opacity:.7}}
+#intro .ibr .ibt::after{content:"";}
+@media(max-width:480px){#intro .ibr{padding:12px 30px}}
+
+#intro .isince{margin-top:1.4vh;font-weight:800;letter-spacing:.34em;text-transform:uppercase;font-size:clamp(.8rem,2.4vw,1.05rem);color:#143A66;padding:6px 20px 6px 24px;border-radius:99px;background:rgba(255,255,255,.75);border:1px solid #F4C542;box-shadow:0 8px 16px -10px rgba(15,53,80,.5);animation:fadeup .8s 1s both}
+#intro .isince::before,#intro .isince::after{content:"";display:inline-block;width:26px;height:2px;background:linear-gradient(90deg,transparent,#F4C542);vertical-align:middle;margin:0 10px 0 -6px}
+#intro .isince::after{background:linear-gradient(270deg,transparent,#F4C542);margin:0 -6px 0 10px}
+
+    /* ---------- polish ---------- */
+    @keyframes viewIn { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+    [data-view-panel]:not(.hidden) { animation: viewIn .6s ease-out; }
+    .gold-text { background: linear-gradient(100deg,#FFE9A0,#FFC93C 35%,#fff7d1 50%,#FFC93C 65%,#FFE9A0); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: goldsweep 5s linear infinite; filter: drop-shadow(0 4px 10px rgba(0,0,0,.7)); }
+    .pick img { transition: transform .25s ease, box-shadow .25s ease; }
+    .pick:hover img { transform: translateY(-6px) scale(1.08); box-shadow: 0 14px 24px rgba(0,0,0,.45); }
+    .hero-left { animation: viewIn .8s ease-out; }
 
     /* ========= 2. 3D CHEERING MILK BOTTLES STAGE ========= */
     .stage-3d {
@@ -191,45 +196,17 @@
 </head>
 <body class="bg-cream text-ink antialiased selection:bg-gold/30 selection:text-ink overflow-hidden">
 
-  <!-- ========= 1. LARGE ATTRACTIVE TURTLE RISING INTRO SPLASH ========= -->
-  <div id="intro-splash" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-b from-[#bfeaff] via-[#fffdf2] to-[#d9f3d4] transition-all duration-700 px-6 overflow-hidden">
-    <!-- Spinning Sunburst -->
-    <div class="sun-ray-bg pointer-events-none absolute w-[1000px] h-[1000px] rounded-full opacity-45" style="background: repeating-conic-gradient(from 0deg, rgba(250, 204, 21, 0.5) 0deg 9deg, transparent 9deg 22deg);"></div>
-
-    <!-- Milk Ripple Rings -->
-    <div class="ripple-ring pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full border-4 border-white/80"></div>
-    <div class="ripple-ring-delay pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full border-4 border-gold/40"></div>
-
-    <div class="relative z-10 flex flex-col items-center text-center">
-      <!-- ENLARGED Rising Turtle Mascot Logo -->
-      <div class="turtle-launch relative w-60 h-60 sm:w-80 sm:h-80 rounded-full p-2.5 sm:p-3 bg-white shadow-[0_32px_80px_-12px_rgba(27,67,40,0.45)] ring-8 ring-gold/45">
-        <img
-          data-asset="img_10"
-          alt="Dairy de Goa turtle mascot logo"
-          class="w-full h-full rounded-full object-cover"
-        />
-        <span class="absolute top-2 right-2 px-3 py-1 rounded-full bg-forest text-[#FCE7A2] text-xs font-bold shadow-lg border border-white/40">TM</span>
-      </div>
-
-      <h1 class="motto-reveal-1 font-serif text-4xl sm:text-6xl font-bold text-forest mt-7 tracking-tight drop-shadow-sm">
-        Dairy de Goa
-      </h1>
-      <div class="motto-reveal-2 mt-3 px-7 py-2.5 rounded-full bg-forest text-[#FCE7A2] font-serif italic text-xl sm:text-2xl shadow-2xl border border-gold/40">
-        Quality Begins with Honesty
-      </div>
-      <div class="motto-reveal-3 mt-5 flex items-center gap-2 text-xs sm:text-sm text-forest/80 font-semibold">
-        <span class="w-2.5 h-2.5 rounded-full bg-leaf animate-ping"></span>
-        <span>Farm Fresh · Since 2005 · Goa</span>
-      </div>
+  <!-- Intro: turtle walks up the rock, then the honesty banner -->
+  <div id="intro" role="presentation" aria-hidden="true">
+    <div class="rays"></div>
+    <div class="il">
+      <img class="ib" src="img/intro-base.webp" alt="Dairy de Goa">
+      <div class="itc"><img class="it" src="img/intro-turtle.webp" alt=""></div>
+      <div class="ish"></div>
     </div>
-
-    <button
-      id="skip-intro-btn"
-      type="button"
-      class="absolute bottom-7 z-20 px-5 py-2.5 rounded-full bg-white/90 hover:bg-white text-forest text-xs font-bold shadow-md border border-forest/15 transition-all"
-    >
-      Tap to skip
-    </button>
+    <div class="isince">Since 2005</div>
+    <div class="iban"><div class="ibr"><span class="ibt"><i>✦</i> Quality Begins with Honesty <i>✦</i></span></div></div>
+    <span class="skip">Tap to skip</span>
   </div>
 
   <!-- Sticky Navigation -->
@@ -293,7 +270,7 @@
 
   <!-- ========= 2. SEAMLESS 3D HERO: TWO LOGO-BRANDED MILK BOTTLES SPLASHING IN BACKGROUND ========= -->
   <div data-view-panel="home">
-  <section id="top" class="relative min-h-[88vh] sm:min-h-[92vh] pt-24 pb-12 sm:pt-28 sm:pb-16 flex items-center overflow-hidden bg-[#102618]">
+  <section id="top" class="relative min-h-[88vh] sm:min-h-[92vh] pt-20 pb-8 sm:pt-24 sm:pb-8 flex items-center overflow-hidden bg-[#102618]">
     <!-- Seamless Full-Bleed Background: Two Clashing Dairy de Goa Milk Bottles -->
     <div class="absolute inset-0">
       <img
@@ -302,28 +279,29 @@
         class="w-full h-full object-cover object-right lg:object-center"
         style="animation: kenBurnsHero 16s ease-in-out infinite;"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0d2014]/88 via-[#0d2014]/35 to-[#0d2014]/15 lg:bg-gradient-to-r lg:from-[#0a1a10]/95 lg:via-[#0a1a10]/72 lg:to-[#0a1a10]/15"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0d2014]/90 via-[#0d2014]/72 to-[#0d2014]/60 lg:bg-gradient-to-r lg:from-[#0a1a10]/92 lg:via-[#0a1a10]/55 lg:to-transparent"></div>
     </div>
 
     <!-- Automatic Subtle Background Milk Splash Droplets -->
     <canvas id="hero-splash-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
 
-    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-      <div class="max-w-xl">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[#FCE7A2] text-xs font-bold tracking-wider uppercase mb-5">
-          <span>Goa's Own Dairy</span>
+    <div class="relative z-20 max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-12 w-full">
+      <div class="hero-left max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/25 text-[#FCE7A2] text-xs font-bold tracking-wider uppercase mb-5">
+          <img data-asset="img_10" alt="" class="w-7 h-7 rounded-full -ml-1.5" />
+          <span>Quality Begins with Honesty</span>
         </div>
 
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[58px] font-bold text-white leading-[1.08] tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.75)]">
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-[60px] font-bold text-white leading-[1.08] tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.75)]">
           Fresh from our farms,<br />
-          <span class="italic font-semibold text-white underline decoration-[#F5C542] decoration-4 underline-offset-8 drop-shadow-[0_4px_14px_rgba(0,0,0,0.85)]">at your door before 7 AM.</span>
+          <span class="gold-text italic font-semibold">at your door before 7&nbsp;AM.</span>
         </h1>
 
         <p class="mt-5 text-base sm:text-lg text-white/95 leading-relaxed max-w-lg drop-shadow-sm">
           Pure, preservative-free milk, matka dahi and yogurt from local Goan farms, hygienically processed and delivered while Goa wakes up. Skip the shop. Subscribe once and forget about it.
         </p>
 
-        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+        <div class="mt-6 flex flex-wrap items-center gap-3.5">
           <button data-nav-view="subscribe" type="button" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gold hover:bg-[#b58d2d] text-ink font-bold text-sm shadow-xl transition-all hover:scale-[1.03]">
             <span>Start my subscription</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -333,7 +311,19 @@
           </button>
         </div>
 
-        <div class="mt-10 grid grid-cols-3 gap-4 sm:gap-6 max-w-md pt-6 border-t border-white/25">
+        <div class="mt-5">
+          <div class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#FCE7A2] mb-3">Fresh today</div>
+          <div class="flex justify-between sm:justify-start gap-x-1 sm:gap-x-4">
+            <button data-open-product="cow-milk" type="button" class="pick flex flex-col items-center gap-1.5"><img data-asset="img_4" alt="Cow Milk" class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-full object-cover ring-2 ring-[#F5C542]/80" /><span class="text-[10px] sm:text-[11px] font-semibold text-white">Cow Milk</span></button>
+            <button data-open-product="buffalo-milk" type="button" class="pick flex flex-col items-center gap-1.5"><img data-asset="img_8" alt="Buffalo" class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-full object-cover ring-2 ring-[#F5C542]/80" /><span class="text-[10px] sm:text-[11px] font-semibold text-white">Buffalo</span></button>
+            <button data-open-product="matka-dahi" type="button" class="pick flex flex-col items-center gap-1.5"><img data-asset="img_6" alt="Matka Dahi" class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-full object-cover ring-2 ring-[#F5C542]/80" /><span class="text-[10px] sm:text-[11px] font-semibold text-white">Matka Dahi</span></button>
+            <button data-open-product="plain-yogurt" type="button" class="pick flex flex-col items-center gap-1.5"><img data-asset="img_3" alt="Yogurt" class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-full object-cover ring-2 ring-[#F5C542]/80" /><span class="text-[10px] sm:text-[11px] font-semibold text-white">Yogurt</span></button>
+            <button data-open-product="greek-yogurt" type="button" class="pick flex flex-col items-center gap-1.5"><img data-asset="img_5" alt="Greek" class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-full object-cover ring-2 ring-[#F5C542]/80" /><span class="text-[10px] sm:text-[11px] font-semibold text-white">Greek</span></button>
+            <button data-open-product="yosip-lychee" type="button" class="pick flex flex-col items-center gap-1.5"><img data-asset="img_1" alt="Yo'Sip" class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-full object-cover ring-2 ring-[#F5C542]/80" /><span class="text-[10px] sm:text-[11px] font-semibold text-white">Yo'Sip</span></button>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-3 gap-4 sm:gap-6 max-w-md pt-4 border-t border-white/25">
           <div>
             <div class="font-serif text-2xl sm:text-3xl font-bold text-white">12,000+</div>
             <div class="text-[11px] sm:text-xs text-cream/80 mt-0.5">Goan families</div>
@@ -372,7 +362,7 @@
   <!-- Why Dairy de Goa (Original USPs) -->
   <section class="py-16 sm:py-20 bg-ivory border-b border-forest/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mb-10">
+      <div class="max-w-2xl mx-auto text-center mb-10">
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-clay">Why Dairy de Goa</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Milk you can trust, down to the last drop.</h2>
         <p class="text-sm sm:text-base text-ink/70 mt-2">
@@ -415,7 +405,7 @@
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-clay">The shelf</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-1.5">Pick your favourites.</h2>
         <p class="text-sm sm:text-base text-ink/65 mt-2 max-w-xl">
-          Move your cursor over any 3D product card and click to play its animated dip, splash &amp; spoon-pull sequence.
+          Tap any product to see it up close.
         </p>
       </div>
 
@@ -604,7 +594,7 @@
           “Our cows are family. If they are happy, the milk tastes like it.”
           <footer class="font-sans not-italic text-xs font-semibold text-ink/60 mt-2">— A Dairy de Goa partner farmer, Bicholim</footer>
         </blockquote>
-        <div class="mt-8 grid grid-cols-3 gap-4">
+        <div class="mt-5 grid grid-cols-3 gap-4">
           <div class="p-4 rounded-2xl bg-white border border-forest/10"><div class="font-serif text-3xl font-bold text-forest">48</div><div class="text-xs text-ink/65 mt-0.5">Partner farms</div></div>
           <div class="p-4 rounded-2xl bg-white border border-forest/10"><div class="font-serif text-3xl font-bold text-clay">100%</div><div class="text-xs text-ink/65 mt-0.5">Traceable</div></div>
           <div class="p-4 rounded-2xl bg-white border border-forest/10"><div class="font-serif text-3xl font-bold text-forest">14</div><div class="text-xs text-ink/65 mt-0.5">Quality checks</div></div>
@@ -712,8 +702,8 @@
       <!-- Left: 3D Animated Story Video Stage (Logo printed DIRECTLY on product item!) -->
       <div class="relative lg:w-[62%] bg-black flex flex-col justify-between">
         <div class="absolute top-3.5 left-3.5 z-20 flex items-center gap-1 p-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15">
-          <button id="tab-story-btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-ink transition-all">▶ Animated Video</button>
-          <button id="tab-pack-btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-white/80 hover:text-white transition-all">📷 Photo</button>
+          <button id="tab-story-btn" type="button" class="hidden px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-ink transition-all">← Back</button>
+          <button id="tab-pack-btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-white/80 hover:text-white transition-all">📷 Pack photo</button>
         </div>
 
         <div id="reel-stage" class="stage-3d relative w-full aspect-[4/3] overflow-hidden bg-[#0c0f0d]">
@@ -745,7 +735,7 @@
               </button>
               <button id="modal-speed-btn" type="button" class="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold">1×</button>
             </div>
-            <div id="modal-note-chip" class="text-[11px] text-cream/65"></div>
+            <div id="modal-note-chip" class="hidden text-[11px] text-cream/65"></div>
           </div>
         </div>
       </div>
@@ -1026,25 +1016,16 @@
     }
     function getProduct(id) { return PRODUCTS.find((p) => p.id === id); }
 
-    // ========= Intro Splash Logic =========
+    // ========= Intro =========
     let introTimer = null;
     function hideIntroSplash() {
-      document.getElementById('intro-splash').classList.add('splash-hidden');
+      const el = document.getElementById('intro');
+      if (!el) return;
+      clearTimeout(introTimer);
+      el.classList.add('out');
       document.body.classList.remove('overflow-hidden');
-      clearTimeout(introTimer);
+      setTimeout(() => el.remove(), 900);
       spawnHeroMilkSplash(46);
-    }
-    function showIntroSplash() {
-      const splash = document.getElementById('intro-splash');
-      document.body.classList.add('overflow-hidden');
-      splash.classList.remove('splash-hidden');
-      splash.querySelectorAll('.turtle-launch, .motto-reveal-1, .motto-reveal-2, .motto-reveal-3').forEach((el) => {
-        el.style.animation = 'none';
-        void el.offsetHeight;
-        el.style.animation = '';
-      });
-      clearTimeout(introTimer);
-      introTimer = setTimeout(hideIntroSplash, 4200);
     }
 
     // ========= 3D Hero Milk Splash Burst Engine =========
@@ -1124,7 +1105,7 @@
               </span>
               <span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold border border-white/20 group-hover:bg-gold group-hover:text-ink transition-colors">
                 <i data-lucide="play" class="w-3 h-3 fill-current"></i>
-                Watch animated story
+                View product
               </span>
             </button>
 
@@ -1445,12 +1426,9 @@
 
     function syncModalTab() {
       const isStory = state.modal.tab === 'story';
-      document.getElementById('tab-story-btn').className = isStory
-        ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-ink transition-all'
-        : 'px-3.5 py-1.5 rounded-full text-xs font-semibold text-white/80 hover:text-white transition-all';
-      document.getElementById('tab-pack-btn').className = !isStory
-        ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-ink transition-all'
-        : 'px-3.5 py-1.5 rounded-full text-xs font-semibold text-white/80 hover:text-white transition-all';
+      const tabCls = 'px-3.5 py-1.5 rounded-full text-xs font-semibold text-white hover:bg-white/15 transition-all';
+      document.getElementById('tab-story-btn').className = isStory ? 'hidden' : tabCls;
+      document.getElementById('tab-pack-btn').className = isStory ? tabCls : 'hidden';
       document.getElementById('modal-frame-primary').classList.toggle('hidden', !isStory);
       document.getElementById('modal-frame-secondary').classList.toggle('hidden', !isStory);
       document.getElementById('splash-canvas').classList.toggle('hidden', !isStory);
@@ -1466,6 +1444,7 @@
       state.particles = []; state.lastBurstStage = -1;
 
       document.getElementById('modal-frame-primary').src = p.framePrimary;
+      ['primary','secondary'].forEach((k) => { const im = document.getElementById('modal-frame-' + k); im.style.objectPosition = (k === 'primary' ? p.framePrimary : p.frameSecondary) === ASSETS['img_7'] ? '88% center' : 'center'; });
       document.getElementById('modal-frame-secondary').src = p.frameSecondary;
       document.getElementById('modal-pack-image').src = p.packImage;
       document.getElementById('modal-badge').textContent = p.badge;
@@ -1565,8 +1544,8 @@
     });
 
       // Launch enlarged turtle intro splash immediately
-      introTimer = setTimeout(hideIntroSplash, 4200);
-      document.getElementById('skip-intro-btn').addEventListener('click', hideIntroSplash);
+      introTimer = setTimeout(hideIntroSplash, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 8400);
+      document.getElementById('intro').addEventListener('click', hideIntroSplash);
 
       // Automatic background splash bursts happen seamlessly in initHeroSplashLoop()
 
