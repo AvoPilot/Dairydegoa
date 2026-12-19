@@ -5,9 +5,9 @@ Unzip the whole folder first (right-click the zip, Extract All). Then use ONE of
 
 A) EASIEST - just look at the website
    Double-click  "OPEN THIS - Dairy de Goa.html"
-   It opens in your browser and needs no internet and nothing installed.
-   You can see everything: intro, 3D bottles, product 3D stories, cart screens, How it works.
-   (Placing a real order and the owner admin do not work in this mode.)
+   It opens in your browser with nothing to install (it needs internet).
+   You can see everything: intro, products, animated stories, cart, How it works.
+   (Orders go through WhatsApp.)
 
 B) FULL VERSION - orders and owner admin (needs Python 3 from python.org)
    Double-click  "Start Dairy de Goa.bat"
