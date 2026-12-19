@@ -92,8 +92,6 @@
     @keyframes viewIn { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
     [data-view-panel]:not(.hidden) { animation: viewIn .6s ease-out; }
     .gold-text { background: linear-gradient(100deg,#FFE9A0,#FFC93C 35%,#fff7d1 50%,#FFC93C 65%,#FFE9A0); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: goldsweep 5s linear infinite; filter: drop-shadow(0 4px 10px rgba(0,0,0,.7)); }
-    .pick img { transition: transform .25s ease, box-shadow .25s ease; }
-    .pick:hover img { transform: translateY(-6px) scale(1.08); box-shadow: 0 14px 24px rgba(0,0,0,.45); }
     .hero-left { animation: viewIn .8s ease-out; }
 
     /* ========= 2. 3D CHEERING MILK BOTTLES STAGE ========= */
@@ -309,18 +307,6 @@
           <button data-nav-view="shelf" type="button" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold text-sm transition-all">
             <span>Explore The Shelf</span>
           </button>
-        </div>
-
-        <div class="mt-5">
-          <div class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#FCE7A2] mb-3">Fresh today</div>
-          <div class="flex justify-between sm:justify-start gap-x-1 sm:gap-x-4">
-            <button data-open-product="cow-milk" type="button" class="pick flex flex-col items-center gap-1.5"><img data-asset="img_4" alt="Cow Milk" class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-full object-cover ring-2 ring-[#F5C542]/80" /><span class="text-[10px] sm:text-[11px] font-semibold text-white">Cow Milk</span></button>
-            <button data-open-product="buffalo-milk" type="button" class="pick flex flex-col items-center gap-1.5"><img data-asset="img_8" alt="Buffalo" class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-full object-cover ring-2 ring-[#F5C542]/80" /><span class="text-[10px] sm:text-[11px] font-semibold text-white">Buffalo</span></button>
-            <button data-open-product="matka-dahi" type="button" class="pick flex flex-col items-center gap-1.5"><img data-asset="img_6" alt="Matka Dahi" class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-full object-cover ring-2 ring-[#F5C542]/80" /><span class="text-[10px] sm:text-[11px] font-semibold text-white">Matka Dahi</span></button>
-            <button data-open-product="plain-yogurt" type="button" class="pick flex flex-col items-center gap-1.5"><img data-asset="img_3" alt="Yogurt" class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-full object-cover ring-2 ring-[#F5C542]/80" /><span class="text-[10px] sm:text-[11px] font-semibold text-white">Yogurt</span></button>
-            <button data-open-product="greek-yogurt" type="button" class="pick flex flex-col items-center gap-1.5"><img data-asset="img_5" alt="Greek" class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-full object-cover ring-2 ring-[#F5C542]/80" /><span class="text-[10px] sm:text-[11px] font-semibold text-white">Greek</span></button>
-            <button data-open-product="yosip-lychee" type="button" class="pick flex flex-col items-center gap-1.5"><img data-asset="img_1" alt="Yo'Sip" class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-full object-cover ring-2 ring-[#F5C542]/80" /><span class="text-[10px] sm:text-[11px] font-semibold text-white">Yo'Sip</span></button>
-          </div>
         </div>
 
         <div class="mt-5 grid grid-cols-3 gap-4 sm:gap-6 max-w-md pt-4 border-t border-white/25">
