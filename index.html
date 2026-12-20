@@ -88,6 +88,40 @@
 #intro .isince::before,#intro .isince::after{content:"";display:inline-block;width:26px;height:2px;background:linear-gradient(90deg,transparent,#F4C542);vertical-align:middle;margin:0 10px 0 -6px}
 #intro .isince::after{background:linear-gradient(270deg,transparent,#F4C542);margin:0 -6px 0 10px}
 
+
+    /* ---------- the two bottles clink and splash ---------- */
+    .clink { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+    .clink .st { position: absolute; width: max(100cqw, 177.78cqh); aspect-ratio: 16 / 9;
+      left: calc((100cqw - max(100cqw, 177.78cqh)) * var(--px, .6)); top: calc((100cqh - max(100cqh, 56.25cqw)) * .3); }
+    .clink img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+    .clink .bl { transform-origin: 61% 62%; animation: clinkL 4.6s infinite; }
+    .clink .br { transform-origin: 80% 60%; animation: clinkR 4.6s infinite; }
+    .clink .sp { transform-origin: 70.3% 31%; animation: clinkS 4.6s infinite; }
+    .clink.in-modal { --px: 1; }
+    .clink.hidden { display: none; }
+    @keyframes clinkL {
+      0% { transform: translate(-6%, 2%) rotate(-13deg); animation-timing-function: ease-in-out; }
+      20% { transform: translate(-7%, 2.5%) rotate(-15deg); animation-timing-function: cubic-bezier(.7, 0, 1, .6); }
+      32% { transform: none; animation-timing-function: ease-out; }
+      37% { transform: translate(-1%, 0) rotate(-2.5deg); animation-timing-function: ease-in-out; }
+      43%, 74% { transform: none; animation-timing-function: ease-in-out; }
+      100% { transform: translate(-6%, 2%) rotate(-13deg); } }
+    @keyframes clinkR {
+      0% { transform: translate(6%, 2%) rotate(13deg); animation-timing-function: ease-in-out; }
+      20% { transform: translate(7%, 2.5%) rotate(15deg); animation-timing-function: cubic-bezier(.7, 0, 1, .6); }
+      32% { transform: none; animation-timing-function: ease-out; }
+      37% { transform: translate(1%, 0) rotate(2.5deg); animation-timing-function: ease-in-out; }
+      43%, 74% { transform: none; animation-timing-function: ease-in-out; }
+      100% { transform: translate(6%, 2%) rotate(13deg); } }
+    @keyframes clinkS {
+      0%, 31% { opacity: 0; transform: scale(.15); animation-timing-function: cubic-bezier(.1, .8, .3, 1); }
+      33% { opacity: 1; transform: scale(.45); animation-timing-function: cubic-bezier(.1, .8, .3, 1); }
+      45% { opacity: 1; transform: scale(1); animation-timing-function: linear; }
+      72% { opacity: 1; transform: scale(1.04) translateY(.6%); animation-timing-function: ease-in; }
+      86%, 100% { opacity: 0; transform: scale(1.08) translateY(4%); } }
+    @media (max-width: 1023px) { .clink.hero { --px: 1; position: relative; width: 100%; height: 290px; flex: none; } }
+    @media (prefers-reduced-motion: reduce) { .clink img { animation: none !important; } }
+
     /* ---------- polish ---------- */
     @keyframes viewIn { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
     [data-view-panel]:not(.hidden) { animation: viewIn .6s ease-out; }
@@ -268,20 +302,10 @@
 
   <!-- ========= 2. SEAMLESS 3D HERO: TWO LOGO-BRANDED MILK BOTTLES SPLASHING IN BACKGROUND ========= -->
   <div data-view-panel="home">
-  <section id="top" class="relative min-h-[88vh] sm:min-h-[92vh] pt-20 pb-8 sm:pt-24 sm:pb-8 flex items-center overflow-hidden bg-[#102618]">
+  <section id="top" class="relative min-h-[88vh] sm:min-h-[92vh] pt-20 pb-8 sm:pt-24 sm:pb-8 flex flex-col lg:flex-row lg:items-center overflow-hidden bg-[#102618]">
     <!-- Seamless Full-Bleed Background: Two Clashing Dairy de Goa Milk Bottles -->
-    <div class="absolute inset-0">
-      <img
-        data-asset="img_7"
-        alt="Two Dairy de Goa glass milk bottles clashing with a fresh milk splash over sunlit Goan hills"
-        class="w-full h-full object-cover object-right lg:object-center"
-        style="animation: kenBurnsHero 16s ease-in-out infinite;"
-      />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0d2014]/90 via-[#0d2014]/72 to-[#0d2014]/60 lg:bg-gradient-to-r lg:from-[#0a1a10]/92 lg:via-[#0a1a10]/55 lg:to-transparent"></div>
-    </div>
-
-    <!-- Automatic Subtle Background Milk Splash Droplets -->
-    <canvas id="hero-splash-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+    <div class="clink hero" role="img" aria-label="Two Dairy de Goa milk bottles clinking with a splash of milk"><div class="st"><img src="img/site/clink-bg.jpg" alt="" /><img class="bl" src="img/site/clink-l.webp" alt="" /><img class="br" src="img/site/clink-r.webp" alt="" /><img class="sp" src="img/site/clink-s.webp" alt="" /></div></div>
+    <div class="hidden lg:block absolute inset-0 pointer-events-none bg-gradient-to-r from-[#0a1a10]/92 via-[#0a1a10]/50 to-transparent"></div>
 
     <div class="relative z-20 max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-12 w-full">
       <div class="hero-left max-w-2xl">
@@ -700,6 +724,7 @@
           <img id="modal-frame-primary" src="" alt="" class="reel-layer absolute inset-0 w-full h-full object-cover" />
           <img id="modal-frame-secondary" src="" alt="" class="reel-layer absolute inset-0 w-full h-full object-cover opacity-0" />
           <img id="modal-pack-image" src="" alt="" class="hidden absolute inset-0 w-full h-full object-contain bg-cream p-3" />
+          <div id="modal-clink" class="clink in-modal hidden" role="img" aria-label="Two Dairy de Goa milk bottles clinking with a splash of milk"><div class="st"><img src="img/site/clink-bg.jpg" alt="" /><img class="bl" src="img/site/clink-l.webp" alt="" /><img class="br" src="img/site/clink-r.webp" alt="" /><img class="sp" src="img/site/clink-s.webp" alt="" /></div></div>
           <canvas id="splash-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
           <div id="modal-chapter-pill" class="absolute bottom-3 left-3 z-10 px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-md text-[11px] font-semibold text-white border border-white/15">
@@ -1042,38 +1067,7 @@
         });
       }
     }
-    function initHeroSplashLoop() {
-      resizeHeroCanvas();
-      window.addEventListener('resize', resizeHeroCanvas);
-      // Sync periodic splash burst with the 3.4s bottle clink animation (~52% = 1.77s)
-      setInterval(() => spawnHeroMilkSplash(36), 3400);
-
-      const canvas = document.getElementById('hero-splash-canvas');
-      const ctx = canvas.getContext('2d');
-      const tick = () => {
-        const dpr = window.devicePixelRatio || 1;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (let i = state.heroBurst.length - 1; i >= 0; i--) {
-          const p = state.heroBurst[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.24 * dpr;
-          p.life -= p.decay;
-          if (p.life <= 0) { state.heroBurst.splice(i, 1); continue; }
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.life);
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = '#ffffff';
-          ctx.shadowColor = 'rgba(255,255,255,0.8)';
-          ctx.shadowBlur = 8 * dpr;
-          ctx.fill();
-          ctx.restore();
-        }
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }
+    function initHeroSplashLoop() {}
 
     // ========= 3D Tilt Product Cards (NO floating pill covering top of image!) =========
     function renderProducts() {
@@ -1308,6 +1302,7 @@
       canvas.height = Math.max(1, Math.floor(rect.height * dpr));
     }
     function spawnSplashBurst(product, count = 28) {
+      return;
       const canvas = document.getElementById('splash-canvas');
       if (!canvas) return;
       const dpr = window.devicePixelRatio || 1;
@@ -1421,6 +1416,11 @@
       document.getElementById('modal-chapter-pill').classList.toggle('hidden', !isStory);
       document.getElementById('reel-controls-bar').classList.toggle('hidden', !isStory);
       document.getElementById('modal-pack-image').classList.toggle('hidden', isStory);
+      const p = getProduct(state.modal.productId);
+      const milk = !!p && p.category === 'milk';
+      document.getElementById('modal-clink').classList.toggle('hidden', !(milk && isStory));
+      document.getElementById('reel-stage').style.flexGrow = milk ? '1' : '';
+      if (milk) ['modal-frame-primary', 'modal-frame-secondary', 'modal-chapter-pill', 'reel-controls-bar'].forEach((id) => document.getElementById(id).classList.add('hidden'));
     }
 
     function openProductModal(productId, tab = 'story') {
