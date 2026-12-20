@@ -119,16 +119,9 @@
       45% { opacity: 1; transform: scale(1); animation-timing-function: linear; }
       72% { opacity: 1; transform: scale(1.04) translateY(.6%); animation-timing-function: ease-in; }
       86%, 100% { opacity: 0; transform: scale(1.08) translateY(4%); } }
-    /* bottles stay behind the text: on narrower screens they sit at the top and fade into the words */
-    @media (max-width: 1023px) {
-      .clink.hero { --px: .9; bottom: auto; height: 560px; -webkit-mask-image: linear-gradient(#000 64%, transparent); mask-image: linear-gradient(#000 64%, transparent); }
-      #top .hero-left { padding-top: 330px; }
-    }
-    @media (max-width: 639px) {
-      .clink.hero { --px: 1; height: 460px; }
-      #top .hero-left { padding-top: 215px; }
-      #top .hero-left h1 { font-size: 34px; }
-    }
+    /* framed like the original picture: centred on wide screens, right-aligned on narrow ones */
+    .clink.hero .st { left: calc((100cqw - max(100cqw, 177.78cqh)) * var(--px, .5)); top: calc((100cqh - max(100cqh, 56.25cqw)) * .5); }
+    @media (max-width: 1023px) { .clink.hero { --px: 1; } }
     @media (prefers-reduced-motion: reduce) { .clink img { animation: none !important; } }
 
     /* ---------- polish ---------- */
@@ -314,7 +307,7 @@
   <section id="top" class="relative min-h-[88vh] sm:min-h-[92vh] pt-20 pb-8 sm:pt-24 sm:pb-8 flex items-center overflow-hidden bg-[#102618]">
     <!-- Seamless Full-Bleed Background: Two Clashing Dairy de Goa Milk Bottles -->
     <div class="clink hero" role="img" aria-label="Two Dairy de Goa milk bottles clinking with a splash of milk"><div class="st"><img src="img/site/clink-bg.jpg" alt="" /><img class="bl" src="img/site/clink-l.webp" alt="" /><img class="br" src="img/site/clink-r.webp" alt="" /><img class="sp" src="img/site/clink-s.webp" alt="" /></div></div>
-    <div class="hidden lg:block absolute inset-0 pointer-events-none bg-gradient-to-r from-[#0a1a10]/92 via-[#0a1a10]/50 to-transparent"></div>
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#0d2014]/85 via-[#0d2014]/45 to-[#0d2014]/15 sm:bg-gradient-to-r sm:from-[#0a1a10]/88 sm:via-[#0a1a10]/45 sm:to-transparent"></div>
 
     <div class="relative z-20 max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-12 w-full">
       <div class="hero-left max-w-2xl">
