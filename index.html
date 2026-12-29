@@ -144,6 +144,8 @@
     .bump { animation: badgeBump .4s ease; }
     .fly { position: fixed; z-index: 80; pointer-events: none; border-radius: 1rem; object-fit: cover; box-shadow: 0 18px 30px -12px rgba(0,0,0,.4); }
     .type-tile { transition: translate .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .type-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+    .type-tile video.on { opacity: 1; }
     .type-tile:hover { translate: 0 -3px; }
     .type-tile[aria-pressed="true"] { border-color: #1C442B; box-shadow: 0 0 0 2px #1C442B, 0 12px 16px -12px rgba(28,68,43,.5); }
     .no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
@@ -1062,7 +1064,7 @@
       { id: 'curd', name: 'Curd & Dahi', blurb: 'Everyday curd, traditional dahi and sweet mishti doi.', img: CATALOG_IMG['matka-dahi'], tint: '#fbe6d6' },
       { id: 'plain', name: 'Plain Yogurt', blurb: 'Simple, creamy and probiotic.', img: CATALOG_IMG['probiotic-380g'], tint: '#eef3d2' },
       { id: 'greek', name: 'Greek Yogurt', blurb: 'Yoberry probiotic Greek yogurt with real fruit.', img: CATALOG_IMG['yoberry-strawberry'], tint: '#fbe0dc' },
-      { id: 'stirred', name: 'Stirred Yogurt', blurb: "Yo'sip cups: smooth, creamy and fruity.", img: CATALOG_IMG['yosip-lychee'], tint: '#fbe3ea' },
+      { id: 'stirred', name: 'Stirred Yogurt', blurb: "Yo'sip cups: smooth, creamy and fruity.", img: CATALOG_IMG['yosip-lychee'], video: 'video/stirred.mp4', tint: '#fbe3ea' },
       { id: 'lassi', name: 'Lassi', blurb: 'Chilled and refreshing, in a handy pouch.', img: CATALOG_IMG['lassi-mango'], tint: '#fdeec4' }
     ];
     const PRICE_BANDS = [
@@ -1262,15 +1264,33 @@
            </div>`;
       renderFilters(items.length);
     }
+    // Tile video: loads when first seen, plays only while on screen; the photo stays underneath as the fallback
+    function liveTile(v) {
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      v.muted = true;
+      v.addEventListener('playing', () => v.classList.add('on'));
+      let seen = false;
+      const play = () => { if (seen && v.src) v.play().catch(() => {}); };
+      new IntersectionObserver(([e]) => {
+        seen = e.isIntersecting;
+        if (!seen) { v.pause(); return; }
+        if (v.dataset.src) {
+          const src = v.dataset.src;
+          delete v.dataset.src;
+          fetch(src).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => URL.createObjectURL(b)).catch(() => src).then((u) => { v.src = u; play(); });
+        } else play();
+      }, { threshold: 0.25 }).observe(v);
+    }
     function renderFilters(n) {
       const f = state.f;
       const tiles = document.getElementById('type-tiles');
       if (!tiles.children.length) {
         tiles.innerHTML = [{ id: '', name: 'All products', img: 'img/catalog/range.webp', tint: '#e6efe4' }, ...TYPES].map((t) => `
           <button data-type="${t.id}" type="button" class="type-tile shrink-0 w-32 lg:w-auto rounded-2xl bg-white border border-forest/15 overflow-hidden text-left">
-            <span class="pack relative block aspect-[4/3]" style="--tint:${t.tint}"><img src="${t.img}" alt="" class="w-full h-full object-cover" /></span>
+            <span class="pack relative block aspect-[4/3]" style="--tint:${t.tint}"><img src="${t.img}" alt="" class="w-full h-full object-cover" />${t.video ? `<video data-src="${t.video}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ''}</span>
             <span class="block px-3 py-2.5"><span class="block text-[0.8125rem] font-bold text-forest leading-tight">${t.name}</span><span data-n class="block text-[0.6875rem] text-ink/60 mt-0.5"></span></span>
           </button>`).join('');
+        tiles.querySelectorAll('video').forEach(liveTile);
       }
       tiles.querySelectorAll('[data-type]').forEach((b) => {
         const c = PRODUCTS.filter((p) => matches(p, 'type') && (!b.dataset.type || p.type === b.dataset.type)).length;
