@@ -37,8 +37,9 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #FCFBF7;
       color: #162019;
-      overflow-x: hidden;
     }
+    html { scrollbar-gutter: stable; }
+    body { overflow-x: clip; }
 
 #intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 38%,#fff 0,#DCEEFF 38%,#8EC5EE 100%);transition:opacity .7s .1s,visibility .7s .1s;cursor:pointer}
 #intro.out{opacity:0;visibility:hidden}
@@ -130,18 +131,32 @@
       animation: cheerRight 3.4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
     }
 
-    /* ========= 3. 3D TILT PRODUCT CARDS ========= */
-    .card-3d-wrap {
-      perspective: 1000px;
-    }
-    .card-3d {
-      transform-style: preserve-3d;
-      transition: transform 0.2s ease-out, box-shadow 0.35s ease;
-      will-change: transform;
-    }
-    .card-3d:hover {
-      box-shadow: 0 30px 56px -22px rgba(22, 32, 25, 0.28);
-    }
+    /* ========= 3. PRODUCT CATALOGUE ========= */
+    .pcard { transition: translate .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, border-color .3s ease; box-shadow: 0 1px 2px rgba(22,32,25,.05); }
+    @media (hover: hover) { .pcard:hover { translate: 0 -5px; box-shadow: 0 26px 44px -24px rgba(22,32,25,.35); border-color: rgba(28,68,43,.25); } }
+    .pack { background: radial-gradient(75% 75% at 50% 45%, #fff 45%, var(--tint, #eef4e8) 100%); }
+    .pack::before { content: ""; position: absolute; left: 24%; right: 24%; bottom: 7%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(22,32,25,.28), transparent); }
+    .pack img { position: relative; mix-blend-mode: multiply; }
+    .qty { width: 6.5rem; height: 2.25rem; }
+    @keyframes qtyIn { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
+    .qty.pop > * { animation: qtyIn .22s ease-out; }
+    @keyframes badgeBump { 40% { scale: 1.45; } }
+    .bump { animation: badgeBump .4s ease; }
+    .fly { position: fixed; z-index: 80; pointer-events: none; border-radius: 1rem; object-fit: cover; box-shadow: 0 18px 30px -12px rgba(0,0,0,.4); }
+    .type-tile { transition: translate .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .type-tile:hover { translate: 0 -3px; }
+    .type-tile[aria-pressed="true"] { border-color: #1C442B; box-shadow: 0 0 0 2px #1C442B, 0 12px 16px -12px rgba(28,68,43,.5); }
+    .no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
+    .fsel { appearance: none; -webkit-appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%231C442B' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") no-repeat right .9rem center / .75rem; }
+    .fsel.on { background-color: #e6efe4; border-color: #1C442B; }
+    #shelf :focus-visible { outline: 2px solid #C59B3F; outline-offset: 2px; }
+
+    /* ========= How it works stage ========= */
+    .jlayer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
+    .jlayer.on { opacity: 1; }
+    @keyframes jdrift { from { scale: 1; } to { scale: 1.08; } }
+    img.jlayer.on { animation: jdrift 5s ease-out both; }
+    @media (prefers-reduced-motion: reduce) { .pcard, .type-tile, .qty.pop > *, .bump, img.jlayer.on { animation: none; transition: none; } }
 
     /* ========= Marquee & Controls ========= */
     @keyframes marqueeScroll {
@@ -224,7 +239,7 @@
         </div>
         <div class="leading-tight">
           <div class="font-serif font-bold text-lg sm:text-xl text-forest tracking-tight">Dairy de Goa</div>
-          <div class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-forest/65 font-semibold">Farm Fresh · Since 2005</div>
+          <div class="text-[0.5625rem] sm:text-[0.625rem] uppercase tracking-[0.18em] text-forest/65 font-semibold">Farm Fresh · Since 2005</div>
         </div>
       </button>
 
@@ -246,7 +261,7 @@
           class="relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-forest text-white hover:bg-leaf text-xs sm:text-sm font-semibold shadow-sm transition-all"
         >
           <i data-lucide="shopping-cart" class="w-4 h-4"></i>
-          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-ink text-[11px] font-bold">0</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-gold text-ink text-[0.6875rem] font-bold">0</span>
         </button>
 
         <button
@@ -312,15 +327,15 @@
         <div class="mt-5 grid grid-cols-3 gap-4 sm:gap-6 max-w-md pt-4 border-t border-white/25">
           <div>
             <div class="font-serif text-2xl sm:text-3xl font-bold text-white">12,000+</div>
-            <div class="text-[11px] sm:text-xs text-cream/80 mt-0.5">Goan families</div>
+            <div class="text-[0.6875rem] sm:text-xs text-cream/80 mt-0.5">Goan families</div>
           </div>
           <div>
             <div class="font-serif text-2xl sm:text-3xl font-bold text-white drop-shadow">6 AM</div>
-            <div class="text-[11px] sm:text-xs text-cream/80 mt-0.5">Avg. delivery</div>
+            <div class="text-[0.6875rem] sm:text-xs text-cream/80 mt-0.5">Avg. delivery</div>
           </div>
           <div>
             <div class="font-serif text-2xl sm:text-3xl font-bold text-emerald-300">0</div>
-            <div class="text-[11px] sm:text-xs text-cream/80 mt-0.5">Preservatives</div>
+            <div class="text-[0.6875rem] sm:text-xs text-cream/80 mt-0.5">Preservatives</div>
           </div>
         </div>
       </div>
@@ -386,26 +401,44 @@
 
   <!-- ========= 3. THE SHELF: 3D PRODUCT CARDS WITH LOGO PRINTED ON EVERY ITEM ========= -->
   <section id="shelf" data-view-panel="shelf" class="hidden pt-28 pb-16 sm:pt-32 sm:pb-24 min-h-[82vh] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+    <div class="flex items-center justify-between gap-8 mb-8">
       <div>
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-clay">The shelf</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-1.5">Pick your favourites.</h2>
-        <p class="text-sm sm:text-base text-ink/65 mt-2 max-w-xl">
-          Tap any product to see it up close.
-        </p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-forest mt-1.5">Pick your favourites.</h2>
+        <p class="text-sm sm:text-base text-ink/65 mt-2 max-w-xl">Our full range of milk, curd, yogurt and lassi. Choose a type, or narrow it down by flavour, pack and price.</p>
       </div>
+      <img src="img/catalog/range.webp" alt="The full Dairy de Goa range" class="hidden md:block w-64 lg:w-80 -my-10 mix-blend-multiply shrink-0" />
+    </div>
 
-      <div id="filter-bar" class="flex flex-wrap items-center gap-2">
-        <button data-filter="all" type="button" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest text-white shadow-sm transition-all">All</button>
-        <button data-filter="milk" type="button" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink/75 border border-forest/15 hover:border-forest/40 transition-all">Milk</button>
-        <button data-filter="dahi" type="button" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink/75 border border-forest/15 hover:border-forest/40 transition-all">Matka Dahi</button>
-        <button data-filter="yogurt" type="button" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink/75 border border-forest/15 hover:border-forest/40 transition-all">Yogurt</button>
+    <div id="type-tiles" class="no-bar flex lg:grid lg:grid-cols-7 gap-3 overflow-x-auto -mx-4 px-4 sm:-mx-3 sm:px-3 pt-2 pb-5" role="group" aria-label="Product type"></div>
+
+    <div id="filter-bar" class="sticky top-16 sm:top-[4.5rem] z-30 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 bg-cream/95 backdrop-blur border-b border-forest/10">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <label class="relative flex-1 min-w-[11rem]">
+          <span class="sr-only">Search products</span>
+          <i data-lucide="search" class="w-4 h-4 absolute left-4 top-3 text-ink/45"></i>
+          <input id="f-q" type="search" placeholder="Search products" class="h-10 w-full pl-10 pr-4 rounded-full bg-white border border-forest/15 text-sm placeholder:text-ink/45 focus:outline-none focus:border-forest" />
+        </label>
+        <button id="f-toggle" type="button" aria-expanded="false" aria-controls="f-panel" class="sm:hidden h-10 px-4 rounded-full bg-white border border-forest/15 text-sm font-semibold text-forest inline-flex items-center gap-2"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i><span id="f-toggle-label">Filters</span></button>
+        <div id="f-panel" class="hidden sm:flex w-full sm:w-auto grid-cols-2 sm:flex-wrap gap-2.5">
+          <select id="f-flavour" data-f="flavour" aria-label="Flavour" class="fsel h-10 pl-4 pr-9 rounded-full border border-forest/15 text-xs sm:text-sm font-semibold text-ink/80 cursor-pointer w-full sm:w-auto"></select>
+          <select id="f-pack" data-f="pack" aria-label="Pack" class="fsel h-10 pl-4 pr-9 rounded-full border border-forest/15 text-xs sm:text-sm font-semibold text-ink/80 cursor-pointer w-full sm:w-auto"></select>
+          <select id="f-price" data-f="price" aria-label="Price" class="fsel h-10 pl-4 pr-9 rounded-full border border-forest/15 text-xs sm:text-sm font-semibold text-ink/80 cursor-pointer w-full sm:w-auto"></select>
+          <select id="f-sort" data-f="sort" aria-label="Sort" class="fsel h-10 pl-4 pr-9 rounded-full border border-forest/15 text-xs sm:text-sm font-semibold text-ink/80 cursor-pointer w-full sm:w-auto">
+            <option value="">Sort: Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-3 mt-2.5 text-xs sm:text-sm">
+        <span id="f-count" class="font-semibold text-ink/65" aria-live="polite"></span>
+        <button id="f-clear" type="button" class="hidden font-bold text-clay hover:underline">Clear all filters</button>
       </div>
     </div>
 
-    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    <div id="product-grid" class="mt-8 space-y-14"></div>
+    <p class="mt-10 text-center text-xs text-ink/60">Prices are MRP, inclusive of all taxes. Keep refrigerated at 5°C.</p>
 
-    <div class="mt-10 text-center">
+    <div class="mt-5 text-center">
       <div class="inline-flex flex-wrap items-center justify-center gap-3 px-5 py-3 rounded-full bg-ivory border border-forest/15 text-xs sm:text-sm font-medium text-ink/80">
         <i data-lucide="phone-call" class="w-4 h-4 text-forest"></i>
         <span>Call us to order or ask for today's price:</span>
@@ -448,14 +481,16 @@
             </div>
 
             <!-- Live Animated Stage Detail Readout -->
-            <div class="grid sm:grid-cols-12 gap-6 items-center">
-              <div class="sm:col-span-3 flex justify-center">
-                <div id="journey-stage-orb" class="relative w-28 h-28 rounded-3xl bg-gradient-to-br from-gold/30 to-emerald-500/20 border border-white/25 flex flex-col items-center justify-center shadow-inner transition-all duration-500">
-                  <i id="journey-orb-icon" data-lucide="sunrise" class="w-10 h-10 text-[#FCE7A2]"></i>
-                  <span id="journey-orb-temp" class="mt-2 px-2.5 py-0.5 rounded-full bg-black/40 text-[11px] font-bold text-white">Fresh Dawn</span>
+            <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+              <div class="lg:col-span-7">
+                <div id="journey-stage" class="relative aspect-video rounded-2xl overflow-hidden bg-black border border-white/20 shadow-2xl">
+                  <img data-jlayer="0" src="video/step-dawn.jpg" alt="Dawn over the Goan hills" class="jlayer on" />
+                  <img data-jlayer="1" src="video/step-plant.jpg" alt="Dairy de Goa bottles in the plant" class="jlayer" />
+                  <video id="journey-video" data-jlayer="2" data-src="video/journey.mp4" poster="video/journey-poster.jpg" muted playsinline preload="none" class="jlayer" aria-label="Milk being bottled, loaded and delivered to a doorstep"></video>
+                  <span id="journey-orb-temp" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/55 backdrop-blur text-[0.6875rem] font-bold text-white">Fresh Dawn</span>
                 </div>
               </div>
-              <div class="sm:col-span-9 text-center sm:text-left">
+              <div class="lg:col-span-5">
                 <div id="journey-stage-time" class="text-xs font-bold uppercase tracking-[0.22em] text-[#FCE7A2]">Step 1 · 03:00 AM</div>
                 <h3 id="journey-stage-title" class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Gentle Milking at Partner Farms</h3>
                 <p id="journey-stage-desc" class="text-sm sm:text-base text-cream/85 mt-2 leading-relaxed max-w-2xl">
@@ -480,7 +515,7 @@
         <button data-step="1" type="button" class="journey-step text-left p-6 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold tracking-widest text-emerald-300">04:00 AM</span>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 text-[10px] font-bold">4°C Cold</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 text-[0.625rem] font-bold">4°C Cold</span>
           </div>
           <h3 class="font-serif text-xl font-bold text-white mt-2">Chilled &amp; tested</h3>
           <p class="text-xs sm:text-sm text-cream/80 mt-2 leading-relaxed">Chilled to 4°C and lab tested across 14 quality parameters.</p>
@@ -652,7 +687,7 @@
           <img data-asset="img_10" alt="Dairy de Goa mascot logo" class="w-14 h-14 rounded-full object-cover bg-white ring-2 ring-gold/50" />
           <div>
             <div class="font-serif text-2xl font-bold text-white">Dairy de Goa</div>
-            <div class="text-[11px] uppercase tracking-widest text-cream/70">Farm Fresh · Since 2005</div>
+            <div class="text-[0.6875rem] uppercase tracking-widest text-cream/70">Farm Fresh · Since 2005</div>
           </div>
         </div>
         <p class="mt-4 text-sm text-cream/80 max-w-sm leading-relaxed">Pure, farm-fresh dairy from Goa, delivered before you wake up. Quality Begins with Honesty.</p>
@@ -702,7 +737,7 @@
           <img id="modal-pack-image" src="" alt="" class="hidden absolute inset-0 w-full h-full object-contain bg-cream p-3" />
           <canvas id="splash-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
-          <div id="modal-chapter-pill" class="absolute bottom-3 left-3 z-10 px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-md text-[11px] font-semibold text-white border border-white/15">
+          <div id="modal-chapter-pill" class="absolute bottom-3 left-3 z-10 px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-md text-[0.6875rem] font-semibold text-white border border-white/15">
             1. Fresh Dip
           </div>
         </div>
@@ -721,7 +756,7 @@
               </button>
               <button id="modal-speed-btn" type="button" class="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold">1×</button>
             </div>
-            <div id="modal-note-chip" class="hidden text-[11px] text-cream/65"></div>
+            <div id="modal-note-chip" class="hidden text-[0.6875rem] text-cream/65"></div>
           </div>
         </div>
       </div>
@@ -729,7 +764,7 @@
       <!-- Right: Product Details & USPs -->
       <div class="lg:w-[38%] p-5 sm:p-6 flex flex-col justify-between overflow-y-auto max-h-[55vh] lg:max-h-[94vh] bg-[#16231a]">
         <div>
-          <span id="modal-badge" class="inline-block text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-1 rounded-full bg-white/10 text-[#FCE7A2]"></span>
+          <span id="modal-badge" class="inline-block text-[0.625rem] font-bold uppercase tracking-[0.2em] px-2.5 py-1 rounded-full bg-white/10 text-[#FCE7A2]"></span>
           <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-white mt-3"></h3>
           <p id="modal-meta" class="text-xs text-cream/70 mt-1"></p>
           <p id="modal-description" class="text-sm text-cream/85 leading-relaxed mt-3.5"></p>
@@ -769,7 +804,7 @@
       <div class="px-5 py-4 border-b border-forest/10 flex items-center justify-between">
         <div>
           <h3 class="font-serif text-xl font-bold text-forest">Your Cart</h3>
-          <p class="text-[11px] text-ink/60">Order directly with Dairy de Goa</p>
+          <p class="text-[0.6875rem] text-ink/60">Order directly with Dairy de Goa</p>
         </div>
         <button id="close-cart-btn" type="button" aria-label="Close cart" class="w-9 h-9 rounded-full hover:bg-forest/10 flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -818,9 +853,34 @@
   'img_12': 'img/site/img_12.jpg',
   'img_13': 'img/site/img_13.jpg'
 };
+    const CATALOG_IMG = {
+      'mamaboy-cow': 'img/catalog/mamaboy-cow.webp',
+      'mamaboy-buffalo': 'img/catalog/mamaboy-buffalo.webp',
+      'curd-1kg': 'img/catalog/curd-1kg.webp',
+      'curd-400g': 'img/catalog/curd-400g.webp',
+      'curd-150g': 'img/catalog/curd-150g.webp',
+      'desi-dahi': 'img/catalog/desi-dahi.webp',
+      'mishti-doi': 'img/catalog/mishti-doi.webp',
+      'probiotic-380g': 'img/catalog/probiotic-380g.webp',
+      'probiotic-cup': 'img/catalog/probiotic-cup.webp',
+      'yoberry-mango': 'img/catalog/yoberry-mango.webp',
+      'yoberry-cherry': 'img/catalog/yoberry-cherry.webp',
+      'yoberry-blueberry': 'img/catalog/yoberry-blueberry.webp',
+      'yoberry-fruit-cocktail': 'img/catalog/yoberry-fruit-cocktail.webp',
+      'yosip-vanilla': 'img/catalog/yosip-vanilla.webp',
+      'yosip-strawberry': 'img/catalog/yosip-strawberry.webp',
+      'yosip-mango': 'img/catalog/yosip-mango.webp',
+      'yosip-pineapple': 'img/catalog/yosip-pineapple.webp',
+      'lassi-strawberry': 'img/catalog/lassi-strawberry.webp',
+      'lassi-mango': 'img/catalog/lassi-mango.webp',
+      'lassi-elaichi': 'img/catalog/lassi-elaichi.webp',
+      'matka-dahi': 'img/catalog/matka-dahi.webp',
+      'yoberry-strawberry': 'img/catalog/yoberry-strawberry.webp',
+      'yosip-lychee': 'img/catalog/yosip-lychee.webp'
+    };
     const PRODUCTS = [
       {
-        id: 'cow-milk',
+        id: 'cow-milk', type: 'milk', pack: 'Bottle',
         name: 'Fresh Cow Milk',
         category: 'milk',
         badge: 'Bestseller',
@@ -844,7 +904,7 @@
         note: 'Logo printed on bottle'
       },
       {
-        id: 'buffalo-milk',
+        id: 'buffalo-milk', type: 'milk', pack: 'Bottle',
         name: 'Whole Buffalo Milk',
         category: 'milk',
         badge: 'Rich & creamy',
@@ -868,13 +928,13 @@
         note: 'Logo printed on bottle'
       },
       {
-        id: 'matka-dahi',
+        id: 'matka-dahi', type: 'curd', pack: 'Matka', flavour: 'Plain',
         name: 'Matka Dahi',
         category: 'dahi',
         badge: 'Traditional',
-        meta: 'Traditional earthen pot',
-        price: 60,
-        unit: '/ pot',
+        meta: '400 g · traditional matka pot',
+        price: 80,
+        unit: '/ 400 g',
         description: 'Set in a real clay matka for that earthy, mildly tangy taste. Traditional taste, naturally yours.',
         usps: [
           'Made from pure and fresh milk',
@@ -892,7 +952,7 @@
         note: 'Logo printed on clay matka'
       },
       {
-        id: 'plain-yogurt',
+        id: 'plain-yogurt', type: 'plain', pack: 'Cup', flavour: 'Plain',
         name: 'Plain Yogurt',
         category: 'yogurt',
         badge: 'The Original',
@@ -916,13 +976,13 @@
         note: 'Logo printed on bowl'
       },
       {
-        id: 'greek-yogurt',
-        name: 'Greek Yogurt',
+        id: 'greek-yogurt', type: 'greek', pack: 'Cup', flavour: 'Strawberry',
+        name: 'Yoberry Greek Yogurt – Strawberry',
         category: 'yogurt',
         badge: 'New',
-        meta: 'Strawberry',
-        price: 55,
-        unit: '/ cup',
+        meta: '100 g cup · probiotic, real fruit',
+        price: 50,
+        unit: '/ 100 g',
         description: 'Thick, spoon-standing Greek yogurt swirled with sweet strawberry.',
         usps: [
           'Thick and creamy',
@@ -940,13 +1000,13 @@
         note: 'Logo printed on bowl'
       },
       {
-        id: 'yosip-lychee',
-        name: "Yo'Sip Stirred Yogurt",
+        id: 'yosip-lychee', type: 'stirred', pack: 'Cup', flavour: 'Lychee',
+        name: "Yo'sip Original – Lychee",
         category: 'yogurt',
         badge: 'Drinkable',
-        meta: 'Lychee · natural flavour',
-        price: 35,
-        unit: '/ cup',
+        meta: '200 g cup · natural flavour',
+        price: 40,
+        unit: '/ 200 g',
         description: 'Smooth, stirred yogurt you can sip, in natural lychee flavour.',
         usps: [
           'Stirred smooth and sip-able',
@@ -965,6 +1025,55 @@
       }
     ];
 
+    // Catalogue products: [id, name, type, pack, flavour, size, MRP (null = ask for price), tint, description, badge]
+    [
+      ["mamaboy-cow", "Mamaboy Whole Cow Milk", "milk", "Bottle", "", "", null, "#fbf3d6", "Pasteurised whole cow milk with no added water.", ""],
+      ["mamaboy-buffalo", "Mamaboy Whole Buffalo Milk", "milk", "Bottle", "", "", null, "#e2ebf7", "Pasteurised whole buffalo milk.", ""],
+      ["curd-1kg", "Plain Curd – Thick & Fresh", "curd", "Bucket", "Plain", "1 kg", 150, "#e8f2da", "Thick, fresh plain curd in a resealable family bucket.", "Family bucket"],
+      ["curd-400g", "Fresh Curd – Family Pouch", "curd", "Pouch", "Plain", "400 g", 45, "#e3f1e4", "Fresh everyday curd in a family pouch.", ""],
+      ["curd-150g", "Fresh Curd – Small Pouch", "curd", "Pouch", "Plain", "150 g", 20, "#e3f1e4", "Fresh toned-milk curd in a handy small pouch.", ""],
+      ["desi-dahi", "Desi Dahi", "curd", "Cup", "Plain", "", null, "#e6eef7", "Dahi made the traditional way, with live culture.", ""],
+      ["mishti-doi", "Mishti Doi – Sweet Curd", "curd", "Cup", "Sweet", "", null, "#f6e6d8", "Bengali-style sweet curd in a single-serve cup.", ""],
+      ["probiotic-380g", "Probiotic Plain Yogurt", "plain", "Cup", "Plain", "380 g", 70, "#f0f3d8", "Plain probiotic yogurt with Bifidus strain.", "Probiotic"],
+      ["probiotic-cup", "Probiotic Plain Yogurt – Small Cup", "plain", "Cup", "Plain", "", null, "#e8f2da", "Thick and creamy plain probiotic yogurt.", "Probiotic"],
+      ["yoberry-mango", "Yoberry Greek Yogurt – Royale Mango", "greek", "Cup", "Mango", "100 g", 50, "#fdebd0", "Probiotic Greek yogurt with real fruit: royale mango.", "Real fruit"],
+      ["yoberry-cherry", "Yoberry Greek Yogurt – Exotic Cherry", "greek", "Cup", "Cherry", "100 g", 50, "#f9e0dc", "Probiotic Greek yogurt with real fruit: exotic cherry.", "Real fruit"],
+      ["yoberry-blueberry", "Yoberry Greek Yogurt – Exotic Blueberry", "greek", "Cup", "Blueberry", "100 g", 50, "#e2e4f5", "Probiotic Greek yogurt with real fruit: exotic blueberry.", "Real fruit"],
+      ["yoberry-fruit-cocktail", "Yoberry Greek Yogurt – Fruit Cocktail", "greek", "Cup", "Fruit Cocktail", "100 g", 50, "#e6f3df", "Probiotic Greek yogurt with a mix of real fruits.", "Real fruit"],
+      ["yosip-vanilla", "Yosip Smoothy – Vanilla", "stirred", "Cup", "Vanilla", "200 g", 40, "#f8ecd6", "Smooth, creamy stirred yogurt with vanilla flavour.", ""],
+      ["yosip-strawberry", "Yosip Smoothy – Strawberry", "stirred", "Cup", "Strawberry", "200 g", 40, "#fbe0e6", "Smooth, creamy stirred yogurt with strawberry flavour.", ""],
+      ["yosip-mango", "Yosip Smoothy – Mango", "stirred", "Cup", "Mango", "200 g", 40, "#fdebc4", "Smooth, creamy stirred yogurt with mango flavour.", ""],
+      ["yosip-pineapple", "Yo'sip Original – Pineapple", "stirred", "Cup", "Pineapple", "200 g", 40, "#fbf0cf", "The original stirred yogurt with pineapple flavour.", ""],
+      ["lassi-strawberry", "Fresh Lassi – Strawberry", "lassi", "Pouch", "Strawberry", "150 g", 20, "#fbe0ee", "Chilled, refreshing strawberry-flavoured lassi.", ""],
+      ["lassi-mango", "Fresh Lassi – Mango", "lassi", "Pouch", "Mango", "150 g", 20, "#fdeec4", "Chilled, refreshing mango-flavoured lassi.", ""],
+      ["lassi-elaichi", "Fresh Lassi – Elaichi", "lassi", "Pouch", "Elaichi", "150 g", 20, "#dcecf8", "Chilled, refreshing cardamom-flavoured lassi.", ""]
+    ].forEach(([id, name, type, pack, flavour, size, price, tint, description, badge]) => {
+      const img = CATALOG_IMG[id];
+      PRODUCTS.push({
+        id, name, type, pack, flavour, price, tint, description, badge, still: true,
+        category: 'catalogue', unit: price ? '/ ' + size : '', meta: [size, pack.toLowerCase()].filter(Boolean).join(' ').replace(/^./, (c) => c.toUpperCase()),
+        usps: [flavour ? 'Flavour: ' + flavour : 'Pasteurised whole milk', 'Pack: ' + [size, pack.toLowerCase()].filter(Boolean).join(' '), 'Keep refrigerated at 5°C'],
+        cardImage: img, framePrimary: img, frameSecondary: img, packImage: img, chapters: ['', '', ''], note: ''
+      });
+    });
+
+    const TYPES = [
+      { id: 'milk', name: 'Milk', blurb: 'Whole cow and buffalo milk.', img: CATALOG_IMG['mamaboy-cow'], tint: '#fbf3d6' },
+      { id: 'curd', name: 'Curd & Dahi', blurb: 'Everyday curd, traditional dahi and sweet mishti doi.', img: CATALOG_IMG['matka-dahi'], tint: '#fbe6d6' },
+      { id: 'plain', name: 'Plain Yogurt', blurb: 'Simple, creamy and probiotic.', img: CATALOG_IMG['probiotic-380g'], tint: '#eef3d2' },
+      { id: 'greek', name: 'Greek Yogurt', blurb: 'Yoberry probiotic Greek yogurt with real fruit.', img: CATALOG_IMG['yoberry-strawberry'], tint: '#fbe0dc' },
+      { id: 'stirred', name: 'Stirred Yogurt', blurb: "Yo'sip cups: smooth, creamy and fruity.", img: CATALOG_IMG['yosip-lychee'], tint: '#fbe3ea' },
+      { id: 'lassi', name: 'Lassi', blurb: 'Chilled and refreshing, in a handy pouch.', img: CATALOG_IMG['lassi-mango'], tint: '#fdeec4' }
+    ];
+    const PRICE_BANDS = [
+      ['20', 'Up to ₹20', (p) => p.price && p.price <= 20],
+      ['50', '₹21 to ₹50', (p) => p.price > 20 && p.price <= 50],
+      ['100', '₹51 to ₹100', (p) => p.price > 50 && p.price <= 100],
+      ['max', 'Above ₹100', (p) => p.price > 100],
+      ['ask', 'Price on request', (p) => !p.price]
+    ];
+    const rupees = (n) => (n ? '₹' + n : 'Ask price');
+
     const FAQS = [
       { q: 'Which areas of Goa do you deliver to?', a: 'We are launching across North and South Goa, including Panjim, Mapusa, Margao and Vasco. Enter your pincode in the app to check your area.' },
       { q: 'What time will my milk arrive?', a: 'Before 7 AM every day. You can pick an earlier slot from the app and track your rider live.' },
@@ -974,7 +1083,7 @@
     ];
 
     const state = {
-      filter: 'all',
+      f: { type: '', flavour: '', pack: '', price: '', sort: '', q: '' },
       cart: [],
       sub: { milk: 'cow', qty: 1, days: 30 },
       modal: { productId: null, isOpen: false, tab: 'story', playing: true, speed: 1, progress: 0, qty: 1 },
@@ -988,7 +1097,7 @@
 
     try {
       const saved = localStorage.getItem('ddg_cart_v3');
-      if (saved) state.cart = JSON.parse(saved) || [];
+      if (saved) state.cart = (JSON.parse(saved) || []).map((i) => { const p = PRODUCTS.find((q) => q.id === i.id); return p && { id: p.id, name: p.name, meta: p.meta, price: p.price, qty: i.qty }; }).filter(Boolean);
     } catch (e) {}
     function saveCart() { try { localStorage.setItem('ddg_cart_v3', JSON.stringify(state.cart)); } catch (e) {} }
 
@@ -1044,87 +1153,162 @@
     }
     function initHeroSplashLoop() {}
 
-    // ========= 3D Tilt Product Cards (NO floating pill covering top of image!) =========
-    function renderProducts() {
-      const grid = document.getElementById('product-grid');
-      const items = state.filter === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === state.filter);
-
-      grid.innerHTML = items.map((p) => `
-        <div class="card-3d-wrap">
-          <article class="card-3d group rounded-3xl overflow-hidden bg-white border border-forest/10 flex flex-col h-full">
-            <button data-open-product="${p.id}" data-open-tab="story" type="button" class="relative aspect-[4/3] overflow-hidden bg-[#f2ecdf] text-left w-full">
-              <img src="${p.cardImage}" alt="${p.name}" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-forest/90 text-[#FCE7A2] text-[10px] font-bold uppercase tracking-wider shadow">
-                ${p.badge}
-              </span>
-              <span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold border border-white/20 group-hover:bg-gold group-hover:text-ink transition-colors">
-                <i data-lucide="play" class="w-3 h-3 fill-current"></i>
-                View product
-              </span>
-            </button>
-
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 class="font-serif text-xl font-bold text-ink leading-snug">${p.name}</h3>
-                    <div class="text-xs text-ink/55 font-medium mt-0.5">${p.meta}</div>
-                  </div>
-                  <div class="text-right shrink-0">
-                    <div class="font-serif text-xl font-bold text-forest">₹${p.price}</div>
-                    <div class="text-[10px] text-ink/50">${p.unit}</div>
-                  </div>
-                </div>
-                <p class="text-xs text-ink/70 mt-2.5 leading-relaxed">${p.description}</p>
-                <ul class="mt-3 space-y-1">
-                  ${p.usps.slice(0, 3).map((u) => `
-                    <li class="flex items-start gap-1.5 text-[11px] text-ink/75">
-                      <i data-lucide="check" class="w-3.5 h-3.5 text-leaf shrink-0 mt-0.5"></i>
-                      <span>${u}</span>
-                    </li>
-                  `).join('')}
-                </ul>
-              </div>
-
-              <div class="mt-5 pt-4 border-t border-forest/10 flex items-center justify-between gap-2">
-                <button data-open-product="${p.id}" data-open-tab="story" type="button" class="text-xs font-semibold text-forest hover:text-leaf inline-flex items-center gap-1">
-                  <span>View all USPs</span>
-                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </button>
-                <button data-quick-add="${p.id}" type="button" class="px-4 py-2 rounded-full bg-forest hover:bg-leaf text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shadow-sm">
-                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                  <span>Add</span>
-                </button>
-              </div>
-            </div>
-          </article>
-        </div>
-      `).join('');
-
-      // Attach live 3D mouse-tilt to every card
-      grid.querySelectorAll('.card-3d').forEach((card) => {
-        card.addEventListener('mousemove', (e) => {
-          const r = card.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - 0.5;
-          const y = (e.clientY - r.top) / r.height - 0.5;
-          card.style.transform = `rotateY(${x * 11}deg) rotateX(${-y * 11}deg) translateZ(10px)`;
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = 'rotateY(0deg) rotateX(0deg) translateZ(0px)';
-        });
-      });
-
-      if (window.lucide) lucide.createIcons();
+    // ========= Product catalogue =========
+    const norm = (t) => t.toLowerCase().replace(/['’]/g, '');
+    function matches(p, skip) {
+      const f = state.f;
+      if (skip !== 'type' && f.type && p.type !== f.type) return false;
+      if (skip !== 'flavour' && f.flavour && p.flavour !== f.flavour) return false;
+      if (skip !== 'pack' && f.pack && p.pack !== f.pack) return false;
+      if (skip !== 'price' && f.price && !PRICE_BANDS.find((b) => b[0] === f.price)[2](p)) return false;
+      if (f.q) {
+        const hay = norm([p.name, p.meta, p.description, p.flavour, p.pack, TYPES.find((t) => t.id === p.type).name].join(' '));
+        if (!norm(f.q).split(/\s+/).every((w) => hay.includes(w))) return false;
+      }
+      return true;
     }
-
-    function updateFilterButtons() {
-      document.querySelectorAll('.filter-btn').forEach((btn) => {
-        const active = btn.dataset.filter === state.filter;
-        btn.className = active
-          ? 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest text-white shadow-sm transition-all'
-          : 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink/75 border border-forest/15 hover:border-forest/40 transition-all';
+    function qtySlot(p) {
+      const inCart = state.cart.find((i) => i.id === p.id);
+      return inCart
+        ? `<div class="h-full flex items-center justify-between rounded-full bg-gold text-ink font-bold text-sm">
+             <button data-quick-dec="${p.id}" type="button" aria-label="Remove one ${p.name}" class="w-9 h-full rounded-full hover:bg-black/10 text-lg leading-none">−</button>
+             <span aria-live="polite">${inCart.qty}</span>
+             <button data-quick-add="${p.id}" type="button" aria-label="Add one more ${p.name}" class="w-9 h-full rounded-full hover:bg-black/10 text-lg leading-none">+</button>
+           </div>`
+        : `<button data-quick-add="${p.id}" type="button" aria-label="Add ${p.name} to cart" class="w-full h-full rounded-full bg-forest hover:bg-leaf text-white text-sm font-semibold transition-colors">+ Add</button>`;
+    }
+    function syncQtySlots() {
+      document.querySelectorAll('[data-qty-slot]').forEach((el) => {
+        const p = getProduct(el.dataset.qtySlot);
+        const q = (state.cart.find((i) => i.id === p.id) || { qty: 0 }).qty;
+        if (Number(el.dataset.q) === q) return;
+        const focused = el.contains(document.activeElement);
+        el.classList.toggle('pop', !Number(el.dataset.q) || !q);
+        el.dataset.q = q;
+        el.innerHTML = qtySlot(p);
+        if (focused) el.querySelector('[data-quick-add]').focus({ preventScroll: true });
       });
+    }
+    function flyToCart(btn) {
+      const img = btn.closest('.pcard')?.querySelector('img');
+      const badge = document.getElementById('cart-badge');
+      if (!img || !img.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const a = img.getBoundingClientRect(), b = badge.getBoundingClientRect(), size = 76;
+      const g = img.cloneNode();
+      g.className = 'fly'; g.alt = '';
+      const r = btn.getBoundingClientRect(), x0 = r.left + r.width / 2 - size / 2, y0 = Math.min(r.top, a.bottom) - size / 2;
+      g.style.cssText = `width:${size}px;height:${size}px;left:${x0}px;top:${y0}px;background:#fff`;
+      document.body.appendChild(g);
+      const dx = b.left + b.width / 2 - size / 2 - x0, dy = b.top + b.height / 2 - size / 2 - y0;
+      g.animate([
+        { transform: 'scale(.6)', opacity: 0 },
+        { transform: 'translateY(-14px) scale(1)', opacity: 1, offset: .2 },
+        { transform: `translate(${dx}px,${dy}px) scale(.18)`, opacity: .5 }
+      ], { duration: 620, easing: 'cubic-bezier(.45,.05,.3,1)' }).onfinish = () => {
+        g.remove();
+        badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
+      };
+    }
+    function productCard(p) {
+      return `
+        <article class="pcard group rounded-3xl overflow-hidden bg-white border border-forest/10 flex flex-col">
+          <button data-open-product="${p.id}" data-open-tab="story" type="button" aria-label="View ${p.name}" class="relative aspect-[4/3] overflow-hidden w-full ${p.still ? 'pack' : 'bg-[#f2ecdf]'}" ${p.still ? `style="--tint:${p.tint}"` : ''}>
+            <img src="${p.cardImage}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            ${p.badge ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-forest/90 text-[#FCE7A2] text-[0.625rem] font-bold uppercase tracking-wider shadow">${p.badge}</span>` : ''}
+          </button>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col">
+            <h4 class="font-serif text-lg font-bold text-ink leading-snug">${p.name}</h4>
+            <div class="text-xs text-ink/60 font-medium mt-1">${p.meta}</div>
+            <p class="text-[0.8125rem] text-ink/70 mt-2 leading-relaxed">${p.description}</p>
+            <div class="mt-auto pt-4 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-serif font-bold text-forest ${p.price ? 'text-xl' : 'text-base'}">${rupees(p.price)}</div>
+                ${p.unit ? `<div class="text-[0.6875rem] text-ink/55">${p.unit}</div>` : ''}
+              </div>
+              <div class="qty shrink-0" data-qty-slot="${p.id}" data-q="${(state.cart.find((i) => i.id === p.id) || { qty: 0 }).qty}">${qtySlot(p)}</div>
+            </div>
+          </div>
+        </article>`;
+    }
+    function renderProducts() {
+      const f = state.f;
+      const items = PRODUCTS.filter((p) => matches(p));
+      const by = {
+        low: (a, b) => (a.price || 1e9) - (b.price || 1e9),
+        high: (a, b) => (b.price || 0) - (a.price || 0),
+        name: (a, b) => a.name.localeCompare(b.name)
+      }[f.sort];
+      if (by) items.sort(by);
+
+      document.getElementById('product-grid').innerHTML = items.length
+        ? TYPES.map((t) => {
+            const list = items.filter((p) => p.type === t.id);
+            return list.length ? `
+              <section aria-labelledby="type-${t.id}">
+                <div class="flex items-end justify-between gap-4 mb-5 pb-3 border-b border-forest/15">
+                  <div>
+                    <h3 id="type-${t.id}" class="font-serif text-2xl sm:text-3xl font-bold text-forest">${t.name}</h3>
+                    <p class="text-sm text-ink/65 mt-1">${t.blurb}</p>
+                  </div>
+                  <span class="text-xs font-semibold text-ink/60 whitespace-nowrap">${list.length} product${list.length > 1 ? 's' : ''}</span>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">${list.map(productCard).join('')}</div>
+              </section>` : '';
+          }).join('')
+        : `<div class="text-center py-16 rounded-3xl bg-ivory border border-forest/10">
+             <p class="font-serif text-2xl font-bold text-forest">Nothing matches those filters.</p>
+             <p class="text-sm text-ink/65 mt-2">Try removing one, or see the whole range.</p>
+             <button data-clear-filters type="button" class="mt-5 px-6 py-3 rounded-full bg-forest text-white text-sm font-semibold hover:bg-leaf">Show all products</button>
+           </div>`;
+      renderFilters(items.length);
+    }
+    function renderFilters(n) {
+      const f = state.f;
+      const tiles = document.getElementById('type-tiles');
+      if (!tiles.children.length) {
+        tiles.innerHTML = [{ id: '', name: 'All products', img: 'img/catalog/range.webp', tint: '#e6efe4' }, ...TYPES].map((t) => `
+          <button data-type="${t.id}" type="button" class="type-tile shrink-0 w-32 lg:w-auto rounded-2xl bg-white border border-forest/15 overflow-hidden text-left">
+            <span class="pack relative block aspect-[4/3]" style="--tint:${t.tint}"><img src="${t.img}" alt="" class="w-full h-full object-cover" /></span>
+            <span class="block px-3 py-2.5"><span class="block text-[0.8125rem] font-bold text-forest leading-tight">${t.name}</span><span data-n class="block text-[0.6875rem] text-ink/60 mt-0.5"></span></span>
+          </button>`).join('');
+      }
+      tiles.querySelectorAll('[data-type]').forEach((b) => {
+        const c = PRODUCTS.filter((p) => matches(p, 'type') && (!b.dataset.type || p.type === b.dataset.type)).length;
+        b.setAttribute('aria-pressed', b.dataset.type === f.type);
+        b.querySelector('[data-n]').textContent = `${c} item${c === 1 ? '' : 's'}`;
+        b.style.opacity = c || b.dataset.type === f.type ? '' : '.45';
+      });
+      const fill = (key, label, opts) => {
+        const pool = PRODUCTS.filter((p) => matches(p, key));
+        const el = document.getElementById('f-' + key);
+        el.innerHTML = `<option value="">${label}</option>` + opts.map(([v, text, test]) => {
+          const c = pool.filter(test).length;
+          return c || f[key] === v ? `<option value="${v}">${text} (${c})</option>` : '';
+        }).join('');
+        el.value = f[key]; el.classList.toggle('on', !!f[key]);
+      };
+      const uniq = (k) => [...new Set(PRODUCTS.map((p) => p[k]).filter(Boolean))].sort().map((v) => [v, v, (p) => p[k] === v]);
+      fill('flavour', 'All flavours', uniq('flavour'));
+      fill('pack', 'All packs', uniq('pack'));
+      fill('price', 'Any price', PRICE_BANDS);
+      document.getElementById('f-sort').value = f.sort;
+      document.getElementById('f-sort').classList.toggle('on', !!f.sort);
+      const picked = [f.flavour, f.pack, f.price, f.sort].filter(Boolean).length;
+      document.getElementById('f-toggle-label').textContent = picked ? `Filters (${picked})` : 'Filters';
+      document.getElementById('f-count').textContent = n === PRODUCTS.length ? `${n} products` : `${n} of ${PRODUCTS.length} products`;
+      document.getElementById('f-clear').classList.toggle('hidden', !(picked || f.type || f.q));
+    }
+    function setFilter(patch) {
+      Object.assign(state.f, patch);
+      renderProducts();
+      // when scrolled deep into the list, bring the first result back under the filter bar
+      const grid = document.getElementById('product-grid'), bar = document.getElementById('filter-bar');
+      const gap = grid.getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
+      if (gap < 0) window.scrollBy({ top: gap - 24, behavior: 'instant' });
+    }
+    function clearFilters() {
+      document.getElementById('f-q').value = '';
+      setFilter({ type: '', flavour: '', pack: '', price: '', sort: '', q: '' });
     }
 
     function renderSubscription() {
@@ -1216,7 +1400,37 @@
       if (mm) mm.classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (view === 'home') resizeHeroCanvas();
+      if (view === 'how-it-works') loadJourneyVideo();
+      playJourney();
       if (window.lucide) lucide.createIcons();
+    }
+
+    // Steps 1 and 2 show stills; steps 3 and 4 follow the video (cut to the delivery scenes at 4 s)
+    const DOOR_AT = 4;
+    let journeyShown = -1, journeyVideoOk = false;
+    const jVideo = () => document.getElementById('journey-video');
+    function loadJourneyVideo() {
+      const v = jVideo();
+      if (v.dataset.loaded) return;
+      v.dataset.loaded = '1';
+      v.addEventListener('loadeddata', () => { journeyVideoOk = true; if (journeyProgress >= 50) setJourneyStep(journeyProgress < 75 ? 2 : 3); }, { once: true });
+      fetch(v.dataset.src).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { v.src = URL.createObjectURL(b); }).catch(() => { v.src = v.dataset.src; }).finally(() => { v.preload = 'auto'; v.load(); });
+    }
+    function playJourney() {
+      const v = jVideo();
+      if (journeyVideoOk && journeyPlaying && activeView === 'how-it-works' && journeyProgress >= 50) v.play().catch(() => { journeyVideoOk = false; });
+      else v.pause();
+    }
+    function tickJourney() {
+      const v = jVideo();
+      if (journeyProgress < 50) {
+        journeyProgress += 0.75;
+        if (journeyProgress >= 50) { setJourneyStep(2); return; }
+      } else if (journeyVideoOk) {
+        if (v.ended) journeyProgress = 0;
+        else journeyProgress = v.currentTime < DOOR_AT ? 50 + v.currentTime / DOOR_AT * 25 : 75 + (v.currentTime - DOOR_AT) / Math.max(1, v.duration - DOOR_AT) * 24.9;
+      } else journeyProgress = (journeyProgress + 0.55) % 100;
+      updateJourneyVisual(journeyProgress);
     }
 
     function updateJourneyVisual(pct) {
@@ -1224,13 +1438,15 @@
       const d = JOURNEY_DATA[idx];
       document.getElementById('journey-progress-fill').style.width = `${Math.max(4, pct)}%`;
       document.getElementById('journey-mover').style.left = `${Math.max(4, Math.min(96, pct))}%`;
-      document.getElementById('live-journey-time').textContent = `${d.time} · Live`;
+      if (idx === journeyShown) return;
+      journeyShown = idx;
+      document.querySelectorAll('[data-jlayer]').forEach((el) => el.classList.toggle('on', Number(el.dataset.jlayer) === Math.min(idx, 2)));
+      document.getElementById('live-journey-time').textContent = `${d.time}`;
       document.getElementById('journey-stage-time').textContent = `Step ${idx + 1} · ${d.time}`;
       document.getElementById('journey-stage-title').textContent = d.title;
       document.getElementById('journey-stage-desc').textContent = d.desc;
       document.getElementById('journey-stage-metric').textContent = d.metric;
       document.getElementById('journey-orb-temp').textContent = d.temp;
-      document.getElementById('journey-orb-icon').setAttribute('data-lucide', d.icon);
       document.getElementById('journey-mover-icon').setAttribute('data-lucide', d.icon);
 
       document.querySelectorAll('.journey-step').forEach((el) => {
@@ -1242,16 +1458,11 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    function setJourneyStep(idx) { journeyProgress = idx * 25 + 6; updateJourneyVisual(journeyProgress); return; 
-      state.activeJourney = idx;
-      const times = ['03:00 AM', '04:00 AM', '05:00 AM', '06:30 AM'];
-      document.getElementById('live-journey-time').textContent = `${times[idx]} · farm to doorstep, live`;
-      document.querySelectorAll('.journey-step').forEach((el) => {
-        const active = Number(el.dataset.step) === idx;
-        el.className = active
-          ? 'journey-step text-left p-6 rounded-3xl bg-white/15 border border-[#FCE7A2]/80 shadow-lg transition-all scale-[1.02]'
-          : 'journey-step text-left p-6 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all';
-      });
+    function setJourneyStep(idx) {
+      journeyProgress = idx * 25 + (idx < 2 ? 1 : 0.1);
+      if (idx >= 2 && journeyVideoOk) jVideo().currentTime = idx === 2 ? 0 : DOOR_AT + 0.05;
+      updateJourneyVisual(journeyProgress);
+      playJourney();
     }
 
     function renderFaqs() {
@@ -1316,6 +1527,7 @@
     }
 
     function applyReelVisuals(product, pct) {
+      if (product.still) return;
       if (product.category === 'milk') {
         const im = document.getElementById('modal-frame-primary');
         im.style.opacity = '1'; im.style.transform = 'none';
@@ -1398,7 +1610,15 @@
       document.getElementById('modal-pack-image').classList.toggle('hidden', isStory);
       const p = getProduct(state.modal.productId);
       const milk = !!p && p.category === 'milk';
-      document.getElementById('reel-stage').style.flexGrow = milk ? '1' : '';
+      document.getElementById('reel-stage').style.flexGrow = '1';
+      const still = !!p && p.still;
+      document.getElementById('modal-pack-image').className = still ? 'absolute inset-0 w-full h-full object-contain bg-white' : (isStory ? 'hidden ' : '') + 'absolute inset-0 w-full h-full object-contain bg-cream p-3';
+      document.getElementById('reel-stage').style.backgroundColor = still ? '#fff' : '';
+      if (still) {
+        document.getElementById('reel-stage').style.flexGrow = '1';
+        ['modal-frame-primary', 'modal-frame-secondary', 'splash-canvas', 'modal-chapter-pill', 'reel-controls-bar', 'tab-pack-btn', 'tab-story-btn'].forEach((id) => document.getElementById(id).classList.add('hidden'));
+      }
+      document.getElementById('tab-pack-btn').parentElement.classList.toggle('hidden', still);
       if (milk) ['modal-frame-secondary', 'modal-chapter-pill', 'reel-controls-bar'].forEach((id) => document.getElementById(id).classList.add('hidden'));
     }
 
@@ -1412,11 +1632,11 @@
       ['primary','secondary'].forEach((k) => { const im = document.getElementById('modal-frame-' + k); im.style.objectPosition = (k === 'primary' ? p.framePrimary : p.frameSecondary) === ASSETS['img_7'] ? '88% center' : 'center'; });
       document.getElementById('modal-frame-secondary').src = p.frameSecondary;
       document.getElementById('modal-pack-image').src = p.packImage;
-      document.getElementById('modal-badge').textContent = p.badge;
+      document.getElementById('modal-badge').textContent = p.badge || TYPES.find((t) => t.id === p.type).name;
       document.getElementById('modal-title').textContent = p.name;
       document.getElementById('modal-meta').textContent = p.meta;
       document.getElementById('modal-description').textContent = p.description;
-      document.getElementById('modal-price').textContent = `₹${p.price}`;
+      document.getElementById('modal-price').textContent = p.price ? rupees(p.price) : 'Price on request';
       document.getElementById('modal-unit').textContent = p.unit;
       document.getElementById('modal-qty-val').textContent = '1';
       document.getElementById('modal-note-chip').textContent = p.note;
@@ -1447,21 +1667,21 @@
       document.body.classList.remove('overflow-hidden');
     }
 
-    function addToCart(productId, qty = 1) {
+    function addToCart(productId, qty = 1, quiet = false) {
       const p = getProduct(productId);
       if (!p) return;
       const ex = state.cart.find((i) => i.id === p.id);
       if (ex) ex.qty += qty;
       else state.cart.push({ id: p.id, name: p.name, meta: p.meta, price: p.price, qty });
-      saveCart(); renderCart(); showToast(`Added ${p.name} to cart`);
+      saveCart(); renderCart(); if (!quiet) showToast(`Added ${p.name} to cart`);
     }
 
     function buildOrderSummary() {
       if (!state.cart.length) return 'Hello Dairy de Goa! I would like to place an order.';
       let total = 0;
       const lines = ['Hello Dairy de Goa! I would like to order:', ''];
-      state.cart.forEach((i) => { const line = i.price * i.qty; total += line; lines.push(`• ${i.qty}× ${i.name} (${i.meta}) — ₹${line}`); });
-      lines.push('', `Subtotal: ₹${total}`);
+      state.cart.forEach((i) => { const line = i.price * i.qty; total += line; lines.push(`• ${i.qty}× ${i.name} (${i.meta}) — ${i.price ? '₹' + line : 'please confirm price'}`); });
+      lines.push('', `Subtotal: ₹${total}${state.cart.some((i) => !i.price) ? ' + items to be priced' : ''}`);
       return lines.join('\n');
     }
 
@@ -1477,15 +1697,15 @@
             <div class="p-3 rounded-2xl bg-white border border-forest/10 flex items-center gap-3">
               <img src="${p ? p.cardImage : ''}" alt="${item.name}" class="w-14 h-14 rounded-xl object-cover shrink-0" />
               <div class="flex-1 min-w-0">
-                <div class="font-semibold text-sm truncate">${item.name}</div>
-                <div class="text-[11px] text-ink/55">${item.meta}</div>
+                <div class="font-semibold text-sm leading-snug">${item.name}</div>
+                <div class="text-[0.6875rem] text-ink/55">${item.meta}</div>
                 <div class="mt-2 flex items-center justify-between">
                   <div class="inline-flex items-center rounded-full bg-ivory border border-forest/10">
                     <button data-cart-dec="${idx}" type="button" class="w-7 h-7 text-xs">-</button>
                     <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
                     <button data-cart-inc="${idx}" type="button" class="w-7 h-7 text-xs">+</button>
                   </div>
-                  <span class="font-bold text-sm text-forest">₹${item.price * item.qty}</span>
+                  <span class="font-bold text-sm text-forest">${item.price ? '₹' + item.price * item.qty : 'Ask price'}</span>
                 </div>
               </div>
               <button data-cart-del="${idx}" type="button" class="p-1.5 text-ink/40 hover:text-berry"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
@@ -1493,7 +1713,8 @@
           `;
         }).join('');
       }
-      document.getElementById('cart-subtotal').textContent = `₹${state.cart.reduce((s, i) => s + i.price * i.qty, 0)}`;
+      document.getElementById('cart-subtotal').textContent = `₹${state.cart.reduce((s, i) => s + i.price * i.qty, 0)}${state.cart.some((i) => !i.price) ? ' + items to price' : ''}`;
+      syncQtySlots();
       document.getElementById('whatsapp-order-btn').href = `https://wa.me/919764503798?text=${encodeURIComponent(buildOrderSummary())}`;
       if (window.lucide) lucide.createIcons();
     }
@@ -1522,14 +1743,14 @@
       setJourneyStep(0);
       setInterval(() => {
         if (activeView === 'how-it-works' && journeyPlaying) {
-          journeyProgress = (journeyProgress + 0.55) % 100;
-          updateJourneyVisual(journeyProgress);
+          tickJourney();
         }
       }, 90);
       const jToggle = document.getElementById('journey-play-toggle');
       if (jToggle) {
         jToggle.addEventListener('click', () => {
           journeyPlaying = !journeyPlaying;
+          playJourney();
           document.getElementById('journey-play-label').textContent = journeyPlaying ? 'Pause' : 'Play';
           document.getElementById('journey-play-icon').setAttribute('data-lucide', journeyPlaying ? 'pause' : 'play');
           if (window.lucide) lucide.createIcons();
@@ -1542,13 +1763,18 @@
       document.getElementById('mobile-menu-btn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
       document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-      // Filter pills
-      document.getElementById('filter-bar').addEventListener('click', (e) => {
-        const btn = e.target.closest('.filter-btn');
-        if (!btn) return;
-        state.filter = btn.dataset.filter;
-        updateFilterButtons();
-        renderProducts();
+      // Product filters
+      document.getElementById('type-tiles').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-type]');
+        if (b) setFilter({ type: b.dataset.type });
+      });
+      document.getElementById('f-panel').addEventListener('change', (e) => setFilter({ [e.target.dataset.f]: e.target.value }));
+      document.getElementById('f-q').addEventListener('input', (e) => setFilter({ q: e.target.value.trim() }));
+      document.getElementById('f-clear').addEventListener('click', clearFilters);
+      document.getElementById('f-toggle').addEventListener('click', (e) => {
+        const open = document.getElementById('f-panel').classList.toggle('hidden');
+        document.getElementById('f-panel').classList.toggle('grid', !open);
+        e.currentTarget.setAttribute('aria-expanded', String(!open));
       });
 
       // Delegated clicks
@@ -1558,7 +1784,19 @@
         const openBtn = e.target.closest('[data-open-product]');
         if (openBtn) { openProductModal(openBtn.dataset.openProduct, openBtn.dataset.openTab || 'story'); return; }
         const quickBtn = e.target.closest('[data-quick-add]');
-        if (quickBtn) { e.stopPropagation(); addToCart(quickBtn.dataset.quickAdd, 1); return; }
+        if (quickBtn) {
+          const first = !state.cart.some((i) => i.id === quickBtn.dataset.quickAdd);
+          if (first) flyToCart(quickBtn);
+          addToCart(quickBtn.dataset.quickAdd, 1, !first);
+          return;
+        }
+        const quickDec = e.target.closest('[data-quick-dec]');
+        if (quickDec) {
+          const i = state.cart.findIndex((c) => c.id === quickDec.dataset.quickDec);
+          if (i >= 0) { if (state.cart[i].qty > 1) state.cart[i].qty -= 1; else state.cart.splice(i, 1); saveCart(); renderCart(); }
+          return;
+        }
+        if (e.target.closest('[data-clear-filters]')) { clearFilters(); return; }
         const stepBtn = e.target.closest('.journey-step');
         if (stepBtn) { setJourneyStep(Number(stepBtn.dataset.step)); return; }
         const faqBtn = e.target.closest('[data-faq-toggle]');
