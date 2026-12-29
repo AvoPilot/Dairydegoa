@@ -152,8 +152,26 @@
     .bump { animation: badgeBump .4s ease; }
     .fly { position: fixed; z-index: 80; pointer-events: none; border-radius: 1rem; object-fit: cover; box-shadow: 0 18px 30px -12px rgba(0,0,0,.4); }
     .type-tile { transition: translate .25s ease, border-color .25s ease, box-shadow .25s ease; }
-    .type-tile video { position: absolute; left: -1px; top: -1px; width: calc(100% + 2px); height: calc(100% + 4px); max-width: none; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+    .type-tile video { position: absolute; left: -1px; top: -1px; width: calc(100% + 2px); height: calc(100% + 4px); max-width: none; object-fit: cover; opacity: .01; transition: opacity .6s ease; }
     .type-tile video.on { opacity: 1; }
+    /* phones and upright tablets: whole bottles on top, text below */
+    @media (max-width: 1023px) and (orientation: portrait) {
+      #top.hero { display: block; min-height: 0; padding: 4rem 0 2rem; }
+      #top .hero-pic { position: relative; inset: auto; height: min(93vw, 60vh); }
+      #top .hero-pic img { object-position: 50% 60%; }
+      #top .hero-shade { background: linear-gradient(to top, #102618 0, rgba(16,38,24,0) 16%); }
+      #top .hero-left { margin-top: -1rem; }
+    }
+    @media (max-width: 639px) and (orientation: portrait) {
+      #top .hero-pic { height: min(84vw, 44vh); }
+      #top .hero-pic img { object-position: 50% 75%; }
+      #top .hero-left > div:first-child { margin-bottom: .75rem; }
+      #top h1 { font-size: min(2.0625rem, 8.8vw); }
+      #top p { margin-top: .75rem; font-size: .9375rem; line-height: 1.5; }
+      #top .hero-left > div:nth-of-type(2) { margin-top: 1rem; gap: .5rem; flex-wrap: nowrap; }
+      #top .hero-left > div:nth-of-type(2) button { padding: .8rem .95rem; font-size: .8125rem; white-space: nowrap; }
+    }
+    .type-tile video::-webkit-media-controls, .type-tile video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
     .pan img { object-position: 50% 50%; animation: tilePan 16s ease-in-out infinite alternate; }
     @keyframes tilePan { 0%, 8% { object-position: 0% 50%; } 92%, 100% { object-position: 100% 50%; } }
     #shelf { isolation: isolate; }
@@ -299,16 +317,19 @@
 
   <!-- ========= 2. SEAMLESS 3D HERO: TWO LOGO-BRANDED MILK BOTTLES SPLASHING IN BACKGROUND ========= -->
   <div data-view-panel="home">
-  <section id="top" class="relative min-h-[88vh] sm:min-h-[92vh] pt-20 pb-8 sm:pt-24 sm:pb-8 flex items-center overflow-hidden bg-[#102618]">
+  <section id="top" class="relative hero min-h-[88vh] sm:min-h-[92vh] pt-20 pb-8 sm:pt-24 sm:pb-8 flex items-center overflow-hidden bg-[#102618]">
     <!-- Seamless Full-Bleed Background: Two Clashing Dairy de Goa Milk Bottles -->
-    <div class="absolute inset-0">
+    <div class="hero-pic absolute inset-0">
+      <picture>
+      <source media="(max-width: 1023px) and (orientation: portrait)" srcset="img/site/hero-phone.webp" />
       <img
         data-asset="img_7"
         srcset="img/site/img_7-1920.webp?v=5 1920w, img/site/img_7.webp?v=5 3840w" sizes="max(100vw, 164vh)"
         alt="Two Dairy de Goa glass milk bottles clashing with a fresh milk splash over sunlit Goan hills"
         class="w-full h-full object-cover object-right lg:object-center"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0d2014]/85 via-[#0d2014]/45 to-[#0d2014]/15 sm:bg-gradient-to-r sm:from-[#0a1a10]/80 sm:via-[#0a1a10]/35 sm:to-transparent"></div>
+      </picture>
+      <div class="hero-shade absolute inset-0 bg-gradient-to-t from-[#0d2014]/85 via-[#0d2014]/45 to-[#0d2014]/15 sm:bg-gradient-to-r sm:from-[#0a1a10]/80 sm:via-[#0a1a10]/35 sm:to-transparent"></div>
     </div>
 
     <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
@@ -423,7 +444,7 @@
       </div>
     </div>
 
-    <div id="type-tiles" class="no-bar flex lg:grid lg:grid-cols-7 gap-3 overflow-x-auto -mx-4 px-4 sm:-mx-3 sm:px-3 pt-2 pb-5" role="group" aria-label="Product type"></div>
+    <div id="type-tiles" class="grid grid-cols-3 lg:grid-cols-7 gap-2.5 sm:gap-3 pt-2 pb-5" role="group" aria-label="Product type"></div>
 
     <div id="filter-bar" class="sticky top-16 sm:top-[4.5rem] z-30 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 bg-cream/95 backdrop-blur border-b border-forest/10">
       <div class="flex flex-wrap items-center gap-2.5">
@@ -1274,31 +1295,56 @@
            </div>`;
       renderFilters(items.length);
     }
-    // Tile video: loads when first seen, plays only while on screen; the photo stays underneath as the fallback
-    function liveTile(v) {
-      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      v.muted = true;
-      v.addEventListener('playing', () => v.classList.add('on'));
-      let seen = false;
-      const play = () => { if (seen && v.src) v.play().catch(() => {}); };
-      new IntersectionObserver(([e]) => {
-        seen = e.isIntersecting;
-        if (!seen) { v.pause(); return; }
-        if (v.dataset.src) {
-          const src = v.dataset.src;
-          delete v.dataset.src;
-          fetch(src).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => URL.createObjectURL(b)).catch(() => src).then((u) => { v.src = u; play(); });
-        } else play();
-      }, { threshold: 0.25 }).observe(v);
+    // Phones get lighter clips. Files stream straight from the server; only the single-file copy needs a blob.
+    const LITE = matchMedia('(max-width: 1023px)').matches || !!(navigator.connection && navigator.connection.saveData);
+    function setClip(v, u) {
+      if (u.startsWith('data:')) return fetch(u).then((r) => r.blob()).then((b) => { v.src = URL.createObjectURL(b); });
+      v.src = LITE ? u.replace('video/', 'video/m/') : u;
+      return Promise.resolve();
     }
+    // Tile video: loads when first seen, plays only while on screen.
+    // If the phone blocks autoplay (battery or data saver), an animated picture plays instead until a tap allows the video.
+    const tileRetries = [];
+    function liveTile(v) {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const url = v.dataset.src;
+      let seen = false, asked = !calm;
+      v.muted = v.defaultMuted = true;
+      v.setAttribute('playsinline', '');
+      const backup = () => {
+        const img = v.previousElementSibling;
+        if (calm || v.classList.contains('on') || url.startsWith('data:') || img.dataset.live) return;
+        img.dataset.live = '1';
+        img.src = url.replace('video/', 'video/a/').replace('.mp4', '.webp');
+      };
+      const play = () => {
+        if (!seen || !asked) return;
+        const ready = v.dataset.set ? Promise.resolve() : (v.dataset.set = '1', setClip(v, url));
+        const go = () => { const p = v.play(); if (p) p.catch((e) => { if (e.name !== 'AbortError') backup(); }); };
+        if (v.src) go(); else ready.then(go);
+      };
+      v.addEventListener('playing', () => v.classList.add('on'));
+      v.addEventListener('error', () => { v.classList.remove('on'); backup(); });
+      tileRetries.push(() => { if (v.paused) play(); });
+      v.closest('.type-tile').addEventListener('click', () => { asked = true; play(); });
+      if (!('IntersectionObserver' in window)) { seen = true; play(); return; }
+      new IntersectionObserver((list) => {
+        seen = list[list.length - 1].isIntersecting;
+        if (!seen) { v.pause(); return; }
+        play();
+        setTimeout(() => { if (seen && asked && !v.classList.contains('on')) backup(); }, 6000);
+      }, { threshold: 0.1 }).observe(v);
+    }
+    ['touchend', 'click', 'pageshow'].forEach((n) => window.addEventListener(n, () => tileRetries.forEach((f) => f()), { passive: true }));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { tileRetries.forEach((f) => f()); playJourney(); } });
     function renderFilters(n) {
       const f = state.f;
       const tiles = document.getElementById('type-tiles');
       if (!tiles.children.length) {
         tiles.innerHTML = [{ id: '', name: 'All products', img: 'img/catalog/range-all.webp', tint: '#ffffff', pan: true }, ...TYPES].map((t) => `
-          <button data-type="${t.id}" type="button" class="type-tile shrink-0 w-32 lg:w-auto rounded-2xl bg-white border border-forest/15 overflow-hidden text-left">
-            <span class="${t.pan ? 'pan bg-white' : 'pack'} relative block aspect-[4/3] overflow-hidden" style="--tint:${t.tint}"><img src="${t.img}" alt="" class="w-full h-full object-cover" />${t.video ? `<video data-src="${t.video}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ''}</span>
-            <span class="block px-3 py-2.5"><span class="block text-[0.8125rem] font-bold text-forest leading-tight">${t.name}</span><span data-n class="block text-[0.6875rem] text-ink/60 mt-0.5"></span></span>
+          <button data-type="${t.id}" type="button" class="type-tile ${t.pan ? 'col-span-3 lg:col-span-1' : ''} min-w-0 rounded-2xl bg-white border border-forest/15 overflow-hidden text-left">
+            <span class="${t.pan ? 'pan bg-white' : 'pack'} relative block ${t.pan ? 'aspect-[21/9] lg:aspect-[4/3]' : 'aspect-[4/3]'} overflow-hidden" style="--tint:${t.tint}"><img src="${t.img}" alt="" class="w-full h-full object-cover" />${t.video ? `<video data-src="${t.video}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ''}</span>
+            <span class="block px-2.5 sm:px-3 py-2.5"><span class="block text-xs sm:text-[0.8125rem] font-bold text-forest leading-tight">${t.name}</span><span data-n class="block text-[0.6875rem] text-ink/60 mt-0.5"></span></span>
           </button>`).join('');
         tiles.querySelectorAll('video').forEach(liveTile);
       }
@@ -1437,15 +1483,15 @@
 
     // The video drives the timeline: each step starts at these seconds
     const STEP_AT = [0, 4.5, 10, 14, 20];
-    let journeyShown = -1, journeyVideoOk = false;
+    let journeyShown = -1, journeySeek = null;
     const jVideo = () => document.getElementById('journey-video');
     function loadJourneyVideo() {
       const v = jVideo();
       if (v.dataset.loaded) return;
       v.dataset.loaded = '1';
-      v.muted = true;
-      v.addEventListener('loadeddata', () => { journeyVideoOk = true; setJourneyStep(Math.min(3, Math.floor(journeyProgress / 25))); }, { once: true });
-      fetch(v.dataset.src).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { v.src = URL.createObjectURL(b); }).catch(() => { v.src = v.dataset.src; }).finally(() => { v.preload = 'auto'; v.load(); });
+      v.muted = v.defaultMuted = true;
+      v.addEventListener('loadedmetadata', () => { if (journeySeek !== null) { v.currentTime = journeySeek; journeySeek = null; } });
+      setClip(v, v.dataset.src).then(playJourney);
     }
     function setJourneyPlaying(on) {
       journeyPlaying = on;
@@ -1456,12 +1502,12 @@
     }
     function playJourney() {
       const v = jVideo();
-      if (journeyVideoOk && journeyPlaying && activeView === 'how-it-works') v.play().catch((e) => { if (e.name === 'NotAllowedError') setJourneyPlaying(false); });
+      if (v.src && journeyPlaying && activeView === 'how-it-works') v.play().catch((e) => { if (e.name === 'NotAllowedError') setJourneyPlaying(false); });
       else v.pause();
     }
     function tickJourney() {
       const v = jVideo();
-      if (!journeyVideoOk) return;
+      if (v.readyState < 2 || v.seeking || journeySeek !== null) return;
       if (v.ended) { setJourneyStep(0); return; }
       const t = Math.min(v.currentTime, 19.99);
       const i = Math.max(0, STEP_AT.findIndex((s) => s > t) - 1);
@@ -1495,7 +1541,8 @@
 
     function setJourneyStep(idx) {
       journeyProgress = idx * 25 + 0.1;
-      if (journeyVideoOk) jVideo().currentTime = STEP_AT[idx] + (idx ? 0.02 : 0);
+      const v = jVideo(), t = STEP_AT[idx] + (idx ? 0.02 : 0);
+      if (v.readyState) v.currentTime = t; else journeySeek = t;
       updateJourneyVisual(journeyProgress);
       playJourney();
     }
@@ -1827,7 +1874,7 @@
         }
         if (e.target.closest('[data-clear-filters]')) { clearFilters(); return; }
         const stepBtn = e.target.closest('.journey-step');
-        if (stepBtn) { setJourneyStep(Number(stepBtn.dataset.step)); return; }
+        if (stepBtn) { setJourneyStep(Number(stepBtn.dataset.step)); setJourneyPlaying(true); return; }
         const faqBtn = e.target.closest('[data-faq-toggle]');
         if (faqBtn) {
           const i = faqBtn.dataset.faqToggle;
