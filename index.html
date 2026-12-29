@@ -134,6 +134,14 @@
     /* ========= 3. PRODUCT CATALOGUE ========= */
     .pcard { transition: translate .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, border-color .3s ease; box-shadow: 0 1px 2px rgba(22,32,25,.05); }
     @media (hover: hover) { .pcard:hover { translate: 0 -5px; box-shadow: 0 26px 44px -24px rgba(22,32,25,.35); border-color: rgba(28,68,43,.25); } }
+    @media (min-width: 1024px) {
+      .duo .pcard { flex-direction: row; }
+      .duo .pcard > button { width: 44%; flex: none; aspect-ratio: 4 / 5; }
+      .duo .pcard > div { padding: 2rem 1.75rem 1.75rem; }
+      .duo .pcard h4 { font-size: 1.625rem; }
+      .duo .pcard p { font-size: .9375rem; margin-top: .75rem; }
+      .duo .pcard .price { font-size: 1.35em; }
+    }
     .pack { background: radial-gradient(75% 75% at 50% 45%, #fff 45%, var(--tint, #eef4e8) 100%); }
     .pack::before { content: ""; position: absolute; left: 24%; right: 24%; bottom: 7%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(22,32,25,.28), transparent); }
     .pack img { position: relative; mix-blend-mode: multiply; }
@@ -144,8 +152,15 @@
     .bump { animation: badgeBump .4s ease; }
     .fly { position: fixed; z-index: 80; pointer-events: none; border-radius: 1rem; object-fit: cover; box-shadow: 0 18px 30px -12px rgba(0,0,0,.4); }
     .type-tile { transition: translate .25s ease, border-color .25s ease, box-shadow .25s ease; }
-    .type-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+    .type-tile video { position: absolute; left: -1px; top: -1px; width: calc(100% + 2px); height: calc(100% + 4px); max-width: none; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
     .type-tile video.on { opacity: 1; }
+    .pan img { object-position: 50% 50%; animation: tilePan 16s ease-in-out infinite alternate; }
+    @keyframes tilePan { 0%, 8% { object-position: 0% 50%; } 92%, 100% { object-position: 100% 50%; } }
+    #shelf { isolation: isolate; }
+    .shelf-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .shelf-bg img { width: 100%; min-height: 62%; object-fit: cover; opacity: .2; mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(transparent 13%, #000 20%); mask-image: linear-gradient(transparent 13%, #000 20%); }
+    .price { font-family: Inter, system-ui, sans-serif; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+    .price .cur { font-size: .56em; font-weight: 500; opacity: .65; vertical-align: .5em; margin-right: .18em; letter-spacing: 0; }
     .type-tile:hover { translate: 0 -3px; }
     .type-tile[aria-pressed="true"] { border-color: #1C442B; box-shadow: 0 0 0 2px #1C442B, 0 12px 16px -12px rgba(28,68,43,.5); }
     .no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
@@ -158,7 +173,7 @@
     .jlayer.on { opacity: 1; }
     @keyframes jdrift { from { scale: 1; } to { scale: 1.08; } }
     img.jlayer.on { animation: jdrift 5s ease-out both; }
-    @media (prefers-reduced-motion: reduce) { .pcard, .type-tile, .qty.pop > *, .bump, img.jlayer.on { animation: none; transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .pan img, .pcard, .type-tile, .qty.pop > *, .bump, img.jlayer.on { animation: none; transition: none; } }
 
     /* ========= Marquee & Controls ========= */
     @keyframes marqueeScroll {
@@ -294,6 +309,7 @@
     <div class="absolute inset-0">
       <img
         data-asset="img_7"
+        srcset="img/site/img_7-1920.webp?v=5 1920w, img/site/img_7.webp?v=5 3840w" sizes="max(100vw, 164vh)"
         alt="Two Dairy de Goa glass milk bottles clashing with a fresh milk splash over sunlit Goan hills"
         class="w-full h-full object-cover object-right lg:object-center"
       />
@@ -403,13 +419,13 @@
 
   <!-- ========= 3. THE SHELF: 3D PRODUCT CARDS WITH LOGO PRINTED ON EVERY ITEM ========= -->
   <section id="shelf" data-view-panel="shelf" class="hidden pt-28 pb-16 sm:pt-32 sm:pb-24 min-h-[82vh] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="shelf-bg" aria-hidden="true"><img id="shelf-bg" src="img/catalog/range-all.webp" alt="" /></div>
     <div class="flex items-center justify-between gap-8 mb-8">
       <div>
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-clay">The shelf</span>
         <h2 class="font-serif text-3xl sm:text-5xl font-bold text-forest mt-1.5">Pick your favourites.</h2>
         <p class="text-sm sm:text-base text-ink/65 mt-2 max-w-xl">Our full range of milk, curd, yogurt and lassi. Choose a type, or narrow it down by flavour, pack and price.</p>
       </div>
-      <img src="img/catalog/range.webp" alt="The full Dairy de Goa range" class="hidden md:block w-64 lg:w-80 -my-10 mix-blend-multiply shrink-0" />
     </div>
 
     <div id="type-tiles" class="no-bar flex lg:grid lg:grid-cols-7 gap-3 overflow-x-auto -mx-4 px-4 sm:-mx-3 sm:px-3 pt-2 pb-5" role="group" aria-label="Product type"></div>
@@ -587,7 +603,7 @@
           <div class="flex items-center justify-between gap-4 pb-5 border-b border-forest/10">
             <div>
               <div class="text-xs font-semibold uppercase tracking-wider text-ink/55">Your monthly bill</div>
-              <div id="sub-total" class="font-serif text-4xl sm:text-5xl font-bold text-forest mt-1">₹2,040</div>
+              <div id="sub-total" class="text-4xl sm:text-5xl leading-none text-ink mt-3"></div>
             </div>
             <img data-asset="img_10" alt="Dairy de Goa seal" class="w-16 h-16 rounded-full object-cover ring-2 ring-forest/15" />
           </div>
@@ -772,7 +788,7 @@
           <p id="modal-description" class="text-sm text-cream/85 leading-relaxed mt-3.5"></p>
           <ul id="modal-usps" class="mt-4 space-y-2 text-xs text-cream/90"></ul>
           <div class="mt-5 flex items-baseline gap-2">
-            <span id="modal-price" class="font-serif text-3xl font-bold text-[#FCE7A2]"></span>
+            <span id="modal-price" class="text-4xl leading-none text-white"></span>
             <span id="modal-unit" class="text-xs text-cream/65"></span>
           </div>
         </div>
@@ -816,7 +832,7 @@
       <div class="p-5 border-t border-forest/10 bg-ivory space-y-3">
         <div class="flex items-center justify-between text-sm">
           <span class="font-medium text-ink/75">Subtotal</span>
-          <span id="cart-subtotal" class="font-serif text-xl font-bold text-forest">₹0</span>
+          <span id="cart-subtotal" class="text-2xl text-ink"></span>
         </div>
         <a id="whatsapp-order-btn" href="https://wa.me/919764503798" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-[#092112] font-bold text-sm flex items-center justify-center gap-2 shadow-md">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
@@ -847,7 +863,7 @@
   'img_4': 'img/site/img_4.jpg?v=2',
   'img_5': 'img/site/img_5.jpg?v=2',
   'img_6': 'img/site/img_6.jpg?v=2',
-  'img_7': 'img/site/img_7.jpg?v=4',
+  'img_7': 'img/site/img_7-1920.webp?v=5',
   'img_8': 'img/site/img_8.jpg?v=2',
   'img_9': 'img/site/img_9.jpg',
   'img_10': 'img/site/img_10.jpg',
@@ -856,8 +872,6 @@
   'img_13': 'img/site/img_13.jpg'
 };
     const CATALOG_IMG = {
-      'mamaboy-cow': 'img/catalog/mamaboy-cow.webp',
-      'mamaboy-buffalo': 'img/catalog/mamaboy-buffalo.webp',
       'curd-1kg': 'img/catalog/curd-1kg.webp',
       'curd-400g': 'img/catalog/curd-400g.webp',
       'curd-150g': 'img/catalog/curd-150g.webp',
@@ -889,8 +903,10 @@
         meta: '1 L bottle · yellow cap',
         price: 68,
         unit: '/ 1 L',
-        description: 'Pure, fresh milk from local Goan farms, hygienically processed and delivered to your door.',
+        description: 'Pasteurised whole cow milk with no added water.',
         usps: [
+          'Pasteurised whole milk',
+          'Keep refrigerated at 5°C',
           '100% pure, no preservatives, no additives',
           'Rich in calcium and essential nutrients',
           'Fresh from local farms',
@@ -913,8 +929,10 @@
         meta: '1 L bottle · blue cap',
         price: 74,
         unit: '/ 1 L',
-        description: 'Thick, creamy whole buffalo milk. The kind your chai has been missing.',
+        description: 'Pasteurised whole buffalo milk.',
         usps: [
+          'Pasteurised whole milk',
+          'Keep refrigerated at 5°C',
           'Whole milk, naturally rich',
           '100% pure, no preservatives, no additives',
           'Hygienically processed for your family',
@@ -1029,8 +1047,6 @@
 
     // Catalogue products: [id, name, type, pack, flavour, size, MRP (null = ask for price), tint, description, badge]
     [
-      ["mamaboy-cow", "Mamaboy Whole Cow Milk", "milk", "Bottle", "", "", null, "#fbf3d6", "Pasteurised whole cow milk with no added water.", ""],
-      ["mamaboy-buffalo", "Mamaboy Whole Buffalo Milk", "milk", "Bottle", "", "", null, "#e2ebf7", "Pasteurised whole buffalo milk.", ""],
       ["curd-1kg", "Plain Curd – Thick & Fresh", "curd", "Bucket", "Plain", "1 kg", 150, "#e8f2da", "Thick, fresh plain curd in a resealable family bucket.", "Family bucket"],
       ["curd-400g", "Fresh Curd – Family Pouch", "curd", "Pouch", "Plain", "400 g", 45, "#e3f1e4", "Fresh everyday curd in a family pouch.", ""],
       ["curd-150g", "Fresh Curd – Small Pouch", "curd", "Pouch", "Plain", "150 g", 20, "#e3f1e4", "Fresh toned-milk curd in a handy small pouch.", ""],
@@ -1060,12 +1076,12 @@
     });
 
     const TYPES = [
-      { id: 'milk', name: 'Milk', blurb: 'Whole cow and buffalo milk.', img: CATALOG_IMG['mamaboy-cow'], tint: '#fbf3d6' },
-      { id: 'curd', name: 'Curd & Dahi', blurb: 'Everyday curd, traditional dahi and sweet mishti doi.', img: CATALOG_IMG['matka-dahi'], tint: '#fbe6d6' },
-      { id: 'plain', name: 'Plain Yogurt', blurb: 'Simple, creamy and probiotic.', img: CATALOG_IMG['probiotic-380g'], tint: '#eef3d2' },
-      { id: 'greek', name: 'Greek Yogurt', blurb: 'Yoberry probiotic Greek yogurt with real fruit.', img: CATALOG_IMG['yoberry-strawberry'], tint: '#fbe0dc' },
+      { id: 'milk', name: 'Milk', blurb: 'Whole cow and buffalo milk.', img: 'video/milk-still.webp', video: 'video/milk.mp4', tint: '#fbf3d6' },
+      { id: 'curd', name: 'Curd & Dahi', blurb: 'Everyday curd, traditional dahi and sweet mishti doi.', img: CATALOG_IMG['matka-dahi'], video: 'video/curd.mp4', tint: '#fbe6d6' },
+      { id: 'plain', name: 'Plain Yogurt', blurb: 'Simple, creamy and probiotic.', img: CATALOG_IMG['probiotic-380g'], video: 'video/plain.mp4', tint: '#eef3d2' },
+      { id: 'greek', name: 'Greek Yogurt', blurb: 'Yoberry probiotic Greek yogurt with real fruit.', img: CATALOG_IMG['yoberry-strawberry'], video: 'video/greek.mp4', tint: '#fbe0dc' },
       { id: 'stirred', name: 'Stirred Yogurt', blurb: "Yo'sip cups: smooth, creamy and fruity.", img: CATALOG_IMG['yosip-lychee'], video: 'video/stirred.mp4', tint: '#fbe3ea' },
-      { id: 'lassi', name: 'Lassi', blurb: 'Chilled and refreshing, in a handy pouch.', img: CATALOG_IMG['lassi-mango'], tint: '#fdeec4' }
+      { id: 'lassi', name: 'Lassi', blurb: 'Chilled and refreshing, in a handy pouch.', img: CATALOG_IMG['lassi-mango'], video: 'video/lassi.mp4', tint: '#fdeec4' }
     ];
     const PRICE_BANDS = [
       ['20', 'Up to ₹20', (p) => p.price && p.price <= 20],
@@ -1074,7 +1090,8 @@
       ['max', 'Above ₹100', (p) => p.price > 100],
       ['ask', 'Price on request', (p) => !p.price]
     ];
-    const rupees = (n) => (n ? '₹' + n : 'Ask price');
+    const priceTag = (n) => `<span class="price"><span class="cur">₹</span>${Number(n).toLocaleString('en-IN')}</span>`;
+    const perUnit = (p) => p.unit.replace('/ ', 'per ');
 
     const FAQS = [
       { q: 'Which areas of Goa do you deliver to?', a: 'We are launching across North and South Goa, including Panjim, Mapusa, Margao and Vasco. Enter your pincode in the app to check your area.' },
@@ -1222,13 +1239,13 @@
             <h4 class="font-serif text-lg font-bold text-ink leading-snug">${p.name}</h4>
             <div class="text-xs text-ink/60 font-medium mt-1">${p.meta}</div>
             <p class="text-[0.8125rem] text-ink/70 mt-2 leading-relaxed">${p.description}</p>
-            <div class="mt-auto pt-4 flex items-center justify-between gap-2">
-              <div>
-                <div class="font-serif font-bold text-forest ${p.price ? 'text-xl' : 'text-base'}">${rupees(p.price)}</div>
-                ${p.unit ? `<div class="text-[0.6875rem] text-ink/55">${p.unit}</div>` : ''}
+            <div class="mt-auto pt-4"><div class="pt-4 border-t border-ink/10 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                ${p.price ? `<div class="text-2xl leading-none">${priceTag(p.price)}</div>` : '<div class="text-[0.8125rem] font-semibold text-ink/75 leading-tight">Price on request</div>'}
+                ${p.unit ? `<div class="text-[0.6875rem] text-ink/60 mt-1.5">${perUnit(p)}</div>` : ''}
               </div>
               <div class="qty shrink-0" data-qty-slot="${p.id}" data-q="${(state.cart.find((i) => i.id === p.id) || { qty: 0 }).qty}">${qtySlot(p)}</div>
-            </div>
+            </div></div>
           </div>
         </article>`;
     }
@@ -1254,7 +1271,7 @@
                   </div>
                   <span class="text-xs font-semibold text-ink/60 whitespace-nowrap">${list.length} product${list.length > 1 ? 's' : ''}</span>
                 </div>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">${list.map(productCard).join('')}</div>
+                <div class="grid sm:grid-cols-2 gap-5 ${list.length === 2 ? 'duo' : list.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-3 xl:grid-cols-4'}">${list.map(productCard).join('')}</div>
               </section>` : '';
           }).join('')
         : `<div class="text-center py-16 rounded-3xl bg-ivory border border-forest/10">
@@ -1285,9 +1302,9 @@
       const f = state.f;
       const tiles = document.getElementById('type-tiles');
       if (!tiles.children.length) {
-        tiles.innerHTML = [{ id: '', name: 'All products', img: 'img/catalog/range.webp', tint: '#e6efe4' }, ...TYPES].map((t) => `
+        tiles.innerHTML = [{ id: '', name: 'All products', img: 'img/catalog/range-all.webp', tint: '#ffffff', pan: true }, ...TYPES].map((t) => `
           <button data-type="${t.id}" type="button" class="type-tile shrink-0 w-32 lg:w-auto rounded-2xl bg-white border border-forest/15 overflow-hidden text-left">
-            <span class="pack relative block aspect-[4/3]" style="--tint:${t.tint}"><img src="${t.img}" alt="" class="w-full h-full object-cover" />${t.video ? `<video data-src="${t.video}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ''}</span>
+            <span class="${t.pan ? 'pan bg-white' : 'pack'} relative block aspect-[4/3] overflow-hidden" style="--tint:${t.tint}"><img src="${t.img}" alt="" class="w-full h-full object-cover" />${t.video ? `<video data-src="${t.video}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ''}</span>
             <span class="block px-3 py-2.5"><span class="block text-[0.8125rem] font-bold text-forest leading-tight">${t.name}</span><span data-n class="block text-[0.6875rem] text-ink/60 mt-0.5"></span></span>
           </button>`).join('');
         tiles.querySelectorAll('video').forEach(liveTile);
@@ -1336,7 +1353,7 @@
       const milkName = state.sub.milk === 'cow' ? 'Fresh cow milk' : 'Whole buffalo milk';
       const total = Math.round(rate * state.sub.qty * state.sub.days);
       document.getElementById('sub-qty-label').textContent = `${state.sub.qty} L / day`;
-      document.getElementById('sub-total').textContent = `₹${total.toLocaleString('en-IN')}`;
+      document.getElementById('sub-total').innerHTML = priceTag(total);
       document.getElementById('sub-summary-milk').textContent = `${milkName} · ${state.sub.qty} L`;
       document.getElementById('sub-summary-days').textContent = `${state.sub.days} days`;
       document.getElementById('sub-summary-rate').textContent = `₹${rate}`;
@@ -1656,8 +1673,8 @@
       document.getElementById('modal-title').textContent = p.name;
       document.getElementById('modal-meta').textContent = p.meta;
       document.getElementById('modal-description').textContent = p.description;
-      document.getElementById('modal-price').textContent = p.price ? rupees(p.price) : 'Price on request';
-      document.getElementById('modal-unit').textContent = p.unit;
+      document.getElementById('modal-price').innerHTML = p.price ? priceTag(p.price) : '<span class="text-xl font-semibold">Price on request</span>';
+      document.getElementById('modal-unit').textContent = perUnit(p);
       document.getElementById('modal-qty-val').textContent = '1';
       document.getElementById('modal-note-chip').textContent = p.note;
       document.getElementById('modal-usps').innerHTML = p.usps.map((u) => `
@@ -1725,7 +1742,7 @@
                     <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
                     <button data-cart-inc="${idx}" type="button" class="w-7 h-7 text-xs">+</button>
                   </div>
-                  <span class="font-bold text-sm text-forest">${item.price ? '₹' + item.price * item.qty : 'Ask price'}</span>
+                  <span class="text-base text-ink">${item.price ? priceTag(item.price * item.qty) : '<span class="text-xs font-semibold text-ink/70">Price on request</span>'}</span>
                 </div>
               </div>
               <button data-cart-del="${idx}" type="button" class="p-1.5 text-ink/40 hover:text-berry"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
@@ -1733,7 +1750,7 @@
           `;
         }).join('');
       }
-      document.getElementById('cart-subtotal').textContent = `₹${state.cart.reduce((s, i) => s + i.price * i.qty, 0)}${state.cart.some((i) => !i.price) ? ' + items to price' : ''}`;
+      document.getElementById('cart-subtotal').innerHTML = priceTag(state.cart.reduce((s, i) => s + i.price * i.qty, 0)) + (state.cart.some((i) => !i.price) ? '<span class="text-xs text-ink/60 ml-1.5">+ items to price</span>' : '');
       syncQtySlots();
       document.getElementById('whatsapp-order-btn').href = `https://wa.me/919764503798?text=${encodeURIComponent(buildOrderSummary())}`;
       if (window.lucide) lucide.createIcons();
