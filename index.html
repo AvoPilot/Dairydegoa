@@ -168,12 +168,7 @@
     .fsel.on { background-color: #e6efe4; border-color: #1C442B; }
     #shelf :focus-visible { outline: 2px solid #C59B3F; outline-offset: 2px; }
 
-    /* ========= How it works stage ========= */
-    .jlayer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
-    .jlayer.on { opacity: 1; }
-    @keyframes jdrift { from { scale: 1; } to { scale: 1.08; } }
-    img.jlayer.on { animation: jdrift 5s ease-out both; }
-    @media (prefers-reduced-motion: reduce) { .pan img, .pcard, .type-tile, .qty.pop > *, .bump, img.jlayer.on { animation: none; transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .pan img, .pcard, .type-tile, .qty.pop > *, .bump { animation: none; transition: none; } }
 
     /* ========= Marquee & Controls ========= */
     @keyframes marqueeScroll {
@@ -502,9 +497,7 @@
             <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
               <div class="lg:col-span-7">
                 <div id="journey-stage" class="relative aspect-video rounded-2xl overflow-hidden bg-black border border-white/20 shadow-2xl">
-                  <img data-jlayer="0" src="video/step-dawn.jpg" alt="Dawn over the Goan hills" class="jlayer on" />
-                  <img data-jlayer="1" src="video/step-plant.jpg" alt="Dairy de Goa bottles in the plant" class="jlayer" />
-                  <video id="journey-video" data-jlayer="2" data-src="video/journey.mp4" poster="video/journey-poster.jpg" muted playsinline preload="none" class="jlayer" aria-label="Milk being bottled, loaded and delivered to a doorstep"></video>
+                  <video id="journey-video" data-src="video/how-it-works.mp4" poster="video/how-it-works.jpg" muted playsinline preload="none" class="absolute inset-0 w-full h-full object-cover" aria-label="Milk from the farm, through testing, chilling and bottling, to a doorstep"></video>
                   <span id="journey-orb-temp" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/55 backdrop-blur text-[0.6875rem] font-bold text-white">Fresh Dawn</span>
                 </div>
               </div>
@@ -1442,31 +1435,37 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // Steps 1 and 2 show stills; steps 3 and 4 follow the video (cut to the delivery scenes at 4 s)
-    const DOOR_AT = 4;
+    // The video drives the timeline: each step starts at these seconds
+    const STEP_AT = [0, 4.5, 10, 14, 20];
     let journeyShown = -1, journeyVideoOk = false;
     const jVideo = () => document.getElementById('journey-video');
     function loadJourneyVideo() {
       const v = jVideo();
       if (v.dataset.loaded) return;
       v.dataset.loaded = '1';
-      v.addEventListener('loadeddata', () => { journeyVideoOk = true; if (journeyProgress >= 50) setJourneyStep(journeyProgress < 75 ? 2 : 3); }, { once: true });
+      v.muted = true;
+      v.addEventListener('loadeddata', () => { journeyVideoOk = true; setJourneyStep(Math.min(3, Math.floor(journeyProgress / 25))); }, { once: true });
       fetch(v.dataset.src).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { v.src = URL.createObjectURL(b); }).catch(() => { v.src = v.dataset.src; }).finally(() => { v.preload = 'auto'; v.load(); });
+    }
+    function setJourneyPlaying(on) {
+      journeyPlaying = on;
+      document.getElementById('journey-play-label').textContent = on ? 'Pause' : 'Play';
+      document.getElementById('journey-play-icon').setAttribute('data-lucide', on ? 'pause' : 'play');
+      if (window.lucide) lucide.createIcons();
+      playJourney();
     }
     function playJourney() {
       const v = jVideo();
-      if (journeyVideoOk && journeyPlaying && activeView === 'how-it-works' && journeyProgress >= 50) v.play().catch(() => { journeyVideoOk = false; });
+      if (journeyVideoOk && journeyPlaying && activeView === 'how-it-works') v.play().catch((e) => { if (e.name === 'NotAllowedError') setJourneyPlaying(false); });
       else v.pause();
     }
     function tickJourney() {
       const v = jVideo();
-      if (journeyProgress < 50) {
-        journeyProgress += 0.75;
-        if (journeyProgress >= 50) { setJourneyStep(2); return; }
-      } else if (journeyVideoOk) {
-        if (v.ended) journeyProgress = 0;
-        else journeyProgress = v.currentTime < DOOR_AT ? 50 + v.currentTime / DOOR_AT * 25 : 75 + (v.currentTime - DOOR_AT) / Math.max(1, v.duration - DOOR_AT) * 24.9;
-      } else journeyProgress = (journeyProgress + 0.55) % 100;
+      if (!journeyVideoOk) return;
+      if (v.ended) { setJourneyStep(0); return; }
+      const t = Math.min(v.currentTime, 19.99);
+      const i = Math.max(0, STEP_AT.findIndex((s) => s > t) - 1);
+      journeyProgress = 25 * (i + (t - STEP_AT[i]) / (STEP_AT[i + 1] - STEP_AT[i]));
       updateJourneyVisual(journeyProgress);
     }
 
@@ -1477,7 +1476,6 @@
       document.getElementById('journey-mover').style.left = `${Math.max(4, Math.min(96, pct))}%`;
       if (idx === journeyShown) return;
       journeyShown = idx;
-      document.querySelectorAll('[data-jlayer]').forEach((el) => el.classList.toggle('on', Number(el.dataset.jlayer) === Math.min(idx, 2)));
       document.getElementById('live-journey-time').textContent = `${d.time}`;
       document.getElementById('journey-stage-time').textContent = `Step ${idx + 1} · ${d.time}`;
       document.getElementById('journey-stage-title').textContent = d.title;
@@ -1496,8 +1494,8 @@
     }
 
     function setJourneyStep(idx) {
-      journeyProgress = idx * 25 + (idx < 2 ? 1 : 0.1);
-      if (idx >= 2 && journeyVideoOk) jVideo().currentTime = idx === 2 ? 0 : DOOR_AT + 0.05;
+      journeyProgress = idx * 25 + 0.1;
+      if (journeyVideoOk) jVideo().currentTime = STEP_AT[idx] + (idx ? 0.02 : 0);
       updateJourneyVisual(journeyProgress);
       playJourney();
     }
@@ -1785,13 +1783,7 @@
       }, 90);
       const jToggle = document.getElementById('journey-play-toggle');
       if (jToggle) {
-        jToggle.addEventListener('click', () => {
-          journeyPlaying = !journeyPlaying;
-          playJourney();
-          document.getElementById('journey-play-label').textContent = journeyPlaying ? 'Pause' : 'Play';
-          document.getElementById('journey-play-icon').setAttribute('data-lucide', journeyPlaying ? 'pause' : 'play');
-          if (window.lucide) lucide.createIcons();
-        });
+        jToggle.addEventListener('click', () => setJourneyPlaying(!journeyPlaying));
       }
       switchView('home');
 
